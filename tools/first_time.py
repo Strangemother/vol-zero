@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install dependencies, build the Limine kernel, and run it in QEMU."""
+"""Prepare the platform toolchain, build the kernel, and run it in QEMU."""
 
 from __future__ import annotations
 
@@ -62,8 +62,46 @@ def verify_commands() -> None:
         raise RuntimeError("Missing commands after installation: " + ", ".join(missing))
 
 
+def run_windows_script(script: Path) -> int:
+    powershell = shutil.which("pwsh") or shutil.which("powershell")
+    if powershell is None:
+        print(
+            "PowerShell was not found. See docs/windows.md for the native "
+            "Windows setup.",
+            file=sys.stderr,
+        )
+        return 1
+
+    command = [
+        powershell,
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        str(script),
+    ]
+    print(f"+ {' '.join(command)}", flush=True)
+    return subprocess.run(command, check=False).returncode
+
+
 def main() -> int:
     os.chdir(PROJECT_ROOT)
+
+    if sys.platform == "win32":
+        print(
+            "Using native Windows wrappers. Install the MSYS2 packages and "
+            "configure Nim as described in docs/windows.md first.",
+            flush=True,
+        )
+        scripts = (
+            PROJECT_ROOT / "tools" / "windows" / "build.ps1",
+            PROJECT_ROOT / "tools" / "windows" / "run.ps1",
+        )
+        for script in scripts:
+            result = run_windows_script(script)
+            if result != 0:
+                return result
+        return 0
 
     print("Installing build and QEMU dependencies...", flush=True)
     install_packages()

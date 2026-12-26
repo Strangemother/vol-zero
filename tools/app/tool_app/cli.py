@@ -52,7 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "first_time",
         aliases=["first-time", "f"],
-        help="install dependencies, build, and run QEMU",
+        help="prepare, build, and run (Windows requires MSYS2/Nim setup)",
     )
 
     install = subparsers.add_parser(

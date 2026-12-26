@@ -58,6 +58,10 @@ The `tool` command is convenient for hosted builds and for launching the
 compiled image, but the Windows wrappers below do not require the package to
 be installed.
 
+On native Windows, `tool first-time` uses the PowerShell wrappers below, but
+does not install MSYS2 packages or Nim. Install those prerequisites and
+configure Nim as described above before running it.
+
 ## Build and run
 
 From PowerShell at the repository root:
