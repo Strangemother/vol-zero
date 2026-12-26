@@ -1,13 +1,16 @@
 # Windows Subsystem for Linux
 
-WSL2 with Ubuntu is the recommended Windows deployment path for this project.
-The build uses GNU make, POSIX shell commands, x86-64 ELF tools, xorriso, and
-QEMU, so running it inside Linux avoids most Windows shell and path
+WSL2 with Ubuntu is the recommended Windows deployment path for this project (because it's easier!).
+
+The build uses GNU make, POSIX shell commands, x86-64 ELF tools, xorriso, and QEMU, so running it inside Linux avoids most Windows shell and path
 compatibility problems.
 
 ## Install WSL2
 
-Open PowerShell as Administrator and install Ubuntu:
+From native Windows, `tool f` checks whether Ubuntu is installed. If it is missing, it opens a new Administrator PowerShell window, and runs the Ubuntu installation command. 
+Restart Windows if prompted, then open "Ubuntu" once and create your Linux user.
+
+To install WSL manually instead, open PowerShell as Administrator and run:
 
 ```powershell
 wsl --install -d Ubuntu
