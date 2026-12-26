@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+src/lat/__init__.py
+src/lat/instructions.py
+src/lat/program.py
+src/lat/reader.py
+src/lat/registry.py
+src/literal_asm_transpiler.egg-info/PKG-INFO
+src/literal_asm_transpiler.egg-info/SOURCES.txt
+src/literal_asm_transpiler.egg-info/dependency_links.txt
+src/literal_asm_transpiler.egg-info/requires.txt
+src/literal_asm_transpiler.egg-info/top_level.txt
+tests/test_asm.py
+tests/test_mov.py
