@@ -1,0 +1,82 @@
+{
+  "cacheVersion": "D20240927T193831",
+  "outputFile": "/mnt/c/dev/vol-zero/kernel/src/main",
+  "outputLastModificationTime": "",
+  "compile": [
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@psystem.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@psystem.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@psystem.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sallocate.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sallocate.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sallocate.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@stest.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@stest.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@stest.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sinfo.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sinfo.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sinfo.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sserial.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sserial.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sserial.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sdisplay@sgradient.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sdisplay@sgradient.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sdisplay@sgradient.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sterminal.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sterminal.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sterminal.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shalt.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shalt.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shalt.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sversion.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sversion.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sversion.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smonotonic.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smonotonic.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smonotonic.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shuman@sbytes_x.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shuman@sbytes_x.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shuman@sbytes_x.nim.c"
+    ],
+    [
+      "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mmain.nim.c",
+      "gcc -c  -w -fmax-errors=3 -fno-strict-aliasing -ffreestanding -fno-stack-protector -fno-stack-check -fno-pic -fno-lto -mno-red-zone -mno-sse -mno-sse2 -m64 -mabi=sysv -mcmodel=kernel -I src/include -I limine-protocol/include -I freestanding-c-hdrs/include -O3 -fno-ident -fno-math-errno   -I/home/clara/.local/opt/nim-2.2.12/lib -I/mnt/c/dev/vol-zero/kernel/src -o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mmain.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mmain.nim.c"
+    ]
+  ],
+  "link": [
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@psystem.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sallocate.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@stest.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sinfo.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sserial.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sdisplay@sgradient.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sterminal.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shalt.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sversion.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smonotonic.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shuman@sbytes_x.nim.c.o",
+    "/mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mmain.nim.c.o"
+  ],
+  "linkcmd": "gcc   -o /mnt/c/dev/vol-zero/kernel/src/main /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@psystem.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sallocate.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@stest.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smemory@sinfo.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sserial.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sdisplay@sgradient.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sterminal.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shalt.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@sversion.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@smonotonic.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mcore@shuman@sbytes_x.nim.c.o /mnt/c/dev/vol-zero/kernel/obj/nimcache/src/main/@mmain.nim.c.o    ",
+  "extraCmds": [],
+  "configFiles": [
+    "/home/clara/.local/opt/nim-2.2.12/config/nim.cfg",
+    "/home/clara/.local/opt/nim-2.2.12/config/config.nims"
+  ],
+  "stdinInput": false,
+  "projectIsCmd": false,
+  "cmdInput": "",
+  "currentDir": "/mnt/c/dev/vol-zero/kernel",
+  "cmdline": "",
+  "depfiles": [],
+  "nimexe": ""
+}
