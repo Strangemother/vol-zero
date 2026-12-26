@@ -61,12 +61,12 @@ The `tool` command is convenient for hosted builds and for launching the
 compiled image, but the Windows wrappers below do not require the package to
 be installed.
 
-On Windows, `tool first-time` uses WSL2 with Ubuntu. It checks for WSL and
-Ubuntu, then runs the Linux bootstrap to install packages and Nim, obtain
-kernel dependencies, build the ISO, and run QEMU. Read
-[windows-wsl.md](windows-wsl.md) for the recommended setup and the steps needed
-if WSL or Ubuntu is not installed yet. The MSYS2 wrappers below remain
-available for manual native Windows builds.
+Do not run `tool first-time` from Git CMD, PowerShell, or MSYS2. It stops with
+instructions because the bootstrap requires Linux tools and must run inside
+Ubuntu on WSL2. Follow [windows-wsl.md](windows-wsl.md), install the `tool`
+command in the WSL Python environment, and run `tool f` from the Ubuntu
+terminal. The MSYS2 wrappers below remain available for manual native Windows
+builds.
 
 ## Build and run
 

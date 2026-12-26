@@ -62,40 +62,24 @@ def verify_commands() -> None:
         raise RuntimeError("Missing commands after installation: " + ", ".join(missing))
 
 
-def run_windows_script(script: Path) -> int:
-    powershell = shutil.which("pwsh") or shutil.which("powershell")
-    if powershell is None:
-        print(
-            "PowerShell was not found. See docs/windows-wsl.md for the "
-            "Windows setup.",
-            file=sys.stderr,
-        )
-        return 1
-
-    command = [
-        powershell,
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        str(script),
-    ]
-    print(f"+ {' '.join(command)}", flush=True)
-    return subprocess.run(command, check=False).returncode
-
-
 def main() -> int:
     os.chdir(PROJECT_ROOT)
 
     if sys.platform == "win32":
         print(
-            "I notice you're running first-time on Windows. The recommended "
-            "path is WSL2 with Ubuntu. Please read docs/windows-wsl.md; "
-            "this command will check WSL and start the Linux bootstrap.",
+            "I notice you're running `tool first-time` in native Windows "
+            "(such as Git CMD or PowerShell). This command must be run from "
+            "Ubuntu on WSL2. Stopping before running native build commands.\n"
+            "Follow docs/windows-wsl.md, then open Ubuntu and run this from "
+            "the repository root:\n"
+            "  python3 -m venv env\n"
+            "  . env/bin/activate\n"
+            "  python -m pip install -e tools/app\n"
+            "  tool f",
+            file=sys.stderr,
             flush=True,
         )
-        script = PROJECT_ROOT / "tools" / "windows" / "first-time.ps1"
-        return run_windows_script(script)
+        return 1
 
     print("Installing build and QEMU dependencies...", flush=True)
     install_packages()

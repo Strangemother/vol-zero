@@ -121,24 +121,30 @@ cd ~/src/vol-zero
 ## First setup from Windows
 
 After WSL2 and Ubuntu have been installed and Ubuntu's initial Linux user has
-been created, install the `tool` command from PowerShell at the repository
-root:
+been created, open the **Ubuntu** terminal. Do not use the Windows `env_win`
+environment; install `tool` in a Linux environment inside WSL.
 
-```powershell
-python -m pip install -e .\tools\app
+For a checkout at `C:\dev\vol-zero`, the repository path in WSL is
+`/mnt/c/dev/vol-zero`. From the Ubuntu terminal:
+
+```sh
+cd /mnt/c/dev/vol-zero
+python3 -m venv env
+. env/bin/activate
+python -m pip install -e tools/app
 tool f
 ```
 
-The Windows first-time checklist verifies WSL, Ubuntu, and WSL2, converts an
-Ubuntu WSL1 distribution when possible, and installs Python 3 if it is
-missing. It then runs the Linux bootstrap inside Ubuntu, which installs build
-packages and Nim, obtains the pinned kernel dependencies, builds the ISO, and
-starts QEMU. Ubuntu may ask for the Linux user's password to install packages.
+If the repository is cloned inside your WSL home directory instead, `cd` to
+that checkout. The `tool f` command then installs build packages and Nim,
+obtains the pinned kernel dependencies, builds the ISO, and starts QEMU.
+Ubuntu may ask for the Linux user's password to install packages.
 
-If WSL or Ubuntu is missing, the command prints the required install command
-and first-launch steps. Run `wsl --install -d Ubuntu` from an Administrator
-PowerShell window, restart if prompted, open Ubuntu once to create its Linux
-user, and then retry `tool f`.
+If `tool f` is accidentally run from native Windows, it exits before invoking
+Make and prints these WSL instructions. If WSL or Ubuntu is not installed,
+run `wsl --install -d Ubuntu` from an Administrator PowerShell window,
+restart if prompted, open Ubuntu once to create its Linux user, then follow
+the commands above.
 
 ## Build and run
 

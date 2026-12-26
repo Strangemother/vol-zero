@@ -52,7 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "first_time",
         aliases=["first-time", "f"],
-        help="prepare, build, and run (Windows uses WSL2 Ubuntu)",
+        help="prepare, build, and run (run from WSL2 Ubuntu on Windows)",
     )
 
     install = subparsers.add_parser(

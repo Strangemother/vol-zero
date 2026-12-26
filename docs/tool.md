@@ -31,9 +31,9 @@ tool r vbox
 tool run --no-display
 ```
 
-On Windows, `tool f` follows the WSL2 Ubuntu first-time checklist described
-in [windows-wsl.md](windows-wsl.md). On Linux, it installs build requirements
-and Nim, builds the kernel, and starts QEMU.
+On Windows, run `tool f` from Ubuntu on WSL2, not from Git CMD, PowerShell, or
+MSYS2; see [windows-wsl.md](windows-wsl.md). On Linux, it installs build
+requirements and Nim, builds the kernel, and starts QEMU.
 
 Use `tool install nim`, `tool i nim`, or simply `tool i` to install and
 configure the required Nim toolchain without starting a build. This also
