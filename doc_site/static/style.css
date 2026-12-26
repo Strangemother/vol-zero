@@ -17,16 +17,16 @@
 }
 
 
+body p, body ul, body ol {
+    line-height: 1.5em;
+    font-size: 1.2rem;
+}
+
 .public-sans, body {
   font-family: "Public Sans", sans-serif;
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
-}
-
-body p, body ul, body ol {
-    line-height: 1.5em;
-    font-size: 1.2rem;
 }
 
 .ibm-plex-sans {
