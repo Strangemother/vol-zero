@@ -14,8 +14,6 @@ Open <http://127.0.0.1:8080/>. The page uses the Vue 3 browser build from unpkg 
 
 The visualizer is intentionally independent from the kernel build. It models page-rounded allocation, HHDM address translation, bounded byte access, and `memset`, `memcpy`, `memmove`, and `memcmp` in `src/model.js`.
 
-<<<<<<< HEAD
-=======
 ## Python simulator
 
 `memory.py` is a standalone physical-memory simulator for experimenting with
@@ -69,7 +67,6 @@ overlapping `memmove`, and HHDM availability. `configure_memory` accepts
 Limine-style `(base, size)` usable regions. `set_hhdm` controls the simulated
 HHDM response, while `current_state` exposes the allocation cursor.
 
->>>>>>> 9803e1c51580e6a578354297395d27108cbbd90d
 ## Scenarios
 
 Scenario definitions live independently in `src/scenarios.js`. Each scenario
