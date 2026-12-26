@@ -14,9 +14,10 @@ override QEMU_UEFI_FLAGS := \
     -drive if=pflash,unit=0,format=raw,file=edk2-ovmf-bins/ovmf-code-x86_64.fd,readonly=on
 
 override DIST_DIR := dist
+PYTHON ?= python3
 override KERNEL_VERSION := $(shell tr -d '\r\n' < kernel/VERSION)
-override ISO_FILENAME := $(shell python3 tools/dist_iso_filename.py)
-override HDD_FILENAME := $(shell python3 tools/dist_hdd_filename.py)
+override ISO_FILENAME := $(shell $(PYTHON) tools/dist_iso_filename.py)
+override HDD_FILENAME := $(shell $(PYTHON) tools/dist_hdd_filename.py)
 override ISO_IMAGE := $(DIST_DIR)/$(ISO_FILENAME)
 override HDD_IMAGE := $(DIST_DIR)/$(HDD_FILENAME)
 

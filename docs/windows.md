@@ -1,4 +1,4 @@
-# Windows development
+pacman -S --needed make# Windows development
 
 The supported Windows setup uses [MSYS2](https://www.msys2.org/) for the
 POSIX build environment. The repository's Makefiles use GNU make recipes such
@@ -24,6 +24,7 @@ During MSYS2 installation, use the **UCRT64** environment. Open the
 pacman -Syu
 pacman -S --needed \
   base-devel \
+  make \
   mingw-w64-ucrt-x86_64-gcc \
   mingw-w64-ucrt-x86_64-binutils \
   mingw-w64-ucrt-x86_64-nasm \
@@ -36,11 +37,13 @@ If a package is unavailable in the UCRT64 repository, install the equivalent
 package from the MSYS2 repository and keep that command available on `PATH`.
 The build also downloads Limine and OVMF automatically through `curl`.
 
-For the optional `make all-hdd` target, install these additional MSYS2
-packages if they are available for your environment:
+For the optional `make all-hdd` target, install the UCRT64 packages providing
+`sgdisk` and the mtools commands:
 
 ```sh
-pacman -S --needed gdisk mtools
+pacman -S --needed \
+  mingw-w64-ucrt-x86_64-gptfdisk \
+  mingw-w64-ucrt-x86_64-mtools
 ```
 
 The HDD image target is optional. ISO builds only require the tools listed in
@@ -70,6 +73,10 @@ From PowerShell at the repository root:
 .\tools\windows\build.ps1
 .\tools\windows\run.ps1
 ```
+
+The wrappers retain the current Windows `PATH`, so Git for Windows and the
+active Python environment remain available inside MSYS2. The Makefile uses
+`python` from that environment for versioned output filenames.
 
 The first command runs `make all` inside MSYS2 and produces the ISO under
 `dist\`. The second command runs the most recently named ISO headlessly in

@@ -19,8 +19,9 @@ if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($projectPath)) {
     throw "Could not convert the project path for MSYS2: $projectRoot"
 }
 
-Write-Host "+ make -C $projectPath $Target"
-& $bash -lc "export PATH='$msysPath'; cd '$projectPath' && make '$Target'"
+$bashCommand = "export PATH='$msysPath':`$PATH; cd '$projectPath' && make '$Target' PYTHON=python"
+Write-Host "+ make -C $projectPath $Target PYTHON=python"
+& $bash -lc $bashCommand
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }

@@ -24,6 +24,7 @@ if (-not $Display) {
     $qemuFlags += " -display none -monitor none -serial stdio"
 }
 
-Write-Host "+ make -C $projectPath run QEMUFLAGS=$qemuFlags"
-& $bash -lc "export PATH='$msysPath'; cd '$projectPath' && make run QEMUFLAGS='$qemuFlags'"
+$bashCommand = "export PATH='$msysPath':`$PATH; cd '$projectPath' && make run PYTHON=python QEMUFLAGS='$qemuFlags'"
+Write-Host "+ make -C $projectPath run PYTHON=python QEMUFLAGS=$qemuFlags"
+& $bash -lc $bashCommand
 exit $LASTEXITCODE
