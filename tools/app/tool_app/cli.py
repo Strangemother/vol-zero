@@ -52,7 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers.add_parser(
         "first_time",
         aliases=["first-time", "f"],
-        help="prepare, build, and run (Windows requires MSYS2/Nim setup)",
+        help="prepare, build, and run (Windows uses WSL2 Ubuntu)",
     )
 
     install = subparsers.add_parser(

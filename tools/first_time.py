@@ -66,7 +66,7 @@ def run_windows_script(script: Path) -> int:
     powershell = shutil.which("pwsh") or shutil.which("powershell")
     if powershell is None:
         print(
-            "PowerShell was not found. See docs/windows.md for the native "
+            "PowerShell was not found. See docs/windows-wsl.md for the "
             "Windows setup.",
             file=sys.stderr,
         )
@@ -89,19 +89,13 @@ def main() -> int:
 
     if sys.platform == "win32":
         print(
-            "Using native Windows wrappers. Install the MSYS2 packages and "
-            "configure Nim as described in docs/windows.md first.",
+            "I notice you're running first-time on Windows. The recommended "
+            "path is WSL2 with Ubuntu. Please read docs/windows-wsl.md; "
+            "this command will check WSL and start the Linux bootstrap.",
             flush=True,
         )
-        scripts = (
-            PROJECT_ROOT / "tools" / "windows" / "build.ps1",
-            PROJECT_ROOT / "tools" / "windows" / "run.ps1",
-        )
-        for script in scripts:
-            result = run_windows_script(script)
-            if result != 0:
-                return result
-        return 0
+        script = PROJECT_ROOT / "tools" / "windows" / "first-time.ps1"
+        return run_windows_script(script)
 
     print("Installing build and QEMU dependencies...", flush=True)
     install_packages()

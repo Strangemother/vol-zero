@@ -61,9 +61,12 @@ The `tool` command is convenient for hosted builds and for launching the
 compiled image, but the Windows wrappers below do not require the package to
 be installed.
 
-On native Windows, `tool first-time` uses the PowerShell wrappers below, but
-does not install MSYS2 packages or Nim. Install those prerequisites and
-configure Nim as described above before running it.
+On Windows, `tool first-time` uses WSL2 with Ubuntu. It checks for WSL and
+Ubuntu, then runs the Linux bootstrap to install packages and Nim, obtain
+kernel dependencies, build the ISO, and run QEMU. Read
+[windows-wsl.md](windows-wsl.md) for the recommended setup and the steps needed
+if WSL or Ubuntu is not installed yet. The MSYS2 wrappers below remain
+available for manual native Windows builds.
 
 ## Build and run
 

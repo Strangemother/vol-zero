@@ -45,7 +45,7 @@ positional arguments:
     cleanup (l)         clean generated build assets
     compile (c)         build a fresh distribution ISO
     first_time (first-time, f)
-                        prepare, build, and run (Windows requires MSYS2/Nim setup)
+                        prepare, build, and run (Windows uses WSL2 Ubuntu)
     run (r)             run the compiled ISO
     lcr                 cleanup, compile, then run
     cr                  compile, then run

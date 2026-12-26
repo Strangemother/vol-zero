@@ -31,6 +31,10 @@ tool r vbox
 tool run --no-display
 ```
 
+On Windows, `tool f` follows the WSL2 Ubuntu first-time checklist described
+in [windows-wsl.md](windows-wsl.md). On Linux, it installs build requirements
+and Nim, builds the kernel, and starts QEMU.
+
 Use `tool install nim`, `tool i nim`, or simply `tool i` to install and
 configure the required Nim toolchain without starting a build. This also
 links `nim` and `nimble` in `$HOME/.local/bin`; add that directory to `PATH`
