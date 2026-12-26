@@ -187,6 +187,11 @@ add its directory to the WSL `PATH` before running the command.
 
 ## Existing Windows checkout troubleshooting
 
+If the linker reports multiple definitions of `flanterm_*` symbols from both
+`kernel/src/ext/flanterm` and `kernel_deps/flanterm`, the old checkout still
+has Flanterm at its former submodule path. The kernel Makefile excludes that
+legacy path and compiles the pinned dependency from `kernel_deps`.
+
 If the repository is under `/mnt/c` and `make all` reports:
 
 ```text

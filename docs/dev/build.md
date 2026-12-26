@@ -16,6 +16,14 @@ the default). The build also requires:
 - `qemu` for the run targets.
 - Nim 2.2.12 at `$HOME/.local/opt/nim-2.2.12/bin/nim` for the kernel sources.
 
+### Flanterm location
+
+Flanterm's canonical checkout is the pinned Git submodule at
+`kernel_deps/flanterm`. `kernel/get-deps` initializes it along with the other
+kernel dependencies. The former `kernel/src/ext/flanterm` path is obsolete;
+the kernel build ignores that legacy location and compiles Flanterm from
+`kernel_deps` only.
+
 The `tool c` and `tool c app` commands download and unpack the Nim archive
 from [nim-lang.org](https://nim-lang.org/download/nim-2.2.12-linux_x64.tar.xz)
 when it is missing.

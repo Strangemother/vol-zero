@@ -131,9 +131,11 @@ ifeq ($(LD_HAS_NO_PIE),1)
         -no-pie
 endif
 
+# Older checkouts may retain Flanterm at its former submodule path. The
+# pinned dependency copy under kernel_deps is authoritative.
 # Use "find" to glob all *.c, *.S, and *.asm files in the tree and obtain the
 # object and header dependency file names.
-override SRCFILES := $(shell { find -L src -type f; cd $(DEPS_DIR) && find -L cc-runtime/src flanterm/src -type f; } 2>/dev/null | LC_ALL=C sort)
+override SRCFILES := $(shell { find -L src -type f ! -path 'src/ext/flanterm/*'; cd $(DEPS_DIR) && find -L cc-runtime/src flanterm/src -type f; } 2>/dev/null | LC_ALL=C sort)
 override CFILES := $(filter %.c,$(SRCFILES))
 override NIMFILES := $(filter src/main.nim,$(filter %.nim,$(SRCFILES)))
 override ASFILES := $(filter %.S,$(SRCFILES))

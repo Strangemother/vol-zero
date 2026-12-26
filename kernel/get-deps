@@ -34,6 +34,7 @@ clone_repo_commit() {
 
 rm -f "$depsdir/.deps-obtained"
 
+# Flanterm is pinned as a root Git submodule rather than cloned independently.
 git -C "$repo_root" submodule update --init -- kernel_deps/flanterm
 
 clone_repo_commit \
