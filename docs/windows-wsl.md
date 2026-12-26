@@ -5,6 +5,25 @@ WSL2 with Ubuntu is the recommended Windows deployment path for this project (be
 The build uses GNU make, POSIX shell commands, x86-64 ELF tools, xorriso, and QEMU, so running it inside Linux avoids most Windows shell and path
 compatibility problems.
 
+## TL;DR
+
+Fundamentally, you just need WSL2 and Ubuntu:
+
+```bash
+cd /mnt/c/dev/vol-zero
+python3 -m venv env
+. env/bin/activate
+python -m pip install -e tools/app
+tool f
+```
+
+Running commands is the same as in Linux:
+
+```sh
+(env) clara@DESKTOP-TMOHNFB:/mnt/c/dev/vol-zero$ tool --help
+```
+
+
 ## Install WSL2
 
 From native Windows, `tool f` checks whether Ubuntu is installed. If it is missing, it opens a new Administrator PowerShell window, and runs the Ubuntu installation command. 

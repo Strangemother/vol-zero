@@ -1,9 +1,10 @@
-pacman -S --needed make# Windows development
+
+> Note: This guide assumes a native Windows setup, consider [WSL installation](windows-wsl.md).
 
 The supported Windows setup uses [MSYS2](https://www.msys2.org/) for the
-POSIX build environment. The repository's Makefiles use GNU make recipes such
-as `sed`, `rm`, `cp`, `dd`, and `tar`; running them from plain PowerShell or
-from `cmd.exe` will not provide those commands consistently.
+POSIX build environment. The repository's Makefiles use GNU make recipes such as `sed`, `rm`, `cp`, `dd`, and `tar`; running them from plain PowerShell or from `cmd.exe` will not provide those commands consistently.
+
+
 
 ## Install list
 

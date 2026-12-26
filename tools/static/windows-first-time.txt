@@ -1,14 +1,9 @@
+
 I notice you're running `tool first-time` in native Windows (such as Git CMD or PowerShell). 
-This command must be run from Ubuntu on WSL2. 
 
-Stopping before running native build commands.
-If Ubuntu is missing, PowerShell (as Administator) window and install it. Manual setup step: docs/windows-wsl.md.
+This command must be run from "Ubuntu" on WSL2. 
 
-Follow docs/windows-wsl.md, then open "Ubuntu" and run this from the repository root:
++ Open "Ubuntu"
 
-  python3 -m venv env
-  . env/bin/activate
-  
-  python -m pip install -e tools/app
-  
-  tool f
+Read setup here: docs/windows-wsl.md
+
