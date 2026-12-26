@@ -32,7 +32,7 @@ task buildKernel, "Build the freestanding VOL kernel module":
 
   # Avoid linking stale objects after modules are moved or renamed.
   exec "rm -rf " & quoteShell(nimcache)
-  exec nim & " " & nimFlags & " --define:freestanding --define:kernelVersion=" & kernelVersion &
+  exec nim & " " & nimFlags & " --define:freestanding --define:KERNEL_VERSION=" & kernelVersion &
     " --nimcache:\"" & nimcache & "\" " & source
 
   # Nim emits one C object per module. Collect every generated object so new
