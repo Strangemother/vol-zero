@@ -8,6 +8,7 @@ test -z "$srcdir" && srcdir=.
 cd "$srcdir"
 depsdir="../kernel_deps"
 mkdir -p "$depsdir"
+repo_root="$(git rev-parse --show-toplevel)"
 
 clone_repo_commit() {
     if test -d "$2/.git"; then
@@ -33,6 +34,8 @@ clone_repo_commit() {
 
 rm -f "$depsdir/.deps-obtained"
 
+git -C "$repo_root" submodule update --init -- kernel_deps/flanterm
+
 clone_repo_commit \
     https://github.com/osdev0/freestanding-c-hdrs.git \
     "$depsdir/freestanding-c-hdrs" \
@@ -47,11 +50,6 @@ clone_repo_commit \
     https://github.com/Limine-Bootloader/limine-protocol.git \
     "$depsdir/limine-protocol" \
     da65184e91f80fcb397270121b1e2515a11e01ee
-
-clone_repo_commit \
-    https://github.com/mintsuki/flanterm.git \
-    "$depsdir/flanterm" \
-    3e311fe2ce4f663273c22d1a229745bc53afa930
 
 touch "$depsdir/.deps-obtained"
 

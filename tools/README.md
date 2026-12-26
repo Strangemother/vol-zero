@@ -11,10 +11,12 @@ Install the `tool` to run the various utilities from the loader. Alternatively e
 
 ### Install the App
 
-To install the application scripts, navigate to the `tools/app/` directory and run the installation command:
+From the repository root, install the application in editable mode. The `tool`
+command imports sibling modules from the checkout, so a regular install does
+not include everything it needs:
 
 ```sh
-$ pip install .
+$ python -m pip install -e tools/app
 
 # run it.
 $ tool -h
