@@ -170,6 +170,10 @@ def documentation_view(requested_path: str):
 	if not document_path.is_file() or document_path.suffix.lower() != ".md":
 		abort(404)
 
+	return render_documentation_file(document_path)
+
+
+def render_documentation_file(document_path: Path):
 	relative_path = document_path.relative_to(DOCS_ROOT).with_suffix("")
 	parent_path = relative_path.parent
 	parent_url = "/docs/"
@@ -193,7 +197,11 @@ def documentation_view(requested_path: str):
 
 @app.get("/docs/")
 def documentation_root():
-	return documentation_directory_view(DOCS_ROOT)
+	index_path = DOCS_ROOT / "indicies" / "docs_index.md"
+	if not index_path.is_file():
+		# abort(404)
+		return documentation_directory_view(DOCS_ROOT)
+	return render_documentation_file(index_path)
 
 
 def documentation_directory_view(directory: Path):
