@@ -13,19 +13,19 @@
 <body{% block body_class %}{% endblock %}>
     <main class="page-shell">
         {% block pre_header %}{% endblock %}
-        <header class="site-header">
-            <div class="left-container">
+        <header class="site-header column-container">
+            <div class="left">
                 <a class="site-title" href="/">VOL kernel <span class="version">{{ project_version }}</span></a>
             </div>
 
-            <div class="center-container">
+            <div class="center">
                 <nav class="site-navigation" aria-label="Main navigation">
                     <a class="github-link" href="/src/">Source</a>
                     <a class="github-link" href="/docs/">Docs</a>
                 </nav>
             </div>
             
-            <div class="right-container">
+            <div class="right">
                 <a class="github-link" target="_blank" href="{{ github_url }}">GitHub</a>
             </div>
         </header>
@@ -38,6 +38,28 @@
                     <div class="divider">/</div>
                     <div class="filename">{{ filename }}</div>
                 </div>
+            </div>
+
+            <div class="footer-links-and-logo column-container">
+                <div class="left">
+                    <ul>
+                        <li>
+                            <a href="#">Home</a>
+                        </li>
+                        <li>
+                            <a href="#">Source Docs</a>
+                        </li>
+                        <li>
+                            <a href="#">Written Docs</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="center">
+                    <div class="logo-container">
+                        <div class="footer-logo"></div>
+                    </div>
+                </div>
+                <div class="right"></div>
             </div>
         </footer>
     </main>
