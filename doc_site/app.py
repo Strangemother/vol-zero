@@ -172,7 +172,10 @@ def documentation_view(requested_path: str):
 	return render_documentation_file(document_path)
 
 
-def render_documentation_file(document_path: Path):
+def render_documentation_file(
+	document_path: Path,
+	entries: list[dict[str, str]] | None = None,
+):
 	relative_path = document_path.relative_to(DOCS_ROOT).with_suffix("")
 	parent_path = relative_path.parent
 	parent_url = "/docs/"
@@ -188,6 +191,7 @@ def render_documentation_file(document_path: Path):
 		file_extension="md",
 		parent_url=parent_url,
 		source_path=f"docs/{relative_path.as_posix()}",
+		entries=entries,
 		**page_location(document_path, is_file=True),
 	)
 
@@ -198,7 +202,10 @@ def documentation_root():
 	if not index_path.is_file():
 		# abort(404)
 		return documentation_directory_view(DOCS_ROOT)
-	return render_documentation_file(index_path)
+	return render_documentation_file(
+		index_path,
+		entries=documentation_directory_entries(DOCS_ROOT),
+	)
 
 
 def documentation_directory_view(directory: Path):

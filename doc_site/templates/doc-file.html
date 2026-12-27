@@ -67,6 +67,21 @@
             {{ code_to_html(file_content, file_extension) }}
         </section>
         {% endif %}
+
+        {% if entries is not none %}
+        <section class="metadata">
+            <h2>Files</h2>
+            <ul class="file-list">
+                {% for entry in entries %}
+                <li>
+                    <a href="{{ entry.url }}">{{ entry.name }}{% if entry.kind == "directory" %}/{% endif %}</a>
+                </li>
+                {% else %}
+                <li>No documentation files or directories.</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
     </div>
     <div class="toc-list-container">
         {% if module %}
