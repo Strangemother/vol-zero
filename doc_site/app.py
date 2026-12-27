@@ -66,7 +66,7 @@ app.jinja_env.globals["github_url"] = GITHUB_URL
 
 @app.get("/")
 def home():
-	index_path = DOCS_ROOT / "indicies/docs_index.md"
+	index_path = DOCS_ROOT / "indicies/index.md"
 	documentation = index_path.read_text(encoding="utf-8") if index_path.is_file() else None
 	return render_template(
 		"index.html",
