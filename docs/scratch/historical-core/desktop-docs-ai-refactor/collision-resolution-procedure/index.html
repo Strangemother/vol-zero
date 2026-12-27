@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/collision-resolution-procedure | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/collision-resolution-procedure</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13</p>
+<h1>Collision Resolution Procedure</h1>
+<p>Purpose: Provide a minimal repeatable method to finalize canonical term selection without inventing new terminology.</p>
+<h2>Inputs</h2>
+<ul>
+<li>Candidate terms set (from term-collisions.md)</li>
+<li>Current glossary entry/entries</li>
+<li>Source file occurrence counts (manual tally)</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>Verify Collision: Confirm both (or more) terms appear in glossary or source docs referencing same concept. (Source: term-collisions.md)</li>
+<li>Source Specificity Check: Prefer term whose definition is cited by the most specific file describing behavior (e.g., graph pointer.md for pointer tape). (Source: glossary.md, graph pointer.md)</li>
+<li>Frequency Tally: If specificity ties, count occurrences across source docs; higher count wins. (Source: glossary usage pattern – no rule previously, formalized here referencing existing need in term-collisions.md)</li>
+<li>Canonical Selection: Choose winning term; alternate forms become aliases placed immediately after canonical per alias policy. (Source: policy-alias-format.md)</li>
+<li>Glossary Update: Collapse duplicates, insert Aliases line citing same primary source unless alias uniquely sourced. (Source: glossary.md current structure)</li>
+<li>Collisions Catalog Update: Mark collision RESOLVED with canonical term and status. (Source: term-collisions.md pattern)</li>
+<li>Changelog Entry: Record resolution under Normalization section. (Source: CHANGELOG-docs.md practice)</li>
+</ol>
+<h2>Decision Tie Breakers</h2>
+<p>Order of precedence if ambiguity remains after Steps 2–3:</p>
+<ol>
+<li>Earlier introduction date (implied by older source file Last-Touched if present) (Source: relocation/promotion record pattern referencing chronology)</li>
+<li>Shorter, clearer term (brevity preference implied by consolidation practice in glossary normalization)</li>
+<li>Retain historical variant as alias (Source: alias normalization approach)</li>
+</ol>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Automated Occurrence Counting
+Needed:</p>
+<ul>
+<li>Scripted method or documented manual <a class="glossary-ref" href="../../../../glossary.md/#template"><abbr title="Nim language compile-time construct">template</abbr></a> for counting term appearances</li>
+<li>Threshold for ignoring minor variants (case, punctuation)
+Candidate Sources: glossary.md, term-collisions.md</li>
+</ul>
+<p>Verbatim scope: glossary.md, term-collisions.md, policy-alias-format.md, CHANGELOG-docs.md, graph pointer.md only.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">collision-resolution-procedure.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

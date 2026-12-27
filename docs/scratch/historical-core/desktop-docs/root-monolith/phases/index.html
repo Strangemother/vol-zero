@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/root-monolith/phases | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/root-monolith/phases</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Phase 0</h1>
+<p>The initial stages currently required for the monolith readification into <em>base OS</em> mode, where the OS may handle standard operations. In the monolith stage this is the very first step to building the base OS, then hand-off to basic operations such as the forever loop for REPL and "applications"</p>
+<ul>
+<li>"wake" from the magicnumber hand-off or a simulated power-on event
+The handoff occurs with an address pointer to spawn the exe process.</li>
+<li>(currently undefined) perform power on, any pin tests, or register tests
+monlith functionality to ensure the root binary can load</li>
+</ul>
+<p>The monolith is the runtime root of the <a class="glossary-ref" href="../../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>. One monolith should cater for a cluster of device types.</p>
+<ul>
+<li><p>run 'root binary' and setup the blank space for the incoming functions (wipe runtime)</p>
+</li>
+<li><p>create root language, core method and class setup
+These build upon the underlying runtime calls for <em>type</em>, <em>ints</em> and a pointer <em>object</em>, producing the root accessible functions of "system", "registers" etc...</p>
+</li>
+<li><p>load virtual-ram functions for writing to memory</p>
+</li>
+<li><p>Enable/install enforced code - such as first-load AOP extensions and updates.
+the information is baked within the monolith and may be updated through protected changes during system events. Fundamentally this exists as a byte array of code objects loaded as extra lib packages leveraging an API to adapt root functionality.</p>
+</li>
+<li><p>load text print, disk tools, and other fundamental functions</p>
+</li>
+<li><p>read and register store 'house' events, such as <em>wake state</em> or pin interuptts.</p>
+</li>
+<li><p>Perform last call changes given memory, root tools, and an 'init config' in the register</p>
+</li>
+<li><p>given the new (empty runtime) suite first user 'tape' into memory
+This is likely a bin file from the HOST directory on storage such as:</p>
+<ul>
+<li>Flash SD cards</li>
+<li>Network calls</li>
+<li>'baked' data within the bin or loaded graphs</li>
+<li>A <em>real</em> file in the HOST directory</li>
+<li>at a register position (with length)</li>
+</ul>
+<p>It contains system relevent startup, user config and any <em>last state</em> actions</p>
+</li>
+<li><p>read functions and continue tape loadout</p>
+</li>
+</ul>
+<p>Once the full user tape is loaded into memory the core functionality is prepped - with call functions and data ready for access. The next stage is loading more complex tools for the OS, such as:</p>
+<ul>
+<li>Event Stack + Scheduler</li>
+<li>Filesystem</li>
+<li>Graph based memory</li>
+<li>multiprocessing</li>
+<li>REPL</li>
+</ul>
+<p>etc... Once these monolith products are ready, the user OS tools are initiated for the GUI.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs/root-monolith</div>
+                    <div class="divider">/</div>
+                    <div class="filename">phases.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

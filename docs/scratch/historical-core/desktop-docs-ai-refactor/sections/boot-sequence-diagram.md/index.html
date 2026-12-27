@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/boot-sequence-diagram | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/boot-sequence-diagram</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Boot Sequence Diagram (Textual Stub)</h1>
+<p>Purpose: Provide linear ordered list of explicitly referenced boot / startup stages without adding unstated transitions.</p>
+<h2>Linear Stage List (Sourced Statements Aggregation)</h2>
+<ol>
+<li>Boot zim sem executes store using SEM TAPE into new memory reference (mcom) (Source: <a href="../../../docs/boot.md/">boot.md</a>; <a href="../../../docs/core/boot.md/">core/boot.md</a>)</li>
+<li>mcom holds loading step values as a TAPE string (Source: <a href="../../../docs/boot.md/">boot.md</a>; <a href="../../../docs/core/boot.md/">core/boot.md</a>)</li>
+<li>Config and kernel address written to mcom TAPE location by boot sem (Source: <a href="../../../docs/boot.md/">boot.md</a>; <a href="../../../docs/core/boot.md/">core/boot.md</a>)</li>
+<li>Pointer 0 executable unpacked and loaded into primary allowed memory (Source: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>)</li>
+<li>Pointer steps into position 0 (default) then magic value sends pointer to first position (Source: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>)</li>
+<li>During zero state there is no graph, pointer stepper, or OS (Source: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>)</li>
+<li>Base language construct stepping from turing complete bios to +1 layer initialises first run routines (Source: <a href="../../../docs/top%20level.md/">top level.md</a>; <a href="../../../docs/core/Procedure%20Graph.md/">Procedure Graph.md</a>)</li>
+<li>Loop walks a tree of pointers; each pointer executes code (Source: <a href="../../../docs/core/Procedure%20Graph.md/">Procedure Graph.md</a>; <a href="../../../docs/the%20loop.md/">the loop.md</a>)</li>
+</ol>
+<h2>Observed Entities (Names Only)</h2>
+<ul>
+<li>boot zim sem</li>
+<li>SEM TAPE</li>
+<li>mcom</li>
+<li>config / kernel address</li>
+<li>pointer 0 executable</li>
+<li>magic value</li>
+<li>zero state</li>
+<li>bios</li>
+<li>loop</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Stage Boundaries
+Needed:</p>
+<ul>
+<li>Explicit delineation of when zero state ends and first run routines begin</li>
+<li>Criteria to declare loop start readiness
+Candidate Sources: <a href="../../../docs/boot.md/">boot.md</a>, <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>, <a href="../../../docs/top%20level.md/">top level.md</a></li>
+</ul>
+<p>Incomplete: Error / Retry Flow
+Needed:</p>
+<ul>
+<li>Behavior on invalid SEM TAPE</li>
+<li>Fallback if pointer 0 unpack fails
+Candidate Sources: <a href="../../../docs/boot.md/">boot.md</a>, <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a></li>
+</ul>
+<p>Incomplete: BIOS to Loop Handoff Markers
+Needed:</p>
+<ul>
+<li>Observable marker(s) signaling transition to primary loop</li>
+<li>Memory sanitation steps between phases
+Candidate Sources: <a href="../../../docs/top%20level.md/">top level.md</a>, <a href="../../../docs/the%20loop.md/">the loop.md</a></li>
+</ul>
+<p>Incomplete: Timing Targets
+Needed:</p>
+<ul>
+<li>Allocation of <5s target across stages (if any specified later)</li>
+<li>Measurement reference points
+Candidate Sources: <a href="../../../docs/boot.md/">boot.md</a></li>
+</ul>
+<p>Verbatim scope: <a href="../../../docs/boot.md/">boot.md</a>, <a href="../../../docs/core/boot.md/">core/boot.md</a>, <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>, <a href="../../../docs/top%20level.md/">top level.md</a>, <a href="../../../docs/core/Procedure%20Graph.md/">Procedure Graph.md</a>, <a href="../../../docs/the%20loop.md/">the loop.md</a> only.</p>
+<hr />
+<h3>Promotion Record</h3>
+<p>Promoted to Working-Spec on 2025-09-13 referencing promotion-plan.md Batch 1.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/sections</div>
+                    <div class="divider">/</div>
+                    <div class="filename">boot-sequence-diagram.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

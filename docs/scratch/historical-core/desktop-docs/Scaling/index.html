@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/Scaling | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/Scaling</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Scaling</h1>
+<p>Status: Source
+Relocated: See extracted summaries in ../../ai-docs/sections/ (mesh-role-derivation.md)</p>
+<p>Scaling overlays Visual, Distribution and Hardware.</p>
+<h2>Visual</h2>
+<p>Generally talking about screen size, the visual scaling should cater for a large range of interfaces and sizes
+Starting at 1x1 inch for IOT displays up to the standard 1080p and 4K resolutions.</p>
+<p>Overally the 'framebuffer' amd 'container' output translators manage standard displays as they VDU
+manages graphics. In addition Containers can utilize GPU in a client.</p>
+<p>Smaller units and custom displays (eink) have their own API to bridge.</p>
+<p>As an alternative setup for HOST display, a more-powerful system can run one or more <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> and CONTAINERS.
+Desktop machinery can run mutilply CONTAINERs for each display.</p>
+<h2>Hardware</h2>
+<p>As <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> manifests as the CORE machine, a runtime with REPL and a VDU the hardware can scale independently to the <em>running suite</em> the runtime and session.
+Using a CORE of custom linux the hardware platform i only limited by build targets and will CPU scale accorindgly.</p>
+<p>As the session-runtime and RUNTIME don't need the CORE = running as:</p>
+<ul>
+<li>a distributed environment with the session runnning off the interating hardware</li>
+<li>A RUNTIME running as an app (such as an exe) network connecting to a CORE</li>
+</ul>
+<h2>Distribution</h2>
+<p><a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is naturally distributed - meaning it is designed at the CORE and RUNTIME to work within more than one consistent platform.
+The main CORE linux image is small with the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> machinery mataining the entire system.
+A visual connection may be XDISPLAY or Framebuffer but a better choice is the CONTAINER running on isolated from the CORE.</p>
+<p>Core utilities and applications are distributed to other CORE or NODE machinery. Each Leaf performs a unique task to communicate back
+into the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> mesh - collected by the master system.</p>
+<p>As an alternative setup for HOST display, a more-powerful system can run one or more <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> and CONTAINERS.
+Desktop machinery can run mutilply CONTAINERs for each display.</p>
+<p>The CORE is a best place for the main system, allowing a complete take-over. But the RUNTIME may exist on the HOST and designed to connect
+as a NODE for remote session work.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">Scaling.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

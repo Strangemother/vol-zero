@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/crc-service | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/crc-service</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Data secruity</h1>
+<p>To secure the bios data, the values stored within bit memory should be tested upon read/write and periodically.</p>
+<p>When a Byte is written or read, test the CRC of the target block. If the CRC fails the data is suspicious and should be revoked.</p>
+<p>Through a periodical background checker, recompute the bits and test against the CRC record. This should occur outside the current system resource (off the main CPU) within a locked lower frame, with the ability to access lower memory.</p>
+<h2>Why</h2>
+<p>At the root level the bits in RAM should be protected. This can occur much later however I feel it's important to bake the security tooling into the core. As this manifests as a <em>unikernel</em>, the "bios bits" are somewhat exposed, allowing a bad-actor to manipulate those bits through a shared-memory hack.</p>
+<p>To mitigate the ability to randomly flip bits in a secure space we test these secure records in another location, on another CPU or sandboxed process. This has shared-memory view access of the monolith bios bits.</p>
+<p>The CRC machine can compute bits upon request, and potentially store the value for a later test.</p>
+<h1>Hard Protection</h1>
+<p>When enabled to "hard protect" for read or write will test the <em>current</em> CRC for the action occurs. If the CRC is incorrect, the action will fail.</p>
+<p>When protecting BIOS bits in a background mode, a r/w failure may occur in a full destruction of the owning service and/or the target process. If the target process is the BIOS, this will result in a catastrophic failure of the monolith and all <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> resources.</p>
+<h2>Background flips</h2>
+<p>As this case notes a background bit flip, it may be too late to catch the bad-actor. A bad actor may be:</p>
+<ul>
+<li>Software mismanagement</li>
+<li>A hardware fault</li>
+<li>Black-Hat hacking</li>
+<li>Cosmic Ray</li>
+</ul>
+<p>Recovery would by nice, but the first solution should be absolute security, with a complete wipe of the fautly data and a reset.</p>
+<h2>Foreground (layer) flips</h2>
+<p>Any value written through the current context is subject to the security rules of that layer. In the lowest BIOS frame the bits are open to read write, however in upper frames (and the visual layer) The user writes are subject to AOP tests before the literal writes.</p>
+<h3>Immediate Action</h3>
+<p>An immediate flip occurs during the read/write of a lowest frame change. In these cases the layer has access to the BIOS facade, where read/write is done through the root layers. The function tests the CRC before the entry and result in a memory fault if a failure occurs.</p>
+<ol>
+<li><a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is awake, BIOS bits are CRC safe</li>
+<li>a bad actor flips a bios bit</li>
+<li>The user performs a "read"</li>
+<li>The function call fails yielding an error.</li>
+</ol>
+<h3>Late action</h3>
+<ol>
+<li><a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is awake, BIOS bits are CRC safe</li>
+<li>a bad actor flips a bios bit</li>
+<li>the background test marks a change</li>
+<li>An error cascade through owning services.</li>
+</ol>
+<h1>Verified Writes</h1>
+<p>For a stringent security routine the CRC service should allow access to read and write given a token or permissions from the user. This should occur as a separate step to the r/w action.</p>
+<ol>
+<li>User makes a (unsaved) bit change</li>
+<li>User <em>requests write access</em></li>
+<li>The CRC machine tests securities</li>
+<li>Write "keypass" to the correct memory location</li>
+<li>return a success response to the caller</li>
+<li>The write occurs + A new CRC is calculated</li>
+</ol>
+<h2>Access Request</h2>
+<p>The CRC service exists independently of the user services, on the message bus and shared-memory within its own MCU or CPU+thread.</p>
+<p>Fundamentally it should not be possible to alter the service state manually, only asking <em>if X is okay</em>. The CRC machine requires access to the bits its protecting, however this may be a security fault itself. As such the <em>startup process</em> for a single CRC validator reads bits as per its own temporary permissions.</p>
+<ol>
+<li>CRC machine wake up</li>
+<li>Receives "compute this" on a shared memory location</li>
+<li>The value is stored against the known memory location</li>
+<li>respond OK</li>
+</ol>
+<p>Updates and tests similarly maintain no access questions. Tests should query if the current memory is okay:</p>
+<ol>
+<li>receive "Is this okay" on a shared memory location</li>
+<li>compute the CRC, asset equals on the same named memory location slotname</li>
+<li>return response</li>
+</ol>
+<p>An update should ask for a <em>write</em> allowance. Without the pre-certification, the next CRC test will fail - likely within the function used to call <em>write</em></p>
+<ol>
+<li>User service requests a "Write CRC"</li>
+<li>CRC Machine tests the user space</li>
+<li>Write validation bits within the user space</li>
+<li>respond with a write key</li>
+<li>User performs a 'write', providing the bits and key</li>
+<li>The write message tests the <em>given</em> user space (hopefully the same), and the new key</li>
+<li>respond OK.</li>
+<li>strip bits from the user space.</li>
+</ol>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">crc-service.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/top level | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/top level</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Top level imports</h1>
+<p>Starting at the RING 0 or layer zero of the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> terminal the base libraries for core operation.</p>
+<h2>HOSTLESS (ROOT OS)</h2>
+<p>The less pressured option is a 100% <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> kernel, maintaining all the operations of the given HOST. This involves building an OS from scratch - and I won't do a better job than the existing.</p>
+<p>Therefore akin to all other operating systems, a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> kernel wraps busybox or another linux kernel.
+A this point the low procedure calls (or inter process communication) are handled safely, allowing the selection of an alternative CPU runtime such as RTOS.</p>
+<p>The <a class="glossary-ref" href="../../../../glossary.md/#bootloader"><abbr title="Initial program loader for the OS">bootloader</abbr></a> is pretty cheap to make with copy/paste from the internet, but a better loader such as GRUB exists.</p>
+<h2>HOST</h2>
+<p>For a Virtual Operating Layer the HOST provides a layer of OS abstraction. Given any host operating system a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> will perform upon the same runtime, providing a layer of agnosticism for incoming services.</p>
+<p>An optimal HOST defines an Operating System compatible with the given C <em>exeutable</em>. Compilation already caters for:</p>
+<ul>
+<li>AMD 64bit windows (EXE, COM)</li>
+<li>AMD 64bit linux (SO)</li>
+</ul>
+<p>Other expected targets are:</p>
+<ul>
+<li>ARM Android</li>
+<li>Apple iOS, second gen+ (2 CPU core+) minor and major platforms</li>
+<li>Intel 64/32bit Windows/Linux</li>
+</ul>
+<p>Fundamentally with a Linux kernel core as a HOST the deployment options are limited to the compiler. Therefore overall the expected beta should work upon:</p>
+<ul>
+<li>Linux Kernel: Tinycore/Busybox; other majors</li>
+<li>Andriod, Linux, Windows</li>
+<li>64bit 32bit platforms</li>
+</ul>
+<p>Pretty much all the major platforms.</p>
+<h2>TERMINAL</h2>
+<p>Once <em>deployed</em> the BIOS, System and base runtime exist within a separate thread. Communication through a federated pipe owned by the system.</p>
+<p>At this level there are no services or actions, the base operating modules are applied given a hand-off from the <code>system.configure</code>. The initial interface maintains its own CLI - being <em>non</em>-headless. Once deployed - it's a consideration to provide a headless <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> VM.</p>
+<p>Base <code>TYPES</code> are set such as <code>int</code>, <code>float</code>, <code>chr</code> along with basic class construction methods such as <code>type</code>, <code>staticmethod</code> ... Exotic types for BIOS operation are set such as <code>oct</code>, <code>Exception</code>, <code>raise</code> etc...</p>
+<p>The core BIOS terminal is Turing complete, given enough framework from C.</p>
+<p>The runtime terminal can run HEADLESS or with an interpreter. It provides access to the available imports and master configuration. Given the ZERO state of the machine at this point - there is little to speak about permissions or services. Fundamentally the system configures then sits for input.</p>
+<p>Once the <code>system</code> has configured the <code>head</code> using the <code>scope</code> from the <code>bios</code> the entire session is deleted, leaving no variables in memory.</p>
+<p>At this point a user may take control - providing instructions as Layer 0.</p>
+<p>The first routine to import should be a <code>configuration</code> of some sort. Loading runtime core services and essentially <em>starting</em> an operating interface.</p>
+<h1>Imports</h1>
+<p>Within an active runtime the system routes all imports through the BIOS. The runtime should <em>event</em> this and continue with imports. At pre-initialization of Level 0, no core system libraries or routines exist for access. They should be imported and installed.</p>
+<p><em>Fundamental operations are in-progress</em></p>
+<p>Each defined article is a system core service <em>(*routine?)</em> for base runtime. These fundamental components abstract OS essentials for Level 1+ the GUI.</p>
+<h2>Root Types</h2>
+<p>A range or root system types to work within the turing Layer 0. If your a C or Python developer you may notice something fishy with my <em>new</em> root types...</p>
+<p>runtime <code>root types</code> are compiled into the runtime.</p>
+<ul>
+<li>simple type</li>
+<li>complex types</li>
+<li>abstracted complex types</li>
+<li>root math</li>
+<li>string types</li>
+<li>root classing</li>
+<li>root methods</li>
+<li>root interrupt</li>
+</ul>
+<p>A root var may be one of a <code>simple type</code>:</p>
+<pre><code>int
+float
+bool
+True
+False
+None</code></pre>
+<p><code>complex types</code> manage simple types:</p>
+<pre><code>tuple
+set
+list</code></pre>
+<p><code>abstracted complex types</code> provide a OOP layer for <code>complex types</code></p>
+<pre><code>object
+dict</code></pre>
+<p>abstracted complex types are <code>system</code> managed. An abstract complex provides some other types not listed.</p>
+<p><code>root math</code> functions:</p>
+<pre><code>complex
+abs
+max
+min
+divmod
+pow
+range
+round
+sum</code></pre>
+<p><code>string types</code> for basic string character manipulation:</p>
+<pre><code>ascii
+ord
+bin
+chr
+str</code></pre>
+<p>Complex class structures build upon the given <code>abstracted complex types</code>.</p>
+<p><code>root classing</code> for OOP design:</p>
+<pre><code>type
+super
+classmethod
+frozenset
+callable
+property
+isinstance
+issubclass
+staticmethod</code></pre>
+<p>Methods for class and memory references. The <code>root methods</code>:</p>
+<pre><code>setattr
+getattr
+delattr
+hasattr
+hash
+id
+len</code></pre>
+<p>Runtime <code> root interrupt</code> types:</p>
+<pre><code>Exception
+KeyboardInterrupt
+NotImplemented
+StopIteration
+GeneratorExit
+StopAsyncIteration
+SystemExit
+TaskletExit</code></pre>
+<hr />
+<p>HAHA gotcha! Indeed these are <em>burnt into</em> the runtime with all the concepts collected from existing C and python libraries. They may the same lib or a stolen name - in either case I thank the open-source community for naming my variables and writing some code for me.</p>
+<p>The incoming modules define <em>these</em> top-level appliances utilizing the <code>root types</code>.</p>
+<h2>filesystem</h2>
+<p>The base IO for persistent data stored locally within freely addressable memory. Dubbed a VFS for "Virtual [Operating Layer] File System" <em>(*another name?)</em> with CLI pinched from C standard STDIO</p>
+<ul>
+<li><code>open</code>, <code>close</code>... and other base operations</li>
+<li>Encryption, Decryption, Auto hashing.</li>
+</ul>
+<p>Extending further than traditional file data. A example <em>file</em> consists of some meta data, a data dictionary and data segments defined as hash managed blocks of bytes.</p>
+<p>As a quick overview:</p>
+<ul>
+<li>A <em>file</em> is a random access dictionary of addresses to uneven chunks of bytes within memory</li>
+<li>Each <em>file</em> maintains a recorded hash of the current state calculated upon each write to a file structure.</li>
+<li>The <code>filesystem</code> maintains an open hash until a file is closed writing to <em>file</em> meta</li>
+<li>meta of a file holds <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> persistent information of the <em>file</em> data dictionary such as local name and immediate hash.</li>
+</ul>
+<p>The data segments exist without an associated file loaning addresses through a linear dictionary only accessible through the <code>filesystem</code>. A virtually allocated memory table persists a record of real memory location to a given hash address.</p>
+<p>This serves as a safety mechanism for overwriting addresses. Moving data segments is not required; as a file does not maintain a <em>linear</em> address list. Therefore a data segment does not need to live with a <em>file</em></p>
+<pre><code>filesystem
+    open
+    close
+
+
+fileio -&gt; write byte --&gt; put to MEM on assigned ADDRESS -&gt; spill to new segments
+                     |
+                     |-&gt; calculate persistent hash
+ -&gt; save close       |-&gt; write hash to meta -&gt; put floating segments to persistent -&gt; clean mem</code></pre>
+<h2>CPU (threading)</h2>
+<p>The CPU module and importable provides a CPU Task management and threading control to distribute work across a systems given hardware threads. the wake, sleep feature for any given task is mostly handled manually although thread locking and noise control should the handled by the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a></p>
+<pre><code>cpu
+    spawn
+    exec
+    _close_</code></pre>
+<p>There is a lot more to be applied here. However the given api will provide a user with:</p>
+<ul>
+<li>Immediate stateless tasks</li>
+<li>Headless or non-headless spawning of tasks and long-process schedules</li>
+<li>Lockless CPU threading (no suck thing as a thread lock)</li>
+<li>scheduling; cooperative and preemptive</li>
+<li>automated interprocess communication with pipes or data-segment hand-off</li>
+<li>True runtime detachment (allowing run-away zombies) with atomic execution across tasks</li>
+<li>microthreading; self-serving processes for short periods?!</li>
+<li>OS independent tasks</li>
+</ul>
+<h2>network</h2>
+<p>A top level module dedicated to all things inbound and outbound. All ports, and devices are managed through this. Without the <code>network</code> module elements such as <em>mounting a LAN card</em> is not possible.</p>
+<p>Catering to personal requirements and anything I can think of with regards to packages for networking some items will overlap with other top level modules</p>
+<pre><code>network
+    devices
+        local (lan)
+            ... intel
+        wide (wan)
+            ... intel
+        wireless (wlan)
+            ... broadcom
+    ipfs
+        ... ipfs mounting</code></pre>
+<h2>compile</h2>
+<p>A compiler built into the runtime serves for live assembly of class code. A unit is compiled into the HOST or VFS type to run faster as an optimized C conversion. At the moment this is <code>gcc</code> wrapped into the code with enough bits to run for compiling <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> modules. This will change to TinyC hopefully.</p>
+<ul>
+<li><p>receive a VFS or HOST source to compile as a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> module</p>
+<p>compile
+source</p>
+</li>
+</ul>
+<h2>assembly</h2>
+<p>An assembly tool built into the runtime serves for live assembly of *NASM? code and read executable instructions generated by the compiler. This is used for user API and internal debugging.</p>
+<pre><code>assembly
+    read(source/package)
+    compile
+    disassemble
+    ...</code></pre>
+<h2>interface</h2>
+<p>A majority of the UI is offset to other hardware - such as VGA / GDI or direct to GPU using a suite of given service drivers for interfacing with major cards.
+I feel the easiest (and smoothest) route through OPENGL or GL in general can leverage web and desk with the same API. To serve on the desk through a HOST using a gl engine.</p>
+<p>By designing a translation language for device to GL to transport across networks. Essentially this is RDP so utilizing DirectShow and Xserver seem like the best option for HOST served VOLs</p>
+<h2>Health</h2>
+<p>A doctor/anti-virus/defragger/verifier management unit for keeping a the system health. Primarily I see it as a sandbox task verifying background services and testing files.</p>
+<ul>
+<li>ran in a sibling task isolated from the main <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a></li>
+<li>performs the file-hash checking for change verification</li>
+<li>A thread monitor for services - as a firewall for rogue apps</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">top level.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/graph/OVERVIEW | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/graph/OVERVIEW</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Procedure Graph – Consolidated Overview</h1>
+<p>Status: Draft
+Owner: TODO
+Last-Touched: 2025-09-13
+Depends-On: ../../docs/core/Procedure Graph.md, ../../docs/core/graph pointer.md, ../../docs/core/graph stepper.md, ../../docs/core/graph key names.md, ../../docs/core/graph node compass.md, ../../docs/core/graph functions.md
+Supersedes: (Section-level) those individual concept definitions for high-level orientation; originals remain canonical detailed sources.</p>
+<p>Verbatim scope: docs/core/Procedure Graph.md, docs/core/graph pointer.md, docs/core/graph stepper.md, docs/core/graph key names.md, docs/core/graph node compass.md, docs/core/graph functions.md</p>
+<blockquote>
+<p>All normative statements below are direct condensations. Gaps are explicitly flagged. No new behavior introduced.</p>
+</blockquote>
+<h2>1. Core Elements</h2>
+<ul>
+<li>Pointer: A header element executed by the stepper; may yield another pointer, memory, or other functional work (Source: docs/core/graph pointer.md)</li>
+<li>Stepper: Walks the graph, resolving keys to next steps and executing pointer functionality each frame/step (Source: docs/core/graph stepper.md)</li>
+<li>Function / SES: Self executing source inside a pointer; may be bytes/binary/any language; can be compiled on-the-fly and sandboxed (Source: docs/core/graph functions.md)</li>
+<li>Key Name (Address): Encodes previous|current|next (or variants) enabling forward resolution without inspecting pointer content (Source: docs/core/graph key names.md)</li>
+<li>Internal Compass: Per‑node mechanism using summed path vectors to direct valid outbound edges based on history (Source: docs/core/graph node compass.md)</li>
+</ul>
+<h2>2. Execution Flow (High-Level)</h2>
+<ol>
+<li>Stepper loads initial address (e.g., <code>0x0</code>) (Source: docs/core/graph stepper.md)</li>
+<li>Reads key (name) to determine next step without necessarily executing pointer body first (Source: docs/core/graph key names.md)</li>
+<li>Executes pointer (function/SES) which may modify context, memory, graph, or return next addressing vector (Sources: docs/core/graph pointer.md, docs/core/graph functions.md)</li>
+<li>Obtains next address (from name parsing or pointer return) and repeats (Sources: docs/core/graph key names.md, docs/core/graph stepper.md)</li>
+</ol>
+<p>Incomplete: Ordering Guarantees
+Needed:</p>
+<ul>
+<li>Explicit contract whether name-based next resolution precedes pointer execution in all cases</li>
+<li>Error handling semantics when name encodes invalid forward key</li>
+<li>Idempotency or retry behavior of pointer execution across frames
+Candidate Sources: docs/core/Procedure Graph.md, docs/core/structure.md, TODO: discover additional runtime coordination docs</li>
+</ul>
+<h2>3. Addressing &amp; Naming</h2>
+<ul>
+<li>Names may include forward key(s) to avoid inspecting pointer body (Source: docs/core/graph pointer.md)</li>
+<li>Patterns support previous|current|next or compressed vector forms <code>[layer,graph,pos]</code> segments (Source: docs/core/graph key names.md)</li>
+<li>Vector components: layer bit, graph identity bit, position bit (Source: docs/core/graph key names.md)</li>
+<li>Names can dynamically change to reflect graph updates (Source: docs/core/graph key names.md)</li>
+<li>Friendly names may alias unreadable computed names (Source: docs/core/graph key names.md)</li>
+</ul>
+<p>Incomplete: Collision-Free Formula
+Needed:</p>
+<ul>
+<li>Stated formula for computing next key from current without collisions (open TODO noted) (Source: docs/core/graph key names.md)</li>
+<li>Definition of limits/thresholds for vector ranges
+Candidate Sources: docs/core/graph key names.md, docs/core/Procedure Graph.md</li>
+</ul>
+<h2>4. Pointer Characteristics</h2>
+<ul>
+<li>Can live off the walker graph yet alter shared execution space (SES) content (Source: docs/core/graph pointer.md)</li>
+<li>May contain: bytes, compiled source, other addresses, streams, or live inputs (Source: docs/core/graph pointer.md)</li>
+<li>Execution may be instantaneous for in‑memory content; remote/persistent services introduce delay (Source: docs/core/graph pointer.md)</li>
+<li>Returns may include addresses altering flow (Source: docs/core/graph pointer.md)</li>
+</ul>
+<p>Incomplete: Pointer Return Contract
+Needed:</p>
+<ul>
+<li>Clarify precedence: name-encoded next vs returned address when both present</li>
+<li>Whether multiple candidate next addresses are allowed concurrently
+Candidate Sources: docs/core/graph pointer.md, docs/core/graph stepper.md</li>
+</ul>
+<h2>5. Stepper &amp; Machine Hierarchy</h2>
+<p>Hierarchy (verbatim condensation) (Source: docs/core/graph stepper.md):</p>
+<ul>
+<li>Root (primary host runtime) generates Machine Parents<ul>
+<li>Machine Parent builds Stepper Machines and provides facades & subset graph<ul>
+<li>Stepper Machine manages frequency/allowances, injects post-step routines<ul>
+<li>Stepper executes pointer resolution & graph walking<ul>
+<li>Pointer: actuator executing SES and yielding potential next addresses</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Additional properties:</p>
+<ul>
+<li>Stepper functions as thin context head per step (Source: docs/core/graph stepper.md)</li>
+<li>Async/frozen states possible while awaiting other actions (Source: docs/core/graph stepper.md)</li>
+<li>Stepper Machines coexist, communicating across membranes for timing/task sharing (Source: docs/core/graph stepper.md)</li>
+</ul>
+<p>Incomplete: Machine Construction Unit Naming
+Needed:</p>
+<ul>
+<li>Canonical name for 'kernel synthetic cell generation unit' (placeholder cited) (Source: docs/core/graph stepper.md)
+Candidate Sources: docs/core/kernel.md, docs/core/system core.md</li>
+</ul>
+<h2>6. Internal Compass (Path Validation)</h2>
+<ul>
+<li>Uses summed vector of history path to map to restricted future outputs (Source: docs/core/graph node compass.md)</li>
+<li>Invalid sums produce bad/no path (Source: docs/core/graph node compass.md)</li>
+<li>Modulo strategy proposed for loops but collision risk noted (Source: docs/core/graph node compass.md)</li>
+</ul>
+<p>Incomplete: Loop Vector Specification
+Needed:</p>
+<ul>
+<li>Formal definition of loop vector behavior & modulo bounds</li>
+<li>Collision mitigation mechanism decision
+Candidate Sources: docs/core/graph node compass.md, docs/core/Procedure Graph.md</li>
+</ul>
+<h2>7. Functions / SES Behavior</h2>
+<ul>
+<li>Access to concurrent frame, contiguous memory space, local graph (Source: docs/core/graph functions.md)</li>
+<li>May call other vectors and return new addressing vector (Source: docs/core/graph functions.md)</li>
+<li>Can write values into context keyed by pointer identity (Source: docs/core/graph functions.md)</li>
+</ul>
+<p>Incomplete: Sandbox & Compilation Details
+Needed:</p>
+<ul>
+<li>Security isolation guarantees for sandbox execution</li>
+<li>Criteria for on-the-fly compilation triggers</li>
+<li>Supported language forms enumeration
+Candidate Sources: docs/core/graph functions.md, docs/core/Procedure Graph.md</li>
+</ul>
+<h2>8. Security &amp; Visibility</h2>
+<ul>
+<li>Key names being visible may pose security issues; encryption of key names suggested (Source: docs/core/graph key names.md)</li>
+</ul>
+<p>Incomplete: Key Name Encryption
+Needed:</p>
+<ul>
+<li>Encryption method or abstraction</li>
+<li>Decryption authority (which component performs runtime decryption)
+Candidate Sources: docs/core/graph key names.md, docs/core/kernel.md</li>
+</ul>
+<h2>9. Performance Considerations</h2>
+<ul>
+<li>Pre-fetch or early access for persistent service pointers due to latency (Source: docs/core/graph pointer.md)</li>
+</ul>
+<p>Incomplete: Caching Policy
+Needed:</p>
+<ul>
+<li>Cache invalidation rules</li>
+<li>Consistency model for pointer content updates
+Candidate Sources: docs/core/graph pointer.md, docs/core/Procedure Graph.md</li>
+</ul>
+<h2>10. Open TODO References (Collected)</h2>
+<ul>
+<li>Compute collision-free next key formula (Source: docs/core/graph key names.md)</li>
+<li>Name changes dynamics & security implications (Source: docs/core/graph key names.md)</li>
+<li>Modulo loop collision mitigation (Source: docs/core/graph node compass.md)</li>
+</ul>
+<h2>11. Glossary Stubs (For Central Glossary Integration)</h2>
+<p>Pointer – As above (Source: docs/core/graph pointer.md)
+Stepper – As above (Source: docs/core/graph stepper.md)
+Stepper Machine – Frequency & allowance manager (Source: docs/core/graph stepper.md)
+Machine Parent – Host providing facades & subset graph (Source: docs/core/graph stepper.md)
+Internal Compass – History-sum based path selector (Source: docs/core/graph node compass.md)
+SES (Self Executing Source) – Executable content within pointer (Source: docs/core/graph functions.md)</p>
+<h2>12. Status &amp; Next Steps</h2>
+<p>Current: Draft consolidation for orientation.
+Next:</p>
+<ul>
+<li>Fill incomplete blocks upon discovery of additional explicit source.</li>
+<li>Add cross-links back to originals from glossary once centralized.</li>
+<li>Prepare promotion criteria once all incomplete topics resolved or marked Evidence Exhausted.</li>
+</ul>
+<p><em>Incomplete blocks remain intentionally explicit. No speculative filling performed.</em></p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/graph</div>
+                    <div class="divider">/</div>
+                    <div class="filename">OVERVIEW.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

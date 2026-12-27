@@ -211,10 +211,10 @@ body {
     width: min(100%, 70rem);
     padding: clamp(2rem, 6vw, 5rem);
     /* border: 1px solid var(--border); */
-    background: hsl(224 19% 7% / 1);
+    background: hsl(224 7% 5% / 1);
     /* box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 24%); */
-    margin: auto;
-    padding: 1em 5em 5em;
+    margin: 0em auto 0;
+    padding: 6em 6em 4em;
 }
 
 .document-page .content {
@@ -658,4 +658,61 @@ a.glossary-ref {
 
 .document-page[data-toc-count="0"] .content {
     width: min(100%, 70em);
+}
+
+.index-page .page-shell {gap: 0;}
+
+.index-page .real-path-container {
+    border-top: none;
+    padding: 1em 0 0;
+    margin: 0 auto 10em auto;
+}
+
+div {}
+
+.index-large-linke {}
+
+.index-large-links ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    /* flex-wrap: wrap-reverse; */
+    gap: 0.4em;
+}
+
+.index-large-links ul li {
+    /* outline: solid; */
+    padding: 1.5em 2em 1.5em;
+    border: solid 1px hsl(240 10% 10% / 1);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex-basis: max(19em, 40%);
+    box-sizing: border-box;
+    flex-grow: 1;
+    background: hsl(240deg 13.04% 4.51%);
+}
+
+.index-large-links ul li p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.8em;
+}
+
+.index-large-links {
+    margin: 3em 0 0em;
+}
+
+.index-large-links ul li blockquote {
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-weight: 200;
+    font-size: 1.5em;
+}
+
+.index-large-links ul li blockquote p {
+    font: inherit;
 }

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/graph-boundary-outline | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/graph-boundary-outline</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13</p>
+<h1>Graph Concept Boundary Outline</h1>
+<p>Purpose: Consolidate sourced roles of pointer, stepper, node compass, tape, and related naming docs without synthesizing new semantics.</p>
+<h2>Components &amp; Roles</h2>
+<p>Pointer – Header element executing SES and graph mutations; naming variants convey previous|current or forward chaining; may return next pointer(s). (Source: docs/core/graph pointer.md)
+Stepper – Walker resolving next pointer, providing context frame, executing sequential actions, may freeze pointer during async operations. (Source: docs/core/graph stepper.md)
+Pointer Tape (Tape) – Ordered sequence of keys representing execution walk; recites an 'app'. (Source: docs/core/graph pointer.md)
+Node Compass – Internal vector path resolution map to validate or direct path based on history vectors and sums; supports branching constraints. (Source: docs/core/graph node compass.md)
+Context Frame – Current view (persistent store address, live graph, temporary memory, functions/API, pointer knowledge) supplied to pointers. (Source: docs/core/frame-context.md)</p>
+<h2>Naming-Related Files (Not Yet Integrated Here)</h2>
+<ul>
+<li>graph key names.md (Source: docs/core/graph key names.md) – NOT REVIEWED in this outline.</li>
+<li>graph functions.md (Source: docs/core/graph functions.md) – Reviewed only for SES presence.</li>
+<li>graph stepper.md – Incorporated above.</li>
+</ul>
+<h2>Observed Interactions (Descriptive Only)</h2>
+<ul>
+<li>Stepper supplies Context Frame to Pointer (Source: docs/core/frame-context.md, docs/core/graph stepper.md)</li>
+<li>Pointer may yield next pointer(s) influencing subsequent Stepper iteration (Source: docs/core/graph pointer.md)</li>
+<li>Compass constrains valid path transitions given historical accumulation (Source: docs/core/graph node compass.md)</li>
+<li>Tape is an externalized linear record of traversed keys (Source: docs/core/graph pointer.md)</li>
+</ul>
+<h2>Separation vs Overlap Signals</h2>
+<ul>
+<li>Pointer naming schemes embed previous and/or next keys (Source: docs/core/graph pointer.md)</li>
+<li>Compass uses vector sums/mod to direct path; distinct mechanism from naming scheme (Source: docs/core/graph node compass.md)</li>
+<li>Stepper machine role vs stepper loop separation unresolved naming (“machine” vs “stepper machine” vs “stepper”). (Source: docs/core/graph stepper.md)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: graph key names integration
+Needed:</p>
+<ul>
+<li>Enumerated key naming conventions (beyond previous|current examples)</li>
+<li>Distinction (if any) between key naming file intent and pointer naming conventions
+Candidate Sources: docs/core/graph key names.md, docs/core/graph pointer.md</li>
+</ul>
+<p>Incomplete: stepper machine naming normalization
+Needed:</p>
+<ul>
+<li>Canonical term for 'machine parent' vs 'stepper machine'</li>
+<li>Criteria for when a stepper runs inside vs outside machine
+Candidate Sources: docs/core/graph stepper.md</li>
+</ul>
+<p>Incomplete: compass vs tape boundary
+Needed:</p>
+<ul>
+<li>Explicit statement whether compass-derived direction alters tape recording</li>
+<li>Mechanism (if any) for invalid path signaling into tape generation
+Candidate Sources: docs/core/graph node compass.md, docs/core/graph pointer.md</li>
+</ul>
+<p>Incomplete: pointer async freeze semantics
+Needed:</p>
+<ul>
+<li>Conditions for freezing pointer</li>
+<li>Effect on context frame updates
+Candidate Sources: docs/core/graph stepper.md</li>
+</ul>
+<p>Verbatim scope: docs/core/graph pointer.md, docs/core/graph stepper.md, docs/core/graph node compass.md, docs/core/frame-context.md only.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">graph-boundary-outline.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

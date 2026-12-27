@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/capability-advertisement-extraction | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/capability-advertisement-extraction</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: mesh-roles-matrix.md</p>
+<h1>Capability Advertisement Extraction</h1>
+<p>Purpose: Aggregate explicit references to capability-driven role assignment and identify absence of a formal advertisement schema. Only sourced statements included.</p>
+<h2>Sourced Statements</h2>
+<ol>
+<li>Role integration governed by capabilities of new RUNTIME (capability set) when meshing into existing SESSION. (Source: docs/nodes.md)</li>
+<li>CORE captures capabilities and starts relevant translator for new NODE/RUNTIME scenario. (Source: docs/nodes.md)</li>
+<li>Leaf units perform unique tasks communicating back into mesh / master system aggregation. (Source: docs/Scaling.md)</li>
+<li>Internal DB Registry executes live commands post cache/event requests (operational context; no capability fields given). (Source: docs/registry.md)</li>
+</ol>
+<h2>Observed Concepts (Names Only)</h2>
+<ul>
+<li>Capability Set (working-term) (Source: docs/nodes.md)</li>
+<li>Translator (initiated based on capabilities) (Source: docs/nodes.md)</li>
+<li>Leaf task specialization (Source: docs/Scaling.md)</li>
+<li>Registry live command execution (Source: docs/registry.md)</li>
+</ul>
+<h2>Not Present</h2>
+<ul>
+<li>Field list for capability advertisement (no keys such as cpu, memory, display, transport enumerated)</li>
+<li>Negotiation sequence or merge rules</li>
+<li>Versioning or expiry of capability data</li>
+<li>Security/authentication of provided capabilities</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Capability Field Enumeration
+Needed:</p>
+<ul>
+<li>Canonical list of capability attributes</li>
+<li>Mandatory vs optional classification
+Candidate Sources: docs/nodes.md, docs/registry.md, docs/Scaling.md</li>
+</ul>
+<p>Incomplete: Negotiation / Merge Procedure
+Needed:</p>
+<ul>
+<li>Ordering of capture vs translator initiation</li>
+<li>Conflict handling if multiple CORE-like nodes present
+Candidate Sources: docs/nodes.md, docs/Scaling.md</li>
+</ul>
+<p>Incomplete: Capability Update Semantics
+Needed:</p>
+<ul>
+<li>Whether capabilities can be refreshed dynamically</li>
+<li>Trigger conditions for re-evaluating role
+Candidate Sources: docs/nodes.md, docs/registry.md</li>
+</ul>
+<p>Incomplete: Security & Trust Model
+Needed:</p>
+<ul>
+<li>Validation mechanism for advertised capabilities</li>
+<li>Handling of malicious or overstated capability sets
+Candidate Sources: docs/nodes.md</li>
+</ul>
+<p>Verbatim scope: docs/nodes.md, docs/Scaling.md, docs/registry.md</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">capability-advertisement-extraction.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

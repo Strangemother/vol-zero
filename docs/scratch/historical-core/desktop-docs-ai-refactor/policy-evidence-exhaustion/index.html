@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/policy-evidence-exhaustion | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/policy-evidence-exhaustion</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: gap-closure-roadmap.md, policy-promotion.md
+Verbatim scope: gap-closure-roadmap.md, policy-promotion.md</p>
+<h1>Policy: Evidence Exhaustion Protocol</h1>
+<p>Purpose: Define standardized procedure for declaring a gap's current evidence base exhausted without inventing new semantics.</p>
+<h2>Scope</h2>
+<p>Applies to Incomplete blocks in extraction documents under ai-docs/ that have undergone systematic review attempts.</p>
+<h2>Definitions</h2>
+<ul>
+<li>Systematic Pass: Targeted scan of all origin sources cited in the extraction doc plus sibling thematic docs (same cluster folder) for statements addressing the gap.</li>
+<li>Evidence Exhausted: State where two completed systematic passes yield no additional normative or descriptive statements relevant to the gap.</li>
+</ul>
+<h2>Preconditions</h2>
+<p>All must be true before marking a gap Evidence Exhausted:</p>
+<ol>
+<li>Extraction doc lists current Incomplete block with clear Needed requirements. (Source: gap-closure-roadmap.md practice)</li>
+<li>Two Systematic Passes documented with timestamps and source file list. (Source: protocol requirement)</li>
+<li>No uncited potentially relevant origin file remains in the cluster inventory. (Source: governance need for completeness)</li>
+<li>Promotion criteria not yet satisfied for term or document (cross-check policy-promotion.md). (Source: policy-promotion.md)</li>
+</ol>
+<h2>Procedure</h2>
+<ol>
+<li>Identify gap candidate for second pass completion.</li>
+<li>Conduct Pass #2 (if Pass #1 already recorded); note any newly discovered files.</li>
+<li>If no new statements, insert an Evidence Exhausted Note directly ABOVE the Incomplete block:</li>
+</ol>
+<pre><code>Evidence Exhausted: &lt;gap title&gt;
+Passes: 2
+Last Pass: YYYY-MM-DD
+Sources Reviewed: &lt;comma-separated file list&gt;
+Action: Await new origin material or design decision record.
+</code></pre>
+<ol start="4">
+<li>In <code>gap-closure-roadmap.md</code>, move gap under 'Awaiting New Source Material'.</li>
+<li>Update CHANGELOG-docs.md with entry referencing exhaustion marking.</li>
+</ol>
+<h2>Reopening Exhausted Gaps</h2>
+<p>Trigger conditions:</p>
+<ul>
+<li>New origin document added touching the concept</li>
+<li>Design decision record introduces relevant semantics
+Action: Remove Evidence Exhausted note; append Pass Reset log (date + trigger file) below Incomplete block.</li>
+</ul>
+<h2>Non-Conformance Handling</h2>
+<p>If a gap is prematurely marked exhausted (missing pass documentation), revert status and add an Incomplete block:</p>
+<pre><code>Incomplete: Exhaustion Revalidation
+Needed: Re-run systematic passes; supply missing pass evidence.
+Candidate Sources: &lt;prior sources + new additions&gt;
+</code></pre>
+<h2>Recording Format Examples</h2>
+<p>Example Evidence Exhausted note:</p>
+<pre><code>Evidence Exhausted: Frame 0 Security Model
+Passes: 2
+Last Pass: 2025-09-20
+Sources Reviewed: docs/root-monolith/graph-walk.md, docs/root-monolith/commands.md, root-monolith-security-init-extraction.md
+Action: Await new origin material or design decision record.
+</code></pre>
+<h2>Incomplete Blocks</h2>
+<pre><code>Incomplete: Pass Logging Automation
+Needed: Script or checklist template to reduce manual error in pass documentation.
+Candidate Sources: governance-index.md (tooling references), tools directory (if extended)
+</code></pre>
+<pre><code>Incomplete: Cluster Inventory Verification Method
+Needed: Standard method to assert no uncited origin files remain before exhaustion claim.
+Candidate Sources: uncovered-triage.md, origin-derivative-coverage-map.md
+</code></pre>
+<p>Backlinks: Will be referenced by gap-closure-roadmap.md and individual extraction documents upon adoption.</p>
+<h2>Standard Pass Planning Block (Template)</h2>
+<p>To be inserted BEFORE executing a subsequent systematic pass (e.g., Pass #2):</p>
+<pre><code>Pass Planning: &lt;Pass #&gt;
+Scope Expansion: &lt;list added source clusters / file glob patterns&gt;
+Primary Objectives: &lt;concise bullet list of what evidence is sought&gt;
+Success Criteria: &lt;conditions that would prevent exhaustion marking&gt;
+Null Criteria: &lt;conditions that, if met, allow exhaustion after this pass&gt;
+Deferral Note: &lt;if pass deferred, reason + prerequisite&gt;
+Scheduled: YYYY-MM-DD (planned)
+</code></pre>
+<h2>Evidence Exhaustion Decision Block (Template)</h2>
+<p>Inserted immediately ABOVE the Incomplete block after qualifying passes if gap is declared exhausted:</p>
+<pre><code>Evidence Exhausted: &lt;gap title&gt;
+Passes: &lt;count&gt;
+Last Pass: YYYY-MM-DD
+Sources Reviewed: &lt;comma-separated file list&gt;
+Decision Basis: &lt;reference Pass Planning Block null criteria&gt;
+Action: Await new origin material or design decision record.
+</code></pre>
+<h2>Adoption &amp; Transitional Use</h2>
+<ul>
+<li>Existing extraction docs MAY retroactively add Pass Planning Blocks for already completed Pass #1 (optional; recommended for audit consistency).</li>
+<li>New passes SHOULD include a Pass Planning Block prior to execution per this policy once this file is referenced in an extraction doc or roadmap entry.</li>
+<li>Exhaustion decisions MUST cite the Decision Basis line referencing the null criteria previously declared.</li>
+</ul>
+<p>Incomplete: Adoption Confirmation
+Needed: Explicit roadmap note acknowledging application start date for standardized Pass Planning Blocks.
+Candidate Sources: gap-closure-roadmap.md (pending update)</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">policy-evidence-exhaustion.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

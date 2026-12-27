@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/fs/nonimal-vector-names | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/fs/nonimal-vector-names</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Vector Naming</h1>
+<p>Key Value vectors, or nominal vectors are names asssociated with files to utilise storage locations through arbitrary particle definitions.</p>
+<p>Consider Vector names like tagging, but with specific locations designated to each key. By design the system will leverage a tri-state vector - or three key locale. Providing a three key local as a name to the particle, the system will create, define and manage the a vector address as a table. Utilising three tables (or more) we can derive:</p>
+<ul>
+<li>Shorter and long key search (with faster needle aggrgation)</li>
+<li>data distributation through naming; "element.audio.remote" for example</li>
+</ul>
+<hr />
+<p>We'll focus on three-state vectors, but more can be applied without change. A particle (or a 'file' consisting of many chunks; a particle being one chunk) defines an address and content. The particle content is stored anywhere in the FS membrane and the address is held by header or phenocryst for later gathers into grains and aggregates.</p>
+<p>A particle address is given back from the write store when the content is persistently confirmed. The address may be one of many, to apply under the general particle "name" - a tree-vector.</p>
+<p>The three vector names may be anything; notable a user will pick three familiar words, gathers a silent key store of the assigned words. A particle name may be unique or shared. A paricle address is always unique.</p>
+<p>Therefore a call to fetch a paticle by name will always yield a list of one or more. Each content from the addresses is merged for a grain.</p>
+<h1>Space names</h1>
+<p>And area or space may activate through its vector named - to utilised by the named particle. The example vector name:</p>
+<pre><code>audio.eric.wedding</code></pre>
+<p>defines three nonimal spaces. Each with their own procedures. The 'audio' space may expectantly handle pull/push to a store location for audio only. With soft-space definitions a user may define a standar index against 'wedding' <em>however the system may generate one anyway</em>.</p>
+<p>define a unique subsection of the space with a key assignment:</p>
+<pre><code>audio.eric.wedding:main-morning-speech</code></pre>
+<p>For a local reference a friendly name expands this vector name for humans. Only one unique sort-name may exist.</p>
+<pre><code>my-morning-speech -&gt; audio.eric.wedding:main-morning-speech</code></pre>
+<p>For common particles, bake the space addresses to the local index to crystalise the phenocryst. This has advantages of speed-up throughput, but will yield errors if the particle addresses bind to transient spaces.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs/fs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">nonimal-vector-names.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

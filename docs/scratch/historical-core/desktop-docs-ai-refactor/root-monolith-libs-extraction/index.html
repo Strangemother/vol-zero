@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/root-monolith-libs-extraction | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/root-monolith-libs-extraction</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Root Monolith – Library Provision (Extraction)</h1>
+<p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: docs/root-monolith/applying-<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>-runtime-libs.md
+Verbatim scope: docs/root-monolith/applying-<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>-runtime-libs.md</p>
+<h2>Purpose</h2>
+<p>Capture explicit methods for supplying libraries to the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> environment.</p>
+<h2>Sourced Statements</h2>
+<ol>
+<li>Method 1: Store all assets within the <code>Lib/</code> directory. (Source: docs/root-monolith/applying-<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>-runtime-libs.md)</li>
+<li>Method 2: Create a <code>vol._vpt</code> file addressing local paths of folders and zips. (Source: docs/root-monolith/applying-<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>-runtime-libs.md)</li>
+<li>Method 3: Apply the module within the root. (Source: docs/root-monolith/applying-<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>-runtime-libs.md)</li>
+</ol>
+<h2>Observed Concept Elements (Names Only)</h2>
+<ul>
+<li>Lib/ directory asset storage</li>
+<li><a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>._vpt file</li>
+<li>Root module application</li>
+</ul>
+<h2>Cross-References</h2>
+<ul>
+<li>Glossary stubs: <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>._vpt (working-term) (See: sections/glossary.md)</li>
+<li>Related gap: Library Provision Mechanisms (root-monolith-triage.md)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<pre><code>Incomplete: vol._vpt File Structure
+Needed: Field definitions; path resolution order; support for archive layering.
+Candidate Sources: docs/root-monolith/applying-vol-runtime-libs.md
+</code></pre>
+<pre><code>Incomplete: Module Application Constraints
+Needed: Validation rules before applying module; conflict detection; idempotent reapplication behavior.
+Candidate Sources: docs/root-monolith/applying-vol-runtime-libs.md, docs/core/system core.md
+</code></pre>
+<h2>Notes</h2>
+<ul>
+<li>No preference or precedence order specified among methods; none inferred.</li>
+</ul>
+<p>Backlink: Referenced by root-monolith-triage.md and root-monolith-index.md
+Additional Backlink: Referenced by library-exposure-pathways-matrix.md</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">root-monolith-libs-extraction.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

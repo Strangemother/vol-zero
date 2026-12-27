@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/core/graph pointer | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/core/graph pointer</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Pointer</h1>
+<p>Status: Source
+Relocated: Consolidated overview: <code>../../ai-docs/graph-overview.md</code> (Original retained; this file remains source of record.)</p>
+<p>The Pointer is a header element, serving actions to the graph and the stepper. As the stepper walks the graph, the pointer is called to execute upon its action. This may yield a pointer, memory or other functional work.</p>
+<p>The pointer name should be identifiable, such as "current|next". The stepper resolves the pointer name at runtime.</p>
+<p>The pointer lives <em>off</em> the walker graph and can alter the SES content of its address when executes. The next steps (and SES) may read the expected actions of the pointer from the shared context.</p>
+<hr />
+<p>In this example the graph is a simple key(str): value(pointer), where the pointer is a literal class containing assets or a string of SES, however the pointer may of any content type:</p>
+<ul>
+<li>bytes (file, literal)</li>
+<li>compiled source (bytes) or API source</li>
+<li>repointers/addresses/memory</li>
+<li>Streams or live inputs.</li>
+</ul>
+<hr />
+<p>"In memory" content has no delay thus pointer calls may be instant. However calls to a persistent service may be delayed, thus accessed (and cached) early.</p>
+<p>The pointer (in <em>text</em> form for clarity) should provide a 'header' for the self executing structure within.</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">():</span>
+    <span class="n">name</span><span class="p">:</span> <span class="mh">0x0</span>
+    <span class="n">position</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span>
+    <span class="n">created</span> <span class="mi">2022</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">02</span> <span class="mi">10</span><span class="p">:</span><span class="mi">19</span><span class="p">:</span><span class="mi">19</span>
+    <span class="n">last</span><span class="o">-</span><span class="n">access</span><span class="p">:</span> <span class="mi">2022</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">02</span> <span class="mi">10</span><span class="p">:</span><span class="mi">19</span><span class="p">:</span><span class="mi">19</span>
+    <span class="n">code</span><span class="p">:</span> <span class="c1">#A byte string of source#</span>
+    <span class="n">address</span><span class="p">:</span> <span class="mh">0x0</span><span class="p">,</span> <span class="n">some</span><span class="o">-</span><span class="n">name</span>
+</pre></div>
+<h2>Naming (Extended)</h2>
+<p>The naming convention plays a role for presenting the path of the chosen next step.</p>
+<p>Every pointer and SES has a position, defined as a vector. The vector shared the space across an active graph. In the simple method, the name of the pointer is any arbitrary string:</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">First</span><span class="p">)</span>
+    <span class="n">name</span><span class="p">:</span> <span class="n">First</span>
+    <span class="n">address</span><span class="p">:</span> <span class="mh">0x0</span>
+    <span class="nb">next</span><span class="p">:</span> <span class="mh">0x1</span>
+</pre></div>
+<p>However in this case, the pointer content must be inspected to yield the next key. To circumvent this, we can apply the next key within the name</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="o">|</span><span class="mh">0x1</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">First</span><span class="p">)</span>
+         <span class="n">name</span><span class="p">:</span> <span class="n">First</span>
+         <span class="n">address</span><span class="p">:</span> <span class="mh">0x0</span>
+         <span class="nb">next</span><span class="p">:</span> <span class="mh">0x1</span>
+</pre></div>
+<h2>Named Next Position</h2>
+<p>Therefore when stepping the graph we can understand the next position, without inspecting the pointer. However this yields some complexity when aquiring the next key, as this also includes a forward step:</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="o">|</span><span class="p">(</span><span class="mh">0x1</span><span class="o">|</span><span class="mh">0x2</span><span class="p">):</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">First</span><span class="p">)</span>
+                <span class="n">name</span><span class="p">:</span> <span class="n">First</span>
+                <span class="n">address</span><span class="p">:</span> <span class="mh">0x0</span>
+                <span class="nb">next</span><span class="p">:</span> <span class="mh">0x1</span>
+
+<span class="mh">0x1</span><span class="o">|</span><span class="mh">0x2</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">Second</span><span class="p">)</span>
+                <span class="n">name</span><span class="p">:</span> <span class="n">Second</span>
+                <span class="n">address</span><span class="p">:</span> <span class="mh">0x1</span>
+                <span class="nb">next</span><span class="p">:</span> <span class="mh">0x2</span>
+</pre></div>
+<h2>Backward Rippling</h2>
+<p>A rippling effect through pointer addresses during a write phase. This may not be possible as <em>deep</em> chains would result in excessively large address names.</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="o">|</span><span class="p">(</span><span class="mh">0x1</span><span class="o">|</span><span class="p">(</span><span class="mh">0x2</span><span class="o">|</span><span class="mh">0x03</span><span class="p">)):</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">First</span><span class="p">)</span>
+<span class="mh">0x1</span><span class="o">|</span><span class="p">(</span><span class="mh">0x2</span><span class="o">|</span><span class="p">(</span><span class="mh">0x3</span><span class="o">|</span><span class="p">(</span><span class="mh">0x4</span><span class="o">|</span><span class="mh">0x5</span><span class="p">))):</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">Second</span><span class="p">)</span>
+<span class="mh">0x3</span><span class="o">|</span><span class="p">(</span><span class="mh">0x4</span><span class="o">|</span><span class="mh">0x5</span><span class="p">):</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">Second</span><span class="p">)</span>
+<span class="o">...</span>
+</pre></div>
+<p>unless the key was a graph of its own - but this wasteful</p>
+<h2>Named Previous Position</h2>
+<p>Note: This also doesn't work ... as the pointer data must be executed to analyse the <em>next</em> step</p>
+<p>A more predicable and iterable naming method may be 'previous|current' - as a graph may read forward with the <em>current</em> node name, from a <em>previous</em> node name.</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">First</span><span class="p">)</span>
+<span class="mh">0x0</span><span class="o">|</span><span class="mh">0x1</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">Second</span><span class="p">)</span>
+<span class="mh">0x1</span><span class="o">|</span><span class="mh">0x2</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">First</span><span class="p">)</span>
+<span class="mh">0x2</span><span class="o">|</span><span class="mh">0x3</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">Third</span><span class="p">)</span>
+<span class="mh">0x3</span><span class="o">|</span><span class="mh">0x4</span><span class="p">:</span> <span class="n">Pointer</span><span class="p">(</span><span class="n">Forth</span><span class="p">)</span>
+</pre></div>
+<p>As such when pointer <code>0x0</code> steps forward; it understand the next pointer <code>0x1</code>, Moving to address <code>0x0|0x1</code>.  This yield pointer <code>Second</code>.</p>
+<h2>Pointer Tape</h2>
+<p>A 'Tape' defines the walk of keys for a stepper. This would recite an 'app'</p>
+<div class="highlight"><pre><span></span><span class="mh">0x0</span><span class="p">,</span> <span class="mh">0x1</span><span class="p">,</span> <span class="mh">0x2</span><span class="p">,</span> <span class="mh">0x3</span><span class="p">,</span> <span class="mh">0x4</span>
+</pre></div>
+<h2>Simple hyperspace hashing in three dimensions.</h2>
+<p>Each plane represents a query on a single attribute. The plane orthogonal to the axis for “Last Name” passes through all points for last_name = ‘Smith’, while the other plane passes through all points for first_name = ‘John’.</p>
+<p>Together they represent a line formed by the intersection of the two search conditions; that is, all phone numbers for people named “John Smith”. The two cubes show regions of the space assigned to two different servers. The query for “John Smith” needs to contact only these servers.</p>
+<ul>
+<li>HyperDex: A Distributed, Searchable Key-Value Store</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs/core</div>
+                    <div class="divider">/</div>
+                    <div class="filename">graph pointer.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

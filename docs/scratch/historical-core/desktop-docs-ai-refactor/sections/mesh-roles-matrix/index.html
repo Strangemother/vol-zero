@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/mesh-roles-matrix | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/mesh-roles-matrix</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>See also: <a href="../capability-advertisement.md/">capability-advertisement.md</a>
+Status: Working-Spec
+Last-Touched: 2025-09-13
+Depends-On: nodes.md, registry.md, Scaling.md, display (container).md</p>
+<h1>Mesh Roles Matrix (Extraction)</h1>
+<p>Purpose: Enumerate roles and related capabilities explicitly mentioned. No inferred attributes added.</p>
+<h2>Sourced Role/Entity Statements</h2>
+<ol>
+<li>RUNTIME may mesh into existing <a class="glossary-ref" href="../../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> with existing SESSION and its own RUNTIME (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>Node may send display information for a CONTAINER to capture (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>New NODE (RUNTIME) example: Windows machine with active CONTAINER (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>CORE captures capabilities of new RUNTIME and starts relevant translator (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>SESSION shared across CORE and RUNTIME; CORE maintains working core (session apps, data persistence) (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>Internal DB Registry is database of live commands (Source: <a href="../../../docs/registry.md/">registry.md</a>)</li>
+<li>Scaling: <a class="glossary-ref" href="../../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> manifests as CORE machine; runtime with REPL and a VDU (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+<li>RUNTIME may run as an app (exe) network connecting to CORE (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+<li>Containers can utilize GPU in a client (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+<li>Framebuffer and container output translators manage standard displays (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+<li>Display container renders visual output (Source: <a href="../../../docs/display%20(container).md/">display (container).md</a>)</li>
+</ol>
+<h2>Roles (Names Only)</h2>
+<ul>
+<li>CORE</li>
+<li>RUNTIME</li>
+<li>NODE</li>
+<li>CONTAINER</li>
+<li>SESSION</li>
+<li>Translator (output / capability relevant)</li>
+<li>Registry (Internal DB Registry)</li>
+</ul>
+<h2>Capability / Responsibility Bullets (Restated)</h2>
+<p>CORE:</p>
+<ul>
+<li>Captures capabilities of new RUNTIME (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>Maintains session apps and data persistence (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+</ul>
+<p>RUNTIME / NODE:</p>
+<ul>
+<li>May mesh into existing SESSION (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>Sends display information for CONTAINER capture (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>May run as app connecting to CORE (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+</ul>
+<p>CONTAINER:</p>
+<ul>
+<li>Renders visual output (Source: <a href="../../../docs/display%20(container).md/">display (container).md</a>)</li>
+<li>Can utilize GPU in a client (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+</ul>
+<p>SESSION:</p>
+<ul>
+<li>Shared execution state across CORE and RUNTIME(s) (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+</ul>
+<p>Translator:</p>
+<ul>
+<li>Started based on captured capabilities of new RUNTIME (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>Manages framebuffer / container output (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+</ul>
+<p>Registry:</p>
+<ul>
+<li>Database of live commands (Source: <a href="../../../docs/registry.md/">registry.md</a>)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Capability Schema Definition
+Needed:</p>
+<ul>
+<li>Enumerated fields CORE captures from RUNTIME</li>
+<li>Update / revocation process
+Candidate Sources: <a href="../../../docs/nodes.md/">nodes.md</a></li>
+</ul>
+<p>Incomplete: Translator Selection Mechanics
+Needed:</p>
+<ul>
+<li>Matching logic from capability to translator choice</li>
+<li>Hot-swap or multi-translator criteria
+Candidate Sources: <a href="../../../docs/nodes.md/">nodes.md</a>, <a href="../../../docs/Scaling.md/">Scaling.md</a></li>
+</ul>
+<p>Incomplete: Registry Command Entry Format
+Needed:</p>
+<ul>
+<li>Structure of a "live command"</li>
+<li>Lifecycle (insertion, expiration)
+Candidate Sources: <a href="../../../docs/registry.md/">registry.md</a></li>
+</ul>
+<p>Incomplete: Session Arbitration Rules
+Needed:</p>
+<ul>
+<li>Conflict handling when multiple CORE candidates exist</li>
+<li>Authority resolution for persistence updates
+Candidate Sources: <a href="../../../docs/nodes.md/">nodes.md</a></li>
+</ul>
+<p>Incomplete: GPU Utilization Boundaries
+Needed:</p>
+<ul>
+<li>Resource sharing constraints among multiple CONTAINERs</li>
+<li>Fallback path without GPU
+Candidate Sources: <a href="../../../docs/Scaling.md/">Scaling.md</a>, <a href="../../../docs/display%20(container).md/">display (container).md</a></li>
+</ul>
+<p>Verbatim scope: <a href="../../../docs/nodes.md/">nodes.md</a>, <a href="../../../docs/registry.md/">registry.md</a>, <a href="../../../docs/Scaling.md/">Scaling.md</a>, <a href="../../../docs/display%20(container).md/">display (container).md</a> only.</p>
+<hr />
+<h3>Promotion Record</h3>
+<p>Promoted to Working-Spec on 2025-09-13 referencing promotion-plan.md Batch 1.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/sections</div>
+                    <div class="divider">/</div>
+                    <div class="filename">mesh-roles-matrix.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

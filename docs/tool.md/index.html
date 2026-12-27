@@ -46,44 +46,69 @@
             
             <div class="documentation">
                 <h1>The <code>tool</code> command</h1>
+<blockquote>
+<p>The <code>tool</code> command offers a shortcut for a range of compile tools, once installed you can manage the devlopment lifecycle with <code>$ tool [command]</code></p>
+</blockquote>
 <p>Install the project helper from the repository root:</p>
 <div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>tools/app
 </pre></div>
-<p>Common workflows include:</p>
-<div class="highlight"><pre><span></span>tool<span class="w"> </span>cleanup
-tool<span class="w"> </span>cleanup<span class="w"> </span>--hard
+<p>Typically ran in the root of the workspace, common workflows include:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>first_time
+
 tool<span class="w"> </span>compile
 tool<span class="w"> </span>compile<span class="w"> </span>app
-tool<span class="w"> </span>first_time
+
+tool<span class="w"> </span>cleanup
+tool<span class="w"> </span>cleanup<span class="w"> </span>--hard
+
 tool<span class="w"> </span>run
 tool<span class="w"> </span>run<span class="w"> </span>app
 tool<span class="w"> </span>run<span class="w"> </span>--no-display
 tool<span class="w"> </span>run<span class="w"> </span>oraclebox
+
 tool<span class="w"> </span>cr
 tool<span class="w"> </span>lcr
 </pre></div>
-<p>Short aliases are available as <code>tool l</code>, <code>tool c</code>, <code>tool f</code>, and <code>tool r</code>.
-The common kernel workflow is:</p>
-<div class="highlight"><pre><span></span>tool<span class="w"> </span>c
-tool<span class="w"> </span>r<span class="w"> </span>vbox
-tool<span class="w"> </span>run<span class="w"> </span>--no-display
+<p>Short aliases are available as <code>tool l</code>, <code>tool c</code>, <code>tool f</code>, and <code>tool r</code>.</p>
+<p>To quickfire changes, the common kernel workflow is, compile and run:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>c<span class="w"> </span><span class="c1"># compile </span>
+tool<span class="w"> </span>r<span class="w"> </span>vbox<span class="w"> </span><span class="c1"># run vbox </span>
+tool<span class="w"> </span>run<span class="w"> </span>--no-display<span class="w"> </span><span class="c1"># alternative  run </span>
 </pre></div>
-<p>On Windows, run <code>tool f</code> from Ubuntu on WSL2, not from Git CMD, PowerShell, or
-MSYS2; see <a href="../windows/windows-wsl.md/">windows-wsl.md</a>. On Linux, it installs build
-requirements and Nim, builds the kernel, and starts QEMU.</p>
-<p>Use <code>tool install nim</code>, <code>tool i nim</code>, or simply <code>tool i</code> to install and
-configure the required Nim toolchain without starting a build. This also
-links <code>nim</code> and <code>nimble</code> in <code>$HOME/.local/bin</code>; add that directory to <code>PATH</code>
-when necessary.</p>
+<h2>First run</h2>
+<p>the <code>first_time</code> command prepares the requirements and dependences to compile <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a></p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>first_time<span class="w"> </span>
+</pre></div>
+<ul>
+<li>Windows: Consider <a href="../windows-wsl.md/">windows-wsl.md</a>. run from <strong>Ubuntu</strong> on WSL2 (not from Git CMD, PowerShell, or
+MSYS2)</li>
+<li>Linux: it installs build requirements and Nim, builds the kernel, and starts QEMU.</li>
+</ul>
+<h2>Install Nim Command</h2>
+<p>Use <code>tool install nim</code>, to install and configure the required Nim toolchain</p>
+<ul>
+<li><code>tool i nim</code>, or simply <code>tool i</code></li>
+<li>Does not build.</li>
+<li>also links <code>nim</code> and <code>nimble</code> in <code>$HOME/.local/bin</code><ul>
+<li>adds that directory to <code>PATH</code> when necessary.</li>
+</ul>
+</li>
+</ul>
+<h2>Compile and Run</h2>
 <p>The hosted workflow must be compiled before it is run:</p>
 <div class="highlight"><pre><span></span>tool<span class="w"> </span>compile<span class="w"> </span>app
 tool<span class="w"> </span>run<span class="w"> </span>app
 </pre></div>
-<p>The executable is written to <code>dist/vol-hosted-{version}-{build_count}</code>. The
-freestanding OS workflow remains the default for <code>tool compile</code>, <code>tool run</code>,
-<code>tool cr</code>, and <code>tool lcr</code>. The aliases <code>tool arc</code> and <code>tool alcr</code> target the
-hosted workflow. The <code>--display</code> run mode is reserved for a future graphical
-runner.</p>
+<ul>
+<li>The executable is written to <code>dist/vol-hosted-{version}-{build_count}</code>.</li>
+<li>The freestanding OS workflow remains the default for<ul>
+<li><code>tool compile</code> and <code>tool run</code></li>
+<li>Or <code>tool cr</code></li>
+<li>Or <code>tool lcr</code>.</li>
+</ul>
+</li>
+<li>The aliases <code>tool arc</code> and <code>tool alcr</code> target the hosted workflow.</li>
+</ul>
 
             </div>
             

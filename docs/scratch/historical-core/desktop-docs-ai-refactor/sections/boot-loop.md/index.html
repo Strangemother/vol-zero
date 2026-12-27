@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/boot-loop | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/boot-loop</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Boot &amp; Loop Sequence</h1>
+<p>Summary:</p>
+<ul>
+<li>Foreign Process Start: Console process triggers mandatory loadout; parameters likely implicit via init file; represents the 'power on' equivalence. (Source: <a href="../../../docs/core/boot.md/">boot.md</a>)</li>
+<li>Boot SEM Load: Pre-compiled ZIM-SEM holds GUID + init settings; first statement stores TAPE of loading step values into anonymous mcom reference; environment parameters preload then BIOS process self-terminates handing control forward. (Source: <a href="../../../docs/core/boot.md/">boot.md</a>)</li>
+<li>BIOS Completion Signal: Continuing statements run until BIOS emits completion back to boot manager signaling readiness for next stage. (Source: <a href="../../../docs/core/boot.md/">boot.md</a>)</li>
+<li>MBR Analogy (Virtual): Non-physical MBR SEM accepts BIOS config, reads values, mediates control pass to chosen kernel; prepares initial libraries, IO, driver selection, VDU baseline. (Source: <a href="../../../docs/core/boot.md/">boot.md</a>)</li>
+<li>Driver Abstraction Layer: Target-device variability (i-device, Pi, Windows/Linux, container) normalized by driver selection compiled or mapped at MBR stage; IO may be transparent in container with sibling threads monitoring peripherals. (Source: <a href="../../../docs/core/boot.md/">boot.md</a>)</li>
+<li>Zero Suite Handoff: After MBR, first services establish VM (source machine), pointer class, memory allocations, executor placements; occurs before any graph or stepper exists (pointer alone in void). (Source: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>)</li>
+<li>Pointer 0 Role: Executable payload (.bin / .elf like) unpacks VM assets into primary memory then sends magic value to transition to first post-zero position. (Source: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>)</li>
+<li>Absence of Graph Pre-Zero: No graph/stepper/machine present; emphasizes staged construction where pointer fundamentals precede scheduling/execution fabric. (Source: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a>)</li>
+<li>OS-Runtime Phase (Pre-Graph) Alignment: Host config → pre-image → internal init config precede first phase tasks (pre-checks, framebuffer pre-scene, base memory + <a class="glossary-ref" href="../../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> FS, internal db cache, environment configuration). (Source: <a href="../../../docs/core/os-runtime.md/">os-runtime.md</a>)</li>
+<li>OS-Runtime Second Phase: Driver loading (graphics, network, audio, inputs, mesh membranes) → presystems install (using db cache + settings) → init apps load (user file entry point). (Source: <a href="../../../docs/core/os-runtime.md/">os-runtime.md</a>)</li>
+<li>Performance Target: Boot to working environment aspirational < 5s (preferred < 2s) across phases. (Source: <a href="../../../docs/core/os-runtime.md/">os-runtime.md</a>)</li>
+<li>Loop Definition Clarified: Loop is a key stepper advancing at predictable rate; end of tree may recycle to pointer location or close traversal; walker metaphor emphasizes path-built-next execution. (Source: <a href="../../../docs/the%20loop.md/">the loop.md</a>)</li>
+<li>Runtime Pointer Establishment: Upon runtime establishment pointer moves to runtime position (#0) executing BIOD tape statement to build empty space for incoming magic key; initial key yields next pointer; linear baked procedures may omit explicit returns. (Source: <a href="../../../docs/the%20loop.md/">the loop.md</a>)</li>
+<li>Graph Mutability During Loop: Graph may alter live, redirecting pointer; multiple pointers may concurrently operate on one graph; multiple graphs can exist across membranes/meshes. (Source: <a href="../../../docs/the%20loop.md/">the loop.md</a>)</li>
+</ul>
+<p>Incomplete: Phase mapping table
+Needed:</p>
+<ul>
+<li>Explicit alignment rows (Foreign Start / Boot SEM / BIOS Complete / MBR / Zero Suite / Pointer 0 / First Phase steps / Second Phase steps)</li>
+<li>Error handling & retry semantics per row
+Candidate Sources: <a href="../../../docs/core/boot.md/">boot.md</a>, <a href="../../../docs/core/os-runtime.md/">os-runtime.md</a>, <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a></li>
+</ul>
+<p>Incomplete: Pointer 0 payload specification
+Needed:</p>
+<ul>
+<li>Structural fields (header, relocation info, embedded assets list)</li>
+<li>Validation / signature or hash mechanism before execution
+Candidate Sources: <a href="../../../docs/core/zero-suite.md/">zero-suite.md</a></li>
+</ul>
+<p>Incomplete: Boot SEM TAPE format
+Needed:</p>
+<ul>
+<li>Field ordering for loading step values</li>
+<li>Encoding for GUID + init settings
+Candidate Sources: <a href="../../../docs/core/boot.md/">boot.md</a></li>
+</ul>
+<p>Incomplete: BIOS completion signaling
+Needed:</p>
+<ul>
+<li>Mechanism (event, flag, return code) for BIOS 'complete' emission</li>
+<li>Timeout or watchdog behavior
+Candidate Sources: <a href="../../../docs/core/boot.md/">boot.md</a>, <a href="../../../docs/core/os-runtime.md/">os-runtime.md</a></li>
+</ul>
+<p>Incomplete: Driver selection mapping
+Needed:</p>
+<ul>
+<li>Criteria for selecting device-specific vs generic driver</li>
+<li>Fallback strategy when asset absent
+Candidate Sources: <a href="../../../docs/core/boot.md/">boot.md</a></li>
+</ul>
+<p>Incomplete: Loop step frequency governance
+Needed:</p>
+<ul>
+<li>How predictable rate is enforced (timer, tick source)</li>
+<li>Behavior under overrun or pointer stall
+Candidate Sources: <a href="../../../docs/the%20loop.md/">the loop.md</a></li>
+</ul>
+<p>Incomplete: Multi-pointer concurrency rules
+Needed:</p>
+<ul>
+<li>Contention policy when multiple pointers mutate same graph segment</li>
+<li>Isolation or snapshot strategy
+Candidate Sources: <a href="../../../docs/the%20loop.md/">the loop.md</a>, <a href="../../../docs/core/Procedure%20Graph.md/">Procedure Graph.md</a></li>
+</ul>
+<h2>Cross-References</h2>
+<p>See also:</p>
+<ul>
+<li><a href="../boot-sequence-table.md/">Boot Sequence Table</a> for linearized phase list and format gaps</li>
+<li><a href="../boot-sequence-diagram.md/">Boot Sequence Diagram</a> for textual stage ordering</li>
+<li><a href="../sem-tape-extraction.md/">SEM TAPE Extraction</a> for TAPE format details</li>
+<li><a href="../pointer-0-payload.md/">Pointer 0 Payload</a> for executable payload structure</li>
+</ul>
+<p>Verbatim scope: restructured-notes-2025.md Section 6 only.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/sections</div>
+                    <div class="divider">/</div>
+                    <div class="filename">boot-loop.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

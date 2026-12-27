@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/display (container) | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/display (container)</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>The display layer</h1>
+<p>The componentry dedicated to presenting render strings from one or more <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>.</p>
+<p>the container maintains an interface to a local or remote <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> utilising a
+special driver for local digestion</p>
+<p>The container runs as a self hosted web view with a local service decoding
+a stream from one or more VOLs to render in the live view.</p>
+<h1>Ocipital Cortex</h1>
+<p>The occipital lobe is the visual processing center. The cortex is the outer surface of the cerebrum and is composed of gray matter. The motor areas are located in both hemispheres of the cerebral cortex.</p>
+<p>The Ocipital Cortex is a topological view of the interior information, presented though data streams to a visual pipeline - abstracted and rendered through a visual container.</p>
+<h2>Container</h2>
+<p>The rendering container is one of the 'mounted' components for the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> as <em>display</em> driver. It's designed to receive streams or single-shot render commands, presenting them within the rendering context. Similar to an xdisplay driver within a standard UI but couples a graphics callback suite and centralised rendering pipeline, allowing bi-directional graphics streams to more than one HOST unit.</p>
+<p>Fundamentally the setup defines HOST > <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> > DRIVER > CONTAINER > RENDER. 'Driver' and 'render' being psuedo concepts. the container offloads all the graphical rendering of the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> into a self-contained unit. Connecting to one <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> results in all rendering dedicated to one system. For larger platforms, many VOLs can communicate to a single container pipeline - for multiplexing and shared graphical drawing.</p>
+<p><em>To Quantify my personal goal; allow many seperate apps and systems access the same graphical unit, through the same pipeline without distinction. Text and graphical layers are applied  through an application level, not a system level.</em></p>
+<p>A Container hosts a set of libraries to leverage the deploted platform as a graphics layer. The front-end implementation will naturally provide the following contexts:</p>
+<ul>
+<li>Text</li>
+<li>vector</li>
+<li>Pixel</li>
+<li>GL</li>
+</ul>
+<p>Applied to this is the overall <em>styling</em> and os theme. In addition you have the raw access container layer to manipulate.</p>
+<hr />
+<p>A Container may do more than present visual content, such as bridge hardware or return data from inputs and inspections.</p>
+<ul>
+<li>Audio</li>
+<li>Hardware input (Peripherals)</li>
+<li>Software input (RPC feedback / session info)</li>
+</ul>
+<hr />
+<p>All this is served through a JS HTML CSS Implementation; compiled into the container as a <em>design</em> platform. The graphics suite is a dumb architecture with the ability to <em>hoist</em> routines into its core runtime.</p>
+<p>Base layers provide a subset of ready libraries to manage the core contexts provided.</p>
+<h2>General Manager</h2>
+<p>The graphical management is griven by a number of position directors with the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> and container. They will have a number of roles, namely ensuring an incoming stream or shard of content is displayed in the correct layer.</p>
+<h2>Layer Acquisition and assignment</h2>
+<p>If an app/<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> or utility owns the entire rendering procedure for container content, the owner application manages a set of ID assigned layers to present any content.</p>
+<p>A Layer assignment defines a draw layer and a display hook for the application, to access through the RPC render pipeline.</p>
+<h2>Text</h2>
+<p>The most-default for representing content given by a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is basic encoded text. This is given in the form of raw strings. The container accepts a raw string and applies it to a text rendering layer similar to standard out of a HOST. If a draw layer isn't chosen, a default layer for text is given. This is for <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Boot rendering and other stdout wrapping.</p>
+<h2>Vector</h2>
+<p>A Turtle draw routine for vector drawing.</p>
+<h2>Pixel</h2>
+<p>Generic pixel layers allowing composite (canvas like) per pixel drawing. Notably these will be absolute based.</p>
+<h2>GL</h2>
+<p>Using OpenGL/WebGL or a translation of GL in a full-depth suite catering for complex 3d graphics, shaders.</p>
+<h2>Offload rendering</h2>
+<p>In cases where <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> should utilise the HOST, a 'offload' panel provides a rendering layer <em>outside</em> the general manager and standard layers, but within the container rednering pipeline. Such as a DirectX window within a Windows 7 HOST.</p>
+<p>Presenting content such as video requires a DirectX or DirectShow HOST window. Initially this is not rendered by the container. Instead the container maintains an alien thread and <em>transparent</em> portal to the HOST drawing later. This allows a container to manage the lifecycle of an rendering panel with an external loci.</p>
+<p>In true form, the <em>transparent</em> window will exist "on-top-of" the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> contatiner, some work is required to ensure the layers correctly index - ie a 'frame' renders as an overlay of a video.</p>
+<p>In other cases this includes:</p>
+<ul>
+<li>HOST Applications (any application started through a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>)</li>
+<li>External Game engines or direct rendering units</li>
+<li>'cut outs' for unique screen shapes (and the new-world issue of notches)</li>
+</ul>
+<h1>Base</h1>
+<p>For each layer a free encapsultion given by the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> provides easy leverage of the layers without accessing the <em>deeper</em> api.</p>
+<h2>Text</h2>
+<p>For any standard text layer the styling is naturally applied by the system. Elements include:</p>
+<ul>
+<li>Font family, write-mode settings</li>
+<li>sizing, scaling and rendering factors</li>
+<li>color or general design</li>
+</ul>
+<p>In a new world, <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> provides technical appliances offset by a container, such as text wrapping, advanced rendering modes - all given through a blink renderer. In an ideal world an advanced text layer consists of a 'design submission' and a recurring text steam. The text is dispatched to the relative layers(s) through ID assignment. All complex is offset to the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> container layer design.</p>
+<h3>Vector</h3>
+<p>A default vector base provides drawing capabilities and update routines to live draw SVG style content to a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>.</p>
+<h3>Pixel</h3>
+<p>The core pixel layers or 'canvas' style drawing provides a middle-tier to scalar drawing and full GL implementation. With the core features, all standard pen 'draw' methods allow a developer to draw without limitation. There will be cross-over with other layers - such as presenting text, Lines, Primitives etc - but the choice of layer type is designed by the app.</p>
+<h3>GL and 3D</h3>
+<p>Given as full-fat access to the GL draw layer, the HOST will maintain most of the driving capbailities of the 3D engine. Therefore system integration should be clean.
+With the <em>base</em> routines for leveraging a 3d layer, a complete 3D environment should be available. Access like a simple 3D engine - built into the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> container.</p>
+<p>All the expected features of a 2D/3D framework will be included. Definig the very basics:</p>
+<ul>
+<li>Lighting and all primitives</li>
+<li>Rendering loops and animation routines</li>
+<li>Usual host of a capable env: HDR, textures, poly reduction, physics etc..</li>
+</ul>
+<p>This can be used for data-rendering, vr and games.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">display (container).md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

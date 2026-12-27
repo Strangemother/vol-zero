@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/nodes | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/nodes</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Masters and Nodes</h1>
+<p>Status: Source
+Relocated: See extracted summaries in ../../ai-docs/sections/ (e.g., capability-advertisement.md, onboarding-sequence.md, mesh-role-derivation.md)</p>
+<p>Naturally The <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> wants to tandem its work across 2 or more platforms. Ideally the CORE ran independently to the CONTAINER but in some cases running a CORE linux setup isn't possible.
+Alternative options may be recompiling the CORE with a new kernel (such as windows) or starting the RUNTIME outside a CORE and implementing as a NODE.</p>
+<h1>Master</h1>
+<p>The term isn't used much throughput a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> or the documentation as it doesn't really exist. The project intention defines complete distribution with natural failsafe and sharding.
+However running a single CORE with one RUNTIME and you have a single computer. Coupled with a range of CONTAINERs and other NODE inputs, the CORE may be referenced as a Master to contextual simplicity.</p>
+<h1>Node</h1>
+<p>Simply put a node is one RUNTIME without a CONTAINER or some other direct view. It exists as a computational unit for the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> and may define a specific task such as UART device monitoring or data backups across a network.</p>
+<p>When starting a RUNTIME it may mesh into an existing <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> with an existing SESSION and its own RUNTIME. A Node may send display information for <em>a</em> CONTAINER to capture.
+<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> will capture the any new nodes and integrate them to the MESH as a role governed by the capabilities of the new RUNTIME.</p>
+<p>In an example case the new NODE may be a Windows machine with an active CONTAINER. The linux based CORE will capture the capabilities and start the relevant translator. As such the newly formed mesh consists of a Linux CORE, a Windows RUNTIME and CONTAINER - managed by a SESSION shared across the CORE and RUNTIME. The CORE maintains the working core such as session apps and data persistence</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">nodes.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/gap-priority-matrix | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/gap-priority-matrix</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-11-30</p>
+<h1>Gap Priority Matrix</h1>
+<p>Purpose: Rank outstanding Incomplete blocks by criticality to core conceptual coherence. No new definitions; aggregation only.</p>
+<h2>Scoring Dimensions</h2>
+<ul>
+<li>Core Dependency: Required for interpreting other promoted docs</li>
+<li>Terminology Blocker: Prevents stable glossary finalization</li>
+<li>Cross-Cluster Impact: Touches more than one concept cluster</li>
+<li>Boot Path Critical: Affects boot/initialization comprehension</li>
+</ul>
+<p>Scale (per dimension): 0 = none, 1 = low, 2 = moderate, 3 = high (Source: internal aggregation rule derived from existing incomplete blocks – no external invention of content beyond numeric ranking rubric.)</p>
+<h2>Ranked Items</h2>
+<ol>
+<li><p>Collision Resolution Procedure</p>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 3</li>
+<li>Cross-Cluster Impact: 2</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: term-collisions.md (incomplete), policy-alias-format.md (incomplete section)</li>
+<li>Rationale: Needed to finalize alias normalization.</li>
+</ul>
+</li>
+<li><p>Graph Concept Boundary (pointer vs key names vs compass vs stepper)</p>
+<ul>
+<li>Core Dependency: 3</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 2 (graph + execution lifecycle)</li>
+<li>Boot Path Critical: 1 (graph registration stage clarity)</li>
+<li>Sources: term-collisions.md (additional discovery), graph-overview.md (incomplete blocks), docs/core/graph pointer.md, graph key names.md, graph node compass.md, graph stepper.md</li>
+<li>Rationale: Multiple overlapping files create ambiguity in unified execution model.</li>
+</ul>
+</li>
+<li><p>Boot to Graph Transition Ordering Guarantees</p>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (boot + graph + zero-suite)</li>
+<li>Boot Path Critical: 3</li>
+<li>Sources: boot.md, zero-suite.md, frame-context.md, Procedure Graph.md (incomplete blocks referenced in extraction)</li>
+<li>Rationale: Execution lifecycle sequencing not explicitly enumerated.</li>
+</ul>
+</li>
+<li><p>Filesystem Layer Permissioning Semantics</p>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (fs + identity)</li>
+<li>Boot Path Critical: 1</li>
+<li>Sources: filesystem-overview.md (incomplete blocks), docs/fs/File System.md, docs/fs/file-resolution.md</li>
+<li>Rationale: Access semantics incomplete for future referencing of identity model.</li>
+</ul>
+</li>
+<li><p>Memory Identity Unification (slots vs grains vs allocation table)</p>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 2 (memory + fs mapping metaphors)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: memory-as-weights-and-biases.md, docs/fs/grains.md, docs/memory/* (where present), glossary incomplete notes</li>
+<li>Rationale: Overlapping metaphors risk inconsistent later spec writing.</li>
+</ul>
+</li>
+<li><p>Vector Component Definitions (layer/graph/ownership bits)</p>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 1 (graph naming primarily)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: graph-key-names-extraction.md, docs/core/graph key names.md, vector-bits-extraction.md</li>
+<li>Rationale: Undefined bit semantics hinder stable pointer addressing description.</li>
+<li>Incomplete Extension: Collision handling, permission layer, and encryption indicator semantics unresolved (Source: vector-bits-extraction.md)</li>
+</ul>
+</li>
+<li><p>Encrypted Key Handling Semantics</p>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 1 (security + graph)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: graph-key-names-extraction.md, docs/core/graph key names.md</li>
+<li>Rationale: Security mention lacks operational boundaries.</li>
+</ul>
+</li>
+<li><p>Input Event Type Enumeration</p>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 2 (interface + mesh + runtime)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: input-event-taxonomy.md, docs/inputs.md, docs/display (container).md</li>
+<li>Rationale: Missing canonical list blocks consistent interface contracts.</li>
+</ul>
+</li>
+<li><p>Tensor Identity Schema (NN-as-file)</p>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (memory + filesystem representation)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: memory-identity-states.md, memory-as-weights-and-biases.md, memory-identity-overview.md</li>
+<li>Rationale: Needed for integrating tensor artifacts with storage model.</li>
+<li>Incomplete Extension: Persistence state taxonomy & temporal identity mapping unresolved (Source: memory-identity-overview.md)</li>
+</ul>
+</li>
+<li><p>Portal Event Interface Contract</p>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (interface + mesh)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: input-event-taxonomy.md, docs/inputs.md, docs/display (container).md</li>
+<li>Rationale: Lacking structural definition for ingress boundary.</li>
+</ul>
+</li>
+<li><p>Capability Advertisement Schema</p>
+</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 2 (mesh + onboarding + interface translation)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: mesh-roles-matrix.md (incomplete), docs/nodes.md (capability set mention), capability-advertisement-extraction.md</li>
+<li>Rationale: Without field enumeration (fields incomplete: advertised field set, versioning, update cadence), role negotiation cannot be formalized.</li>
+<li>Incomplete Extension: Negotiation ordering & security validation semantics unresolved (Source: capability-advertisement-extraction.md)</li>
+</ul>
+<ol start="12">
+<li>Registry Lifecycle Ordering</li>
+</ol>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (mesh + runtime state)</li>
+<li>Boot Path Critical: 1 (affects early command handling sequence)</li>
+<li>Sources: mesh-roles-matrix.md (incomplete), docs/registry.md, docs/nodes.md</li>
+<li>Rationale: Initialization timing vs SESSION creation unspecified.</li>
+</ul>
+<ol start="13">
+<li>Contiguous Address Space Normalization</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2 (impacts glossary potential terms: virtual address, page)</li>
+<li>Cross-Cluster Impact: 2 (graph execution + memory allocation)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: contigious-address-names-extraction.md, docs/core/Contigious address names.md</li>
+<li>Rationale: Lack of formal virtual address format and algorithm selection contract blocks stable description of stepper predictive behavior.</li>
+<li>Incomplete Extension: Paging criteria & hashmap vs closed loop tradeoffs unresolved (Source: contigious-address-names-extraction.md)</li>
+</ul>
+<ol start="14">
+<li>Identity Memory Isolation Semantics</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2 (permissions state structure missing)</li>
+<li>Cross-Cluster Impact: 2 (memory + mesh capability linkage)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: single-identity-extraction.md, docs/memory/Single Identity.md</li>
+<li>Rationale: Undefined isolation boundaries hinder integration with capability advertisement and security posture.</li>
+<li>Incomplete Extension: Protected area lifecycle & persistence rules unresolved (Source: single-identity-extraction.md)</li>
+</ul>
+<ol start="15">
+<li>Quiet Time GC Threshold Semantics</li>
+</ol>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 1 (system core + memory)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: garbage-collector-extraction.md, docs/garbage collector.md</li>
+<li>Rationale: Absence of softheader/hard peak quantitative definitions limits clarity around resource reclamation scheduling.</li>
+<li>Incomplete Extension: Freeze mechanism behavior & resource classification unresolved (Source: garbage-collector-extraction.md)</li>
+</ul>
+<ol start="16">
+<li>Layered Addressing Contract (Index / Family Domains)</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 2 (memory + graph addressing)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: root-monolith-step-addresses-layers-extraction.md, docs/root-monolith/step addresses and layers.md</li>
+<li>Rationale: Without formal relationships among domain labels (index, expanded, family, extended family, related family, dictionary) pointer disambiguation and future address normalization remain blocked.</li>
+<li>Incomplete Extension: Collision precedence & transformation pathway rules unresolved (Source: root-monolith-step-addresses-layers-extraction.md)</li>
+</ul>
+<ol start="17">
+<li>Acquisition-Triggered Frame Orientation</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (memory acquisition + frame context)</li>
+<li>Boot Path Critical: 1 (early mapping pipeline ordering risk)</li>
+<li>Sources: root-monolith-memory-module-extraction.md, docs/root-monolith/memory-module.md</li>
+<li>Rationale: Unclear if frame orientation precedes or follows block mapping, impeding precise boot-to-runtime mapping specification.</li>
+<li>Incomplete Extension: Concurrency semantics for multiple acquisition units unresolved (Source: root-monolith-memory-module-extraction.md)</li>
+</ul>
+<ol start="18">
+<li>Frame Switching Authorization Model</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (execution control + memory linearization)</li>
+<li>Boot Path Critical: 2 (transition timing influences early command execution ordering)</li>
+<li>Sources: root-monolith-frame-switching-extraction.md, docs/root-monolith/Frame Switching.md</li>
+<li>Rationale: Missing initiator and validation path prevents defining safe transition states or rollback boundaries.</li>
+<li>Incomplete Extension: Persistence vs reinitialization state set unresolved (Source: root-monolith-frame-switching-extraction.md)</li>
+</ul>
+<ol start="19">
+<li>Command Invocation Lifecycle Coupling</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (graph traversal + frame context)</li>
+<li>Boot Path Critical: 2 (frame 0 orchestration clarity)</li>
+<li>Sources: root-monolith-commands-extraction.md, root-monolith-graph-walk-extraction.md</li>
+<li>Rationale: Absent explicit ordering between command execution phases and graph walk initialization obstructs deterministic startup behavior.</li>
+<li>Incomplete Extension: Timeout/deadlock safeguards and rollback semantics unresolved (Source: root-monolith-commands-extraction.md)</li>
+</ul>
+<ol start="20">
+<li>Sequence vs Series Graph Distinction</li>
+</ol>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 1 (graph traversal nuance)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: root-monolith-step-addresses-layers-extraction.md, root-monolith-graph-walk-extraction.md</li>
+<li>Rationale: Ambiguous differentiation risks glossary collision and inconsistent traversal semantics in future specs.</li>
+<li>Incomplete Extension: Traversal algorithm divergence & lifecycle triggers unresolved (Source: root-monolith-step-addresses-layers-extraction.md)</li>
+</ul>
+<ol start="21">
+<li>Input Stream Stepping Semantics</li>
+</ol>
+<ul>
+<li>Core Dependency: 2 (affects command ingestion modeling)</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 1 (interface → command pipeline)</li>
+<li>Boot Path Critical: 1 (early REPL readiness)</li>
+<li>Sources: root-monolith-monolith-readme-extraction.md, docs/root-monolith/readme.md</li>
+<li>Rationale: Undefined termination & framing rules block deterministic command parsing specification.</li>
+</ul>
+<ol start="22">
+<li>Walking Register Structure</li>
+</ol>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 1</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: root-monolith-monolith-readme-extraction.md</li>
+<li>Rationale: Needed only when formalizing state persistence across streamed input.</li>
+</ul>
+<ol start="23">
+<li>Cold-Store Entropy Policy</li>
+</ol>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 1 (memory + lifecycle aging)</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: root-monolith-monolith-readme-extraction.md</li>
+<li>Rationale: Aging thresholds not critical to initial runtime specification.</li>
+</ul>
+<ol start="24">
+<li>Code Allocator Mechanism</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 2 (memory + execution loading)</li>
+<li>Boot Path Critical: 1</li>
+<li>Sources: root-monolith-comprehensive-extraction.md; root-monolith-byte-function-load-extraction.md</li>
+<li>Rationale: Allocation semantics impact executable loading contract yet undefined.</li>
+</ul>
+<ol start="25">
+<li>Variation Tree Definition</li>
+</ol>
+<ul>
+<li>Core Dependency: 1</li>
+<li>Terminology Blocker: 2</li>
+<li>Cross-Cluster Impact: 1</li>
+<li>Boot Path Critical: 0</li>
+<li>Sources: root-monolith-comprehensive-extraction.md</li>
+<li>Rationale: Grammar augmentation non-blocking to current boot/graph specs.</li>
+</ul>
+<ol start="26">
+<li>Library Auto-Exposure Rules</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (runtime + developer tooling)</li>
+<li>Boot Path Critical: 1</li>
+<li>Sources: root-monolith-comprehensive-extraction.md; root-monolith-libs-extraction.md</li>
+<li>Rationale: Module inclusion precedence affects deterministic environment surface.</li>
+</ul>
+<ol start="27">
+<li>Byte Function Reconstruction Ordering</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (security + execution loader)</li>
+<li>Boot Path Critical: 1</li>
+<li>Sources: root-monolith-byte-function-load-extraction.md</li>
+<li>Rationale: Undefined boundaries hinder safe dynamic function materialization.</li>
+</ul>
+<ol start="28">
+<li>Checksum Referencing Semantics</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (security + integrity verification)</li>
+<li>Boot Path Critical: 1</li>
+<li>Sources: root-monolith-byte-function-load-extraction.md; root-monolith-security-init-extraction.md</li>
+<li>Rationale: Integrity guarantees incomplete pending algorithm identification.</li>
+</ul>
+<ol start="29">
+<li>Execution Safety (Byte-Loaded Functions)</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (security + memory isolation)</li>
+<li>Boot Path Critical: 1</li>
+<li>Sources: root-monolith-byte-function-load-extraction.md; root-monolith-comprehensive-extraction.md</li>
+<li>Rationale: Sandbox & permission gating absent; affects risk posture.</li>
+</ul>
+<ol start="30">
+<li>Security Initialization Chain Ordering</li>
+</ol>
+<ul>
+<li>Core Dependency: 2</li>
+<li>Terminology Blocker: 1</li>
+<li>Cross-Cluster Impact: 2 (boot + security + graph)</li>
+<li>Boot Path Critical: 2</li>
+<li>Sources: root-monolith-security-init-extraction.md; root-monolith-phase-0-extraction.md; root-monolith-phase-sequence-extraction.md</li>
+<li>Rationale: Precise ordering required to finalize earlier "Boot to Graph Transition" gap resolution.</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Formal Ranking Validation
+Needed:</p>
+<ul>
+<li>Confirmation numeric scales acceptable for interim prioritization</li>
+<li>Decision if matrix requires weighting factors
+Candidate Sources: gap-priority-matrix.md (this), status-readiness.md, policy-promotion.md (future)</li>
+</ul>
+<p>Verbatim scope: term-collisions.md, policy-alias-format.md, graph-overview.md, docs/core/graph pointer.md, docs/core/graph key names.md, docs/core/graph node compass.md, docs/core/graph stepper.md, boot.md, zero-suite.md, frame-context.md, Procedure Graph.md, filesystem-overview.md, docs/fs/File System.md, docs/fs/file-resolution.md, memory-as-weights-and-biases.md, docs/fs/grains.md, graph-key-names-extraction.md, input-event-taxonomy.md, memory-identity-states.md.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">gap-priority-matrix.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

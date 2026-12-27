@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/mesh-roles-matrix | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/mesh-roles-matrix</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-11-30
+Depends-On: sections/glossary.md</p>
+<h1>Mesh Roles Matrix (Extraction)</h1>
+<p>Purpose: Aggregate explicit statements about CORE, RUNTIME, NODE roles, capability-driven role assignment, and leaf tasks; capture gaps around capability advertisement schema.</p>
+<h2>Sourced Role Concepts</h2>
+<ol>
+<li>CORE – Primary system image hosting <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> machinery, session apps, persistence. (Source: docs/nodes.md)</li>
+<li>RUNTIME – Executable environment that can mesh into existing session with/without CORE. (Source: docs/nodes.md)</li>
+<li>NODE – RUNTIME instance without a CONTAINER performing specific task. (Source: docs/nodes.md)</li>
+<li>SESSION – Shared execution state across CORE and RUNTIME(s). (Source: docs/nodes.md)</li>
+<li>Capability Set governs role integration when new RUNTIME connects. (Source: docs/nodes.md)</li>
+<li>Internal DB Registry – Database of live commands executed post cache/event requests (not a Windows-style registry). (Source: docs/registry.md)</li>
+<li>Leaf – Unit performing a unique task communicating back into the mesh. (Source: docs/Scaling.md)</li>
+<li>Mesh – Topology of connected units. (Source: docs/mesh.md)</li>
+</ol>
+<h2>Observed Role Interactions (Descriptive Only)</h2>
+<ul>
+<li>New RUNTIME meshes into existing SESSION; CORE captures capabilities then starts relevant translator (implied capability negotiation). (Source: docs/nodes.md)</li>
+<li>Leaf units contribute specialized tasks communicating back into mesh (aggregation point implied at CORE/master context). (Source: docs/Scaling.md)</li>
+<li>Internal DB Registry executes live commands post cache/event requests (interaction locus for dynamic actions). (Source: docs/registry.md)</li>
+</ul>
+<h2>Role Concept Table (Textual)</h2>
+<ul>
+<li>CORE: Host of machinery + persistence (Source: docs/nodes.md)</li>
+<li>RUNTIME: Executable environment, may attach to CORE (Source: docs/nodes.md)</li>
+<li>NODE: Headless RUNTIME (Source: docs/nodes.md)</li>
+<li>CONTAINER: Visual/display execution context (Source: docs/nodes.md)</li>
+<li>SESSION: Shared execution state (Source: docs/nodes.md)</li>
+<li>Leaf: Specialized task unit (Source: docs/Scaling.md)</li>
+<li>Internal DB Registry: Live command execution database (Source: docs/registry.md)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Capability Advertisement Schema
+Needed:</p>
+<ul>
+<li>Fields enumerated for capability set</li>
+<li>Negotiation or merge procedure ordering
+Candidate Sources: docs/nodes.md, docs/registry.md</li>
+</ul>
+<p>Incomplete: Role Transition Triggers
+Needed:</p>
+<ul>
+<li>Conditions elevating NODE to CORE (if allowed)</li>
+<li>Downgrade / detachment semantics
+Candidate Sources: docs/nodes.md, docs/Scaling.md</li>
+</ul>
+<p>Incomplete: Registry Lifecycle Ordering
+Needed:</p>
+<ul>
+<li>When registry initializes relative to SESSION creation</li>
+<li>Failure/restart handling semantics
+Candidate Sources: docs/registry.md, docs/nodes.md</li>
+</ul>
+<p>Verbatim scope: docs/nodes.md, docs/Scaling.md, docs/registry.md, docs/mesh.md.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">mesh-roles-matrix.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

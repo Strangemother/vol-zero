@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/filesystem-layering-outline | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/filesystem-layering-outline</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>See: <a href="../filesystem-overview.md/">filesystem-overview.md</a></h1>
+<p>Status: Working-Spec
+Last-Touched: 2025-09-13
+Depends-On: filesystem.md</p>
+<h1>Filesystem Layering Outline (Enumeration Only)</h1>
+<p>Purpose: Enumerate named filesystem/storage related entities without inferring hidden layers.</p>
+<h2>Entities (As Named)</h2>
+<ol>
+<li>Aggregate (ag) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Phenocryst (Header) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Grain (Particle Pointer) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>; <a href="../../../docs/fs/grains.md/">grains.md</a>)</li>
+<li>Particle (Segment) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Colloid (Function referencing particles/grains) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Orphan Particle (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Solid / Fluid / Floating Particle Phases (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Mass (Collection of peds/clods) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Ped (System-generated aggregate) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Clod (User-generated aggregate) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Membrane (Network connective layer; mentioned contextually) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+</ol>
+<h2>Noted Relationships (Descriptive Phrases Only)</h2>
+<ul>
+<li>Phenocryst references aggregate and grains (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Aggregate lists particle pointers (grains) to segments (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Grain resolves particle content into session space (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Colloid fetches particles (and possibly grains) (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Orphan particles may solidify and move to cold-store (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Layer Classification
+Needed:</p>
+<ul>
+<li>Formal layered grouping (e.g., metadata, aggregation, resolution) – not specified</li>
+<li>Criteria distinguishing function vs data entity
+Candidate Sources: <a href="../../../docs/fs/File%20System.md/">File System.md</a>, <a href="../../../docs/fs/grains.md/">grains.md</a></li>
+</ul>
+<p>Incomplete: Permission Header Structure
+Needed:</p>
+<ul>
+<li>Fields in permissions header referenced for filename resolution</li>
+<li>Access model / inheritance rules
+Candidate Sources: <a href="../../../docs/fs/File%20System.md/">File System.md</a></li>
+</ul>
+<p>Incomplete: Phase Transition Mechanics
+Needed:</p>
+<ul>
+<li>Triggers for particle phase changes (solid ↔ fluid ↔ floating)</li>
+<li>Timing or state machine representation
+Candidate Sources: <a href="../../../docs/fs/File%20System.md/">File System.md</a></li>
+</ul>
+<p>Incomplete: Orphan Recovery Process
+Needed:</p>
+<ul>
+<li>Steps for re-associating an orphan particle</li>
+<li>Hash/pointer usage for reconstruction
+Candidate Sources: <a href="../../../docs/fs/File%20System.md/">File System.md</a></li>
+</ul>
+<p>Verbatim scope: <a href="../../../docs/fs/File%20System.md/">File System.md</a>, <a href="../../../docs/fs/grains.md/">grains.md</a> only.</p>
+<hr />
+<h3>Promotion Record</h3>
+<p>Promoted to Working-Spec on 2025-09-13 referencing promotion-plan.md Batch 2.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/sections</div>
+                    <div class="divider">/</div>
+                    <div class="filename">filesystem-layering-outline.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

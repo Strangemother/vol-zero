@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/frame-model-skeleton | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/frame-model-skeleton</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Frame Model Skeleton (Consolidated Extraction)</h1>
+<p>Status: Draft
+Last-Touched: 2025-11-30
+Depends-On: docs/core/frame-context.md, root-monolith-frame-switching-extraction.md, root-monolith-memory-module-extraction.md
+Verbatim scope: docs/core/frame-context.md; root-monolith-frame-switching-extraction.md; root-monolith-memory-module-extraction.md</p>
+<h2>Purpose</h2>
+<p>Consolidates explicit statements about frames, context, and frame switching from core and root-monolith sources. All unresolved mechanics documented in gap-priority-matrix.md (#17, #18).</p>
+<h2>Sourced Statements (Frame Context)</h2>
+<ol>
+<li>A Frame acts as a stepper's current view of the system with knowledge required to run incoming pointers. (Source: docs/core/frame-context.md)</li>
+<li>The Context hosts the Frame and all associated parts. (Source: docs/core/frame-context.md)</li>
+<li>A Context lives across the life of the stepper as it walks a subset graph. (Source: docs/core/frame-context.md)</li>
+<li>All pointers and SES may view the context as the active system and use components and stored data for tooling. (Source: docs/core/frame-context.md)</li>
+<li>Mandatory context items: persistent store (memory) address; live graph; temporary (contextual) memory; functions/methods/root API; pointer knowledge. (Source: docs/core/frame-context.md)</li>
+<li>A stepper provides a Context to the pointer when initialised. (Source: docs/core/frame-context.md)</li>
+<li>The pointer (before execution) may utilise any information within the context and is functionally landlocked. (Source: docs/core/frame-context.md)</li>
+<li>The Pointer, Stepper, and SES may alter some context elements; additional data applied is pushed to a newer frame relative to the pointer. (Source: docs/core/frame-context.md)</li>
+<li>The context has purview of all frames across all pointers within its stepper machine. (Source: docs/core/frame-context.md)</li>
+</ol>
+<h2>Sourced Statements (Frame Switching Extraction)</h2>
+<ol start="10">
+<li>Frame switching references a potential transition from frame to a timeline becoming a linear memory/stack construct. (Source: root-monolith-frame-switching-extraction.md; docs/root-monolith/Frame Switching.md)</li>
+<li>Quantum frame precedes Command frame; roles undefined. (Source: root-monolith-frame-switching-extraction.md; docs/root-monolith/Frame Switching.md)</li>
+<li>Frame switching affects how memory or operations are linearized; address recalculation not defined. (Source: root-monolith-frame-switching-extraction.md; docs/root-monolith/Frame Switching.md)</li>
+</ol>
+<h2>Sourced Statements (Memory Module Extraction)</h2>
+<ol start="13">
+<li>Acquisition units perform: frame orientation → block processing → block mapping. (Source: root-monolith-memory-module-extraction.md; docs/root-monolith/memory-module.md)</li>
+<li>Non-acquisition units exist and do not perform acquisition tasks. (Source: root-monolith-memory-module-extraction.md; docs/root-monolith/memory-module.md)</li>
+</ol>
+<h2>Observed Consolidated Concepts (Names Only)</h2>
+<ul>
+<li>Frame (current view)</li>
+<li>Context (host lifecycle)</li>
+<li>Stepper (provider of context)</li>
+<li>Acquisition Unit (pipeline includes frame orientation)</li>
+<li>Quantum Frame / Command Frame (sequence reference)</li>
+<li>Timeline (linearization construct)</li>
+</ul>
+<h2>Cross-References</h2>
+<ul>
+<li>See: sections/glossary.md (Frame Orientation, Quantum Frame, Command Frame, Acquisition Unit).</li>
+<li>Related gaps: Frame Switching Authorization (#18), Acquisition-Triggered Frame Orientation (#17), Command Invocation Lifecycle (#19) (Source: gap-priority-matrix.md)</li>
+</ul>
+<h2>Incomplete Blocks (Reaffirmed Only)</h2>
+<pre><code>Incomplete: Frame Type Taxonomy
+Needed: Full list of frame types; attributes; allowed transitions.
+Candidate Sources: docs/core/frame-context.md, docs/root-monolith/Frame Switching.md
+</code></pre>
+<pre><code>Incomplete: Frame Linearization Criteria
+Needed: Conditions turning frame context into linear timeline/stack; ordering guarantees; address impact.
+Candidate Sources: docs/root-monolith/Frame Switching.md, docs/core/frame-context.md
+</code></pre>
+<pre><code>Incomplete: Acquisition Pipeline Ordering
+Needed: Whether frame orientation is prerequisite or side-effect for mapping; concurrency implications.
+Candidate Sources: docs/root-monolith/memory-module.md, docs/core/frame-context.md
+</code></pre>
+<h2>Notes</h2>
+<ul>
+<li>No synthesis beyond verbatim consolidation; unresolved semantics remain external.</li>
+<li>Future: If taxonomy becomes explicit, promote to Working-Spec after glossary confirmation.</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">frame-model-skeleton.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

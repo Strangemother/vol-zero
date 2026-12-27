@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/uncovered-triage | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/uncovered-triage</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Uncovered Origin Files Triage</h1>
+<p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: coverage-metrics.md, origin-derivative-coverage-map.md</p>
+<p>Purpose: Classify uncovered origin markdown files into categories: Candidate Extraction, Historical / Archival, Needs Review. No speculative interpretation of content; classification provisional pending file content inspection.</p>
+<p>Source Basis: coverage-metrics.md Uncovered Files list (Source: coverage-metrics.md)</p>
+<h2>Categories</h2>
+<ul>
+<li>Candidate Extraction: Likely to contain normative or structural concepts required for core coherence.</li>
+<li>Historical / Archival: Narrative, deprecated, or exploratory content not immediately needed for working-spec promotion.</li>
+<li>Needs Review: Unopened—content not yet assessed; classification deferred.</li>
+</ul>
+<h2>Initial Classification</h2>
+<p>Candidate Extraction</p>
+<ul>
+<li>docs/core/Contigious address names.md (Now extracted) (Source: contigious-address-names-extraction.md)</li>
+<li>docs/memory/Single Identity.md (Now extracted) (Source: single-identity-extraction.md)</li>
+<li>docs/garbage collector.md (Now extracted) (Source: garbage-collector-extraction.md)</li>
+</ul>
+<p>Historical / Archival (Provisional)</p>
+<ul>
+<li>docs/(easter)-bunny.md</li>
+<li>docs/discussion/gnu.md</li>
+<li>docs/discussion/new paradigm.md</li>
+</ul>
+<p>Needs Review (Unopened)</p>
+<ul>
+<li>docs/memory/Single Identity.md (removed from this list after extraction)</li>
+<li>docs/root-monolith/phase-0.md</li>
+<li>docs/root-monolith/applying-<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>-runtime-libs.md</li>
+<li>docs/root-monolith/security research.md</li>
+<li>docs/root-monolith/phases.md</li>
+<li>docs/root-monolith/readme.md</li>
+<li>docs/root-monolith/byte-function-load.md</li>
+<li>docs/root-monolith/stack-processing.md</li>
+<li>docs/core/Contigious address names.md (moved to Candidate Extraction post extraction)</li>
+<li>docs/garbage collector.md (moved to Candidate Extraction post extraction)</li>
+<li>docs/core/Contigious address names.md (duplicate marker)</li>
+</ul>
+<p>Incomplete: Root Monolith Content Assessment
+Needed:</p>
+<ul>
+<li>Determine if root-monolith directory describes legacy bootstrap path or active design elements</li>
+<li>Identify any unique terminology needing glossary inclusion
+Candidate Sources: root-monolith/*</li>
+</ul>
+<h2>Processed Root-Monolith Files (Extraction Completed)</h2>
+<ul>
+<li>docs/root-monolith/graph-walk.md (Extracted: root-monolith-graph-walk-extraction.md)</li>
+<li>docs/root-monolith/step addresses and layers.md (Extracted: root-monolith-step-addresses-layers-extraction.md)</li>
+<li>docs/root-monolith/memory-module.md (Extracted: root-monolith-memory-module-extraction.md)</li>
+<li>docs/root-monolith/Frame Switching.md (Extracted: root-monolith-frame-switching-extraction.md)</li>
+<li>docs/root-monolith/commands.md (Extracted: root-monolith-commands-extraction.md)</li>
+</ul>
+<h2>Incomplete Blocks (New Gaps From Root-Monolith Extraction)</h2>
+<pre><code>Incomplete: Layered addressing contract
+Needed: Formal relationship among index / expanded / family / extended family / related family / dictionary domains; collision handling; escalation path.
+Candidate Sources: docs/root-monolith/step addresses and layers.md, docs/core/structure.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Acquisition-triggered frame orientation
+Needed: Whether frame orientation is prerequisite or side-effect of acquisition; concurrency semantics when multiple acquisition units operate.
+Candidate Sources: docs/root-monolith/memory-module.md, docs/core/frame-context.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Frame switching authorization model
+Needed: Who/what initiates switch; validation gate; rejection and rollback procedures.
+Candidate Sources: docs/root-monolith/Frame Switching.md, docs/core/system core.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Command invocation lifecycle coupling
+Needed: Ordering constraints between command execution and graph walk initialization; timeout or deadlock safeguards.
+Candidate Sources: docs/root-monolith/commands.md, docs/root-monolith/graph-walk.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Sequence vs series graph traversal distinction
+Needed: Distinct traversal algorithms or use-cases; temporal vs structural differentiation.
+Candidate Sources: docs/root-monolith/step addresses and layers.md, docs/root-monolith/graph-walk.md, TODO: discover
+</code></pre>
+<p>Incomplete: Discussion File Relevance
+Needed:</p>
+<ul>
+<li>Confirm if discussion/ files hold decisions that influenced promoted specs</li>
+<li>Decide archival tag format
+Candidate Sources: docs/discussion/gnu.md, docs/discussion/new paradigm.md</li>
+</ul>
+<p>Incomplete: Archival Tagging Policy
+Needed:</p>
+<ul>
+<li>Define status marker or front-matter field for archival classification</li>
+<li>Retention / relocation procedure
+Candidate Sources: governance-index.md, policy-promotion.md, policy-archival.md (now provides criteria)</li>
+</ul>
+<p>Verbatim scope: coverage-metrics.md only (no internal reading of root-monolith or discussion files yet).</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">uncovered-triage.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

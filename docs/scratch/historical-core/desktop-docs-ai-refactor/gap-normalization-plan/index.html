@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/gap-normalization-plan | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/gap-normalization-plan</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13</p>
+<h1>Gap Normalization Plan</h1>
+<p>Purpose: Define clustering methodology to convert 384 untracked Incomplete block titles (audit snapshot 2025-09-13) into higher-order aggregated gap headings suitable for inclusion (non-normative) in a Normalization Queue section of active-gaps-index.md without prematurely asserting specifications.</p>
+<p>Audit Reference: incomplete-block-audit-report.md (Untracked Blocks section)
+Governance References: active-gaps-index.md, gap-priority-matrix.md, gap-resolution-batches.md, policy-evidence-exhaustion.md, governance-index.md</p>
+<p>Verbatim scope: incomplete-block-audit-report.md (untracked list only), active-gaps-index.md (current domains), gap-resolution-batches.md (existing thematic groupings)</p>
+<h2>Methodology</h2>
+<ol>
+<li>Extraction Integrity<ul>
+<li>Source of every gap title: direct line item from Untracked Blocks list (Source: incomplete-block-audit-report.md)</li>
+<li>No title modification; aggregated cluster entries will embed original titles verbatim as bullet sub-items.</li>
+</ul>
+</li>
+<li>Thematic Clustering Criteria<ul>
+<li>Conceptual cohesion: titles sharing a root abstraction (e.g., capability advertisement schema / field enumeration / negotiation semantics) cluster under a neutral, umbrella label.</li>
+<li>Avoid normative naming: use "Cluster: <neutral descriptor>" not implying finalized architecture semantics.</li>
+<li>Minimum cluster size: 2 untracked titles (singletons remain unclustered until a second related item emerges to avoid artificial grouping).</li>
+</ul>
+</li>
+<li>Deduplication Handling<ul>
+<li>Duplicate semantic titles across multiple extraction skeletons (e.g., File Names specification in two section contexts) remain listed separately but annotated with "(duplicate context)" once normalization stage 2 commences. Stage 1 (this plan) does not annotate to preserve original audit fidelity.</li>
+</ul>
+</li>
+<li>Cross-Domain Overlaps<ul>
+<li>If a title touches two existing active domains (e.g., security + boot), assign to the higher urgency domain per gap-priority-matrix.md ranking when available; else place in "Cross-Domain" cluster.</li>
+</ul>
+</li>
+<li>Evidence Exhaustion Guardrail<ul>
+<li>Clustering does not change exhaustion status. Only non-exhausted, untracked items considered. (Source: policy-evidence-exhaustion.md)</li>
+</ul>
+</li>
+<li>Output Structure (Normalization Queue)<ul>
+<li>Domain Header → Cluster Heading → Bullet list of original untracked titles with (File: path line X) citation preserved.</li>
+<li>No Needed: list authored at this stage; those emerge when (if) a cluster is promoted to an Active Gap heading.</li>
+</ul>
+</li>
+<li>Promotion Path<ul>
+<li>After clustering, select top clusters (criteria: breadth + architectural centrality + dependency weight) for transformation into formal Active Gap headings with new Incomplete blocks referencing original file citations.</li>
+</ul>
+</li>
+</ol>
+<h2>Preliminary Cluster Set (Stage 1)</h2>
+<p>(Note: Non-exhaustive; initial 13 clusters cover highest-density thematic areas; remaining titles to be appended iteratively.)</p>
+<h3>Graph &amp; Addressing Mechanics</h3>
+<p>Covers vector bits, key naming encryption, pointer/stepper/compass boundary, collision avoidance, contiguous addressing, stepper predictive computation.
+(Representative Sources: graph-overview.md, graph-key-names-extraction.md, contigious-address-names-extraction.md, graph-boundary-outline.md)</p>
+<h3>Command Lifecycle &amp; Frame Transition</h3>
+<p>Covers command schema, lifecycle phases, frame switching authorization, frame transition preconditions, timeline linearization, command-frame coupling.
+(Representative Sources: root-monolith-commands-extraction.md, command-frame-lifecycle-skeleton.md, root-monolith-frame-switching-extraction.md)</p>
+<h3>Capability Advertisement &amp; Set Schema</h3>
+<p>Covers capability field enumeration, negotiation/merge, update/revocation semantics, capability set algorithm/validation/versioning, advertisement protocol.
+(Representative Sources: capability-advertisement-extraction.md, capability-set-schema-extraction.md, mesh-roles-matrix.md)</p>
+<h3>Memory Identity &amp; Persistence</h3>
+<p>Covers identity persistence mechanics, deterministic reconstruction, tensor identity schema, versioning, streaming reconstruction, security validation.
+(Representative Sources: memory-identity-overview.md, memory-identity-states.md, sections/memory-identity.md)</p>
+<h3>Filesystem Layering &amp; Particle Model</h3>
+<p>Covers file names specification, permission externalization, particle phase transitions, orphan recovery, header chain integrity, aggregate mutation workflow, sector/permission/allocation tables.
+(Representative Sources: fs-overview.md, sections/filesystem.md, File System.md)</p>
+<h3>Boot &amp; Phase Sequencing</h3>
+<p>Covers integrated boot-security ordering, failure handling, phase mapping tables, pointer 0 payload specification, SEM TAPE format fields, driver selection mapping, loop frequency governance.
+(Representative Sources: boot-sequence-linear.md, boot-security-phase-correlation.md, sections/boot-loop.md)</p>
+<h3>Security Initialization &amp; Privilege Boundaries</h3>
+<p>Covers security initialization chain, CRC randomization, root.lock() operation contract, phase-0 protection mechanism, frame 0 privilege boundary enumerations (non-exhausted items only), security ring enforcement.
+(Representative Sources: root-monolith-security-init-extraction.md, root-monolith-phase-0-extraction.md, frame-0-privilege-boundary-extraction.md)</p>
+<h3>Library Exposure &amp; Auto-Exposure</h3>
+<p>Covers library auto-exposure rules, <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>._vpt schema, module application constraints, library provision mechanisms, exposure precedence, executable exposure contract.
+(Representative Sources: library-exposure-pathways-matrix.md, root-monolith-libs-extraction.md, graph-memory-loading-contracts-outline.md)</p>
+<h3>Input / Event Taxonomy &amp; Translation</h3>
+<p>Covers canonical event category list, translator interface specification, event ordering & propagation semantics, security/authorization for input mounting, portal interface contract.
+(Representative Sources: input-event-taxonomy.md, sections/interface-event-taxonomy.md, sections/interface-input-events.md)</p>
+<h3>Addressing Domains &amp; Layered Space</h3>
+<p>Covers identifier hierarchy semantics, domain transformation rules, layered addressing domains mapping, vector address specification, vector address collision avoidance, address resolver specification.
+(Representative Sources: root-monolith-step-addresses-layers-extraction.md, addressing-domain-enumeration.md, sections/graph-overview.md)</p>
+<h3>Coverage &amp; Audit Governance</h3>
+<p>Covers formal ranking validation, coverage gaps across domains, automated coverage metrics, gap matrix synchronization, batch prioritization confirmation.
+(Representative Sources: gap-priority-matrix.md, origin-derivative-coverage-map.md, coverage-metrics.md, gap-resolution-batches.md)</p>
+<h3>Evidence Pass &amp; Monitoring Workflow</h3>
+<p>Covers adoption confirmation, pass logging automation, cluster inventory verification method, exhaustion revalidation triggers, reopened gap index section, automated monitoring triggers.
+(Representative Sources: policy-evidence-exhaustion.md, policy-gap-monitoring.md, gap-closure-roadmap.md)</p>
+<h3>Glossary &amp; Terminology Normalization</h3>
+<p>Covers glossary completeness, candidate term formalization, collision resolution procedure dependencies, mesh role taxonomy terms, memory identity detailed enumeration, boot sequence nomenclature normalization.
+(Representative Sources: sections/glossary.md, term-collisions.md, term-promotion-readiness-matrix.md)</p>
+<h2>Next Actions</h2>
+<ol>
+<li>Extend cluster membership lists by enumerating each untracked title under the preliminary cluster headers (non-normative).</li>
+<li>Insert Normalization Queue section into active-gaps-index.md referencing this plan.</li>
+<li>Update governance-index.md to register this plan file.</li>
+<li>Append changelog entry summarizing addition of normalization plan and queue insertion.</li>
+</ol>
+<h3>Progress Log</h3>
+<ul>
+<li>2025-09-13: Graph & Addressing Mechanics cluster enumerated (40 titles) → gap-cluster-membership.md and active-gaps-index.md Normalization Queue updated. Remaining untracked titles pending clustering: 344.</li>
+<li>2025-09-13: Command Lifecycle & Frame Transition cluster enumerated (14 titles). Remaining untracked titles pending clustering: 330.</li>
+<li>2025-09-13: Capability Advertisement & Set Schema cluster enumerated (21 titles). Remaining untracked titles pending clustering: 309.</li>
+<li>2025-09-13: Memory Identity & Persistence cluster enumerated (37 titles). Remaining untracked titles pending clustering: 272.</li>
+<li>2025-09-13: Filesystem Layering & Particle Model cluster enumerated (27 titles). Remaining untracked titles pending clustering: 245.</li>
+<li>2025-09-13: Boot & Phase Sequencing cluster enumerated (38 titles). Remaining untracked titles pending clustering: 207.</li>
+<li>2025-09-13: Security Initialization & Privilege Boundaries cluster enumerated (19 titles). Remaining untracked titles pending clustering: 188.</li>
+<li>2025-09-13: Library Exposure & Auto-Exposure cluster enumerated (12 titles). Remaining untracked titles pending clustering: 176.</li>
+<li>2025-09-13: Input / Event Taxonomy & Translation cluster enumerated (21 titles). Remaining untracked titles pending clustering: 155.</li>
+<li>2025-09-13: Addressing Domains & Layered Space cluster enumerated (6 titles). Remaining untracked titles pending clustering: 149.</li>
+<li>2025-09-13: Coverage & Audit Governance cluster enumerated (17 titles). Remaining untracked titles pending clustering: 132.</li>
+<li>2025-09-13: Evidence Pass & Monitoring Workflow cluster enumerated (9 titles). Remaining untracked titles pending clustering: 123.</li>
+<li>2025-09-13: Glossary & Terminology Normalization cluster enumerated (17 titles). Remaining untracked titles pending clustering: 106.</li>
+<li>2025-09-13: Parser refinement applied (cluster_validation.py) limiting membership capture to '(File:' bullets; coverage recalculated: 281 enumerated / 384 total (72.1%), 107 currently unclustered (see: unclustered-titles.md). Prior remaining count (106) undercounted by 1 due to duplicate normalization edge case.</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Cluster Membership Enumeration
+Needed:</p>
+<ul>
+<li>Full bullet listing of all 384 untracked titles mapped to exactly one cluster or marked singleton</li>
+<li>Identification of any titles requiring new cluster creation (beyond initial 13)
+Candidate Sources: incomplete-block-audit-report.md</li>
+</ul>
+<p>Incomplete: Promotion Candidate Cluster Selection Criteria
+Needed:</p>
+<ul>
+<li>Weighted scoring rubric (density, architectural centrality, dependency impact)</li>
+<li>Threshold for elevating cluster to Active Gap domain heading
+Candidate Sources: gap-priority-matrix.md, gap-resolution-batches.md</li>
+</ul>
+<p><em>No speculative semantics introduced. All clusters are organizational scaffolding only.</em></p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">gap-normalization-plan.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

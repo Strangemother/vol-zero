@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/congious data walkers - data addressing | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/congious data walkers - data addressing</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>congious data walkers</h1>
+<p>This file addresses the challenges for congious data addresses, such as <em>bits</em> in the RAM.</p>
+<p>Our current classical method denotes congious bits, where we write a sequence of data to the memory (both disk and ram) for us to later read that information. Consider an WAV file where the information is aligned in order, or perhaps chunks of 4KB.</p>
+<p>When reading this information back, we assign a pointer, and a memory allocation - an expected width of information to yield from disk.</p>
+<p>In this state it allows us to <em>read</em> "bits" from the data store and start reading them. The memory allocation (albeit manual such as C strings, or <em>automatic</em> such as a javascript string) is set to match the data size.</p>
+<p>In early computing this was the best foot forward; All memory or <em>RAM</em> was accessible. You could "peek", "write" (and still can in some scenarios) any bits in memory. In todays computing this is highly unwanted. And we have a range of protections to ensure an <em>apps memory</em>,  <em>resources</em>, and <em>actions</em> are enclosed.</p>
+<p>We protect ourselves through a range of protection <em>rings</em>, user permissioning, app sandboxings, all the way down to <em>Memory</em> or <em>buffer</em> overflows. In all states, there is a gaurd and sentry, maintaining walls around executing source. These barriers protect us from unwanted actions albeit accidental or neferious in nature.</p>
+<hr />
+<p>These required walls are built in response to concurrent and everchanging technological advancements. For good reason, we've compounded layers of security on-top-off functioning domains. We had a <em>computer</em> and quickly needed more than one person to use one machine. We had 16 bit machinery and upgraded to 32bit. We quickly outgrew Global Descriptor Tables, and now they are a quiet footnote inthe POST of a <em>BIOS</em>.</p>
+<p>When we press the <em>on</em> switch, we boot into circa ~1970's. It quickly tests itself, pops a quick beep of delight and POSTs straight past the early 80's. We wait for a moment as the mid 80's are tested and mounted, pushing quickly into the early 90's.
+I remember the excitment as a child, Watching 16bits of loading screen for a moment, followed by a glowing slow breath of the mid 90's.</p>
+<p>We're not done. Gone are the days of the metronic cricket, vibrating its thoughts into life. Or the deep bussing purr of the hard-drive. Mounting serial ports, Printer Ports, and fancy credit card slot drive things winking their welcome blinks. We zip into the early teens where floats can count atoms, and <em>true color</em> debands the once flickering glow of chunky VDU's.</p>
+<hr />
+<p>In todays machinery RAM  allocation is so large it needs RAM. Disks sector counts need sectors of addresses, Perhipheral counts need subnets, and we're running out of IP addresses.</p>
+<p>It's insane.</p>
+<blockquote>
+<p>That was also a lot for an introduction into congious data walkers!</p>
+</blockquote>
+<h2>Back to the start - congious data walkers</h2>
+<p>This file addresses the challenges for congious data addresses, such as <em>bits</em> in the RAM.</p>
+<p>Our current classical method denotes congious bits. But that's old news. Let's skip ahead past 2020 where RAM and "disk" are fast and big and cheap and potentially remote.</p>
+<p>...</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">congious data walkers - data addressing.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/policy-gap-monitoring | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/policy-gap-monitoring</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: policy-evidence-exhaustion.md, exhausted-gaps-index.md, gap-closure-roadmap.md
+Verbatim scope: policy-evidence-exhaustion.md, exhausted-gaps-index.md, gap-closure-roadmap.md</p>
+<h1>Policy: Gap Monitoring &amp; Reopen Triggers</h1>
+<p>Purpose: Define monitoring triggers for transitioning Evidence Exhausted gaps back into active investigation. No new semantics; references existing exhaustion protocol.</p>
+<h2>Triggers (Source: policy-evidence-exhaustion.md)</h2>
+<ul>
+<li>New origin file added in docs/ clusters containing keywords associated with exhausted gap titles</li>
+<li>Modification to an origin file previously cited with only descriptive context (potential new normative addition)</li>
+<li>Addition of a design decision record referencing an exhausted gap concept</li>
+<li>Discovery (via coverage audit) of uncited origin file relevant to exhausted concept</li>
+</ul>
+<h2>Monitoring Inputs (Source: exhausted-gaps-index.md; gap-closure-roadmap.md)</h2>
+<ul>
+<li>Exhausted gap list (primary index)</li>
+<li>Roadmap 'Awaiting New Source Material' section alignment</li>
+<li>Coverage metrics deltas (coverage-metrics.md) identifying new or changed origin files</li>
+</ul>
+<h2>Reopen Procedure (Source: policy-evidence-exhaustion.md)</h2>
+<ol>
+<li>Remove 'Evidence Exhausted' note in extraction doc.</li>
+<li>Insert Pass Reset log:</li>
+</ol>
+<pre><code>Pass Reset: &lt;gap title&gt;
+Trigger: &lt;file or decision record&gt;
+Date: YYYY-MM-DD
+Action: Schedule new systematic pass.
+</code></pre>
+<ol start="3">
+<li>Add new Pass Planning Block enumerating expanded or changed scope.</li>
+<li>Update exhausted-gaps-index.md moving gap to 'Reopened' subsection (to be created upon first reopen event).</li>
+<li>Log change in CHANGELOG-docs.md.</li>
+</ol>
+<h2>Incomplete Blocks</h2>
+<pre><code>Incomplete: Automated Trigger Detection
+Needed: Script spec to watch git diff for origin doc additions/changes touching exhausted gap keyword set.
+Candidate Sources: coverage-metrics.md, origin-derivative-coverage-map.md
+</code></pre>
+<pre><code>Incomplete: Reopened Gap Index Section
+Needed: Structural layout for tracking reopened history (timestamp, trigger, new pass outcomes).
+Candidate Sources: exhausted-gaps-index.md
+</code></pre>
+<p>Backlinks: Will be added to governance-index.md</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">policy-gap-monitoring.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

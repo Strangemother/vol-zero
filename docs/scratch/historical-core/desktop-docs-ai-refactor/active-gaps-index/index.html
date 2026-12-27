@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/active-gaps-index | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/active-gaps-index</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Active Gaps Index</h1>
+<p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: graph/OVERVIEW.md, exhausted-gaps-index.md</p>
+<p>Purpose: Track unresolved Incomplete blocks (non-Evidence-Exhausted) for focused resolution. Does not duplicate exhausted gaps (see: exhausted-gaps-index.md).</p>
+<p>Audit Reference: See latest <code>incomplete-block-audit-report.md</code> for full corpus scan counts.
+Latest Audit Snapshot (2025-09-13):</p>
+<ul>
+<li>Discovered blocks (global): 412</li>
+<li>Active index titles (domain headings): 31</li>
+<li>Exhausted titles: 19</li>
+<li>Untracked (by title at audit time): 384</li>
+</ul>
+<p>Verbatim scope: graph/OVERVIEW.md only (initial population).</p>
+<h2>Graph Domain Incomplete Blocks</h2>
+<h3>Ordering Guarantees</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Explicit contract whether name-based next resolution precedes pointer execution in all cases</li>
+<li>Error handling semantics when name encodes invalid forward key</li>
+<li>Idempotency or retry behavior of pointer execution across frames
+Candidate Sources: docs/core/Procedure Graph.md, docs/core/structure.md
+Status: Open</li>
+</ul>
+<h3>Collision-Free Formula</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Formula for computing next key from current without collisions</li>
+<li>Vector range thresholds specification
+Candidate Sources: docs/core/graph key names.md, docs/core/Procedure Graph.md
+Status: Open</li>
+</ul>
+<h3>Pointer Return Contract</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Precedence rules between name-encoded next and returned address</li>
+<li>Multi-address return allowance constraints
+Candidate Sources: docs/core/graph pointer.md, docs/core/graph stepper.md
+Status: Open</li>
+</ul>
+<h3>Machine Construction Unit Naming</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Canonical term for 'kernel synthetic cell generation unit'
+Candidate Sources: docs/core/kernel.md, docs/core/system core.md
+Status: Open</li>
+</ul>
+<h3>Loop Vector Specification</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Loop vector behavior definition & modulo bounds</li>
+<li>Collision mitigation mechanism
+Candidate Sources: docs/core/graph node compass.md, docs/core/Procedure Graph.md
+Status: Open</li>
+</ul>
+<h3>Sandbox &amp; Compilation Details</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Sandbox isolation guarantees</li>
+<li>On-the-fly compilation trigger criteria</li>
+<li>Supported language forms enumeration
+Candidate Sources: docs/core/graph functions.md, docs/core/Procedure Graph.md
+Status: Open</li>
+</ul>
+<h3>Key Name Encryption</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Encryption method or abstraction</li>
+<li>Decryption authority component
+Candidate Sources: docs/core/graph key names.md, docs/core/kernel.md
+Status: Open</li>
+</ul>
+<h3>Caching Policy</h3>
+<p>Source Block: graph/OVERVIEW.md
+Needed:</p>
+<ul>
+<li>Cache invalidation rules</li>
+<li>Consistency model for pointer updates
+Candidate Sources: docs/core/graph pointer.md, docs/core/Procedure Graph.md
+Status: Open</li>
+</ul>
+<h2>Change Control</h2>
+<p>Add new gaps by appending under domain sections; move to exhausted-gaps-index.md only after evidence exhaustion procedure (policy-evidence-exhaustion.md) completes.</p>
+<p><em>No speculative closure. All items directly mirror source incomplete blocks.</em></p>
+<h2>Boot Domain Incomplete Blocks</h2>
+<h3>Ordering Guarantees</h3>
+<p>Source Block: boot-sequence-linear.md
+Needed:</p>
+<ul>
+<li>Explicit sequencing guarantees across: Boot loader → Zero-suite init → Kernel frame-context → Graph registration → FS mount bootstrap → Mesh discovery → Presentation attach
+Candidate Sources: docs/boot.md, docs/core/boot.md, docs/core/zero-suite.md, docs/core/frame-context.md
+Status: Open</li>
+</ul>
+<h3>Error Handling Semantics</h3>
+<p>Source Block: boot-sequence-linear.md
+Needed:</p>
+<ul>
+<li>Defined recovery or abort steps per phase failure
+Candidate Sources: docs/boot.md, docs/core/boot.md
+Status: Open</li>
+</ul>
+<h3>Idempotency of Registration</h3>
+<p>Source Block: boot-sequence-linear.md
+Needed:</p>
+<ul>
+<li>Whether graph registration and FS mount steps may rerun safely
+Candidate Sources: docs/core/Procedure Graph.md, docs/core/structure.md
+Status: Open</li>
+</ul>
+<h3>Transition Artifacts</h3>
+<p>Source Block: boot-sequence-linear.md
+Needed:</p>
+<ul>
+<li>Artifact list persisted between phases (e.g., tapes, temp config)
+Candidate Sources: docs/boot.md, docs/core/zero-suite.md
+Status: Open</li>
+</ul>
+<h2>Filesystem Domain Incomplete Blocks</h2>
+<h3>Layer Classification</h3>
+<p>Source Block: sections/filesystem-layering-outline.md
+Needed:</p>
+<ul>
+<li>Canonical list of filesystem layers and their responsibilities
+Candidate Sources: docs/fs/File System.md, docs/fs/build-assets.md
+Status: Open</li>
+</ul>
+<h3>Permission Header Structure</h3>
+<p>Source Block: sections/filesystem-layering-outline.md
+Needed:</p>
+<ul>
+<li>Field list for permission header & semantics
+Candidate Sources: docs/fs/File System.md, docs/fs/File Names.md
+Status: Open</li>
+</ul>
+<h3>Orphan Recovery Process</h3>
+<p>Source Block: sections/filesystem-layering-outline.md
+Needed:</p>
+<ul>
+<li>Steps for transitioning orphan particle to cold-store and possible reintegration
+Candidate Sources: docs/fs/File System.md, docs/fs/grains.md
+Status: Open</li>
+</ul>
+<h3>File Names Specification</h3>
+<p>Source Block: restructured-notes-2025.md
+Needed:</p>
+<ul>
+<li>Formal grammar for file naming & resolution precedence
+Candidate Sources: docs/fs/File Names.md, docs/fs/file-resolution.md
+Status: Open</li>
+</ul>
+<h2>Memory &amp; Identity Domain Incomplete Blocks</h2>
+<h3>Tensor Persistence State Taxonomy</h3>
+<p>Source Block: memory-identity-overview.md
+Needed:</p>
+<ul>
+<li>Enumerated persistence states for identity tensors
+Candidate Sources: docs/concepts/memory-as-weights-and-biases.md
+Status: Open</li>
+</ul>
+<h3>Identity ↔ Filesystem Mapping</h3>
+<p>Source Block: memory-identity-overview.md
+Needed:</p>
+<ul>
+<li>Mapping rules from identity model to aggregate/grain structures
+Candidate Sources: docs/concepts/memory-as-weights-and-biases.md, docs/fs/File System.md
+Status: Open</li>
+</ul>
+<h3>Identity Persistence Mechanics</h3>
+<p>Source Block: sections/memory-identity.md
+Needed:</p>
+<ul>
+<li>Save/load lifecycle & invariants
+Candidate Sources: docs/concepts/memory-as-weights-and-biases.md
+Status: Open</li>
+</ul>
+<h3>Deterministic Reconstruction Guarantees</h3>
+<p>Source Block: sections/memory-identity.md
+Needed:</p>
+<ul>
+<li>Conditions ensuring identical tensor rebuild yields original dataset
+Candidate Sources: docs/concepts/memory-as-weights-and-biases.md
+Status: Open</li>
+</ul>
+<h2>Mesh Domain Incomplete Blocks</h2>
+<h3>Capability Advertisement Schema</h3>
+<p>Source Block: mesh-roles-matrix.md
+Needed:</p>
+<ul>
+<li>Field enumeration for capability advertisement
+Candidate Sources: nodes.md, registry.md
+Status: Open</li>
+</ul>
+<h3>Role Transition Triggers</h3>
+<p>Source Block: mesh-roles-matrix.md
+Needed:</p>
+<ul>
+<li>Events causing role reassignment
+Candidate Sources: mesh.md, Scaling.md
+Status: Open</li>
+</ul>
+<h3>Registry Lifecycle Ordering</h3>
+<p>Source Block: mesh-roles-matrix.md
+Needed:</p>
+<ul>
+<li>Order of registry events relative to role assignment and capability publication
+Candidate Sources: registry.md, nodes.md
+Status: Open</li>
+</ul>
+<h2>Interface Domain Incomplete Blocks</h2>
+<h3>Canonical Event Category List</h3>
+<p>Source Block: sections/interface-event-taxonomy.md
+Needed:</p>
+<ul>
+<li>Unified list of input event categories (key, pointer, stream, synthesized, system)
+Candidate Sources: inputs.md, display (container).md
+Status: Open</li>
+</ul>
+<h3>Event Payload Schema</h3>
+<p>Source Block: sections/interface-event-taxonomy.md
+Needed:</p>
+<ul>
+<li>Field definitions for each event category
+Candidate Sources: inputs.md
+Status: Open</li>
+</ul>
+<h3>Translator Interface Specification</h3>
+<p>Source Block: sections/interface-input-events.md
+Needed:</p>
+<ul>
+<li>Contract between translator and container for event injection
+Candidate Sources: inputs.md, Facade.md
+Status: Open</li>
+</ul>
+<h2>Security / Privilege Domain Incomplete Blocks</h2>
+<h3>Phase-0 Protection Mechanism</h3>
+<p>Source Block: root-monolith-phase-0-extraction.md
+Needed:</p>
+<ul>
+<li>Mechanism enforcing immutability / privileged operations in Phase-0
+Candidate Sources: phase-0.md, security research.md
+Status: Open</li>
+</ul>
+<h3>Frame 0 Privilege Boundary (Evidence Exhausted)</h3>
+<p>Reference: See exhausted-gaps-index.md (not duplicated)</p>
+<h3>Reserved Graph Key Enforcement (Evidence Exhausted)</h3>
+<p>Reference: See exhausted-gaps-index.md (not duplicated)</p>
+<h2>Policy / Promotion Domain Incomplete Blocks</h2>
+<h3>Policy Coverage Audit</h3>
+<p>Source Block: governance-index.md
+Needed:</p>
+<ul>
+<li>List of policy areas lacking documents (e.g., glossary update workflow)
+Candidate Sources: governance-index.md, policy-promotion.md
+Status: Open</li>
+</ul>
+<h3>Formal Inbound Link Verification Method</h3>
+<p>Source Block: policy-promotion.md
+Needed:</p>
+<ul>
+<li>Defined algorithm/tool output criteria for verifying inbound links pre-promotion
+Candidate Sources: inbound-link-verification.md, tools/inbound_link_check.py
+Status: Open</li>
+</ul>
+<h3>Exhaustion Revalidation</h3>
+<p>Source Block: policy-evidence-exhaustion.md
+Needed:</p>
+<ul>
+<li>Time or change-based triggers to revalidate exhausted status automatically
+Candidate Sources: policy-gap-monitoring.md
+Status: Open</li>
+</ul>
+<h2>Normalization Queue (Organizational Only)</h2>
+<p>Reference Plan: gap-normalization-plan.md (Source: gap-normalization-plan.md)
+Purpose: Non-normative clustering scaffold for 2025-09-13 audit untracked titles (384) prior to possible elevation to formal Active Gap headings.</p>
+<p>Clusters (Stage 1 – placeholder headings, membership enumeration pending; see plan Incomplete: Cluster Membership Enumeration):</p>
+<ul>
+<li><p>Graph & Addressing Mechanics</p>
+</li>
+<li><ul>
+<li>Vector Component Definitions (File: graph-key-names-extraction.md line 43)</li>
+</ul>
+</li>
+<li><ul>
+<li>Dynamic Renaming Semantics (File: graph-key-names-extraction.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Encrypted Key Handling (File: graph-key-names-extraction.md line 55)</li>
+</ul>
+</li>
+<li><ul>
+<li>Tape vs Vector Precedence (File: graph-key-names-extraction.md line 61)</li>
+</ul>
+</li>
+<li><ul>
+<li>Dependency Annotation Format (File: graph-key-names-extraction.md line 67)</li>
+</ul>
+</li>
+<li><ul>
+<li>Vector Bit Definitions (File: graph-overview.md line 47)</li>
+</ul>
+</li>
+<li><ul>
+<li>Dependency Annotation Schema (File: graph-overview.md line 53)</li>
+</ul>
+</li>
+<li><ul>
+<li>Tape Mutation Semantics (File: graph-overview.md line 59)</li>
+</ul>
+</li>
+<li><ul>
+<li>Compass Collision Handling (File: graph-overview.md line 65)</li>
+</ul>
+</li>
+<li><ul>
+<li>Address Space Normalization (File: contigious-address-names-extraction.md line 32)</li>
+</ul>
+</li>
+<li><ul>
+<li>Paging / Subset Allocation Semantics (File: contigious-address-names-extraction.md line 39)</li>
+</ul>
+</li>
+<li><ul>
+<li>Algorithm Selection Contract (File: contigious-address-names-extraction.md line 46)</li>
+</ul>
+</li>
+<li><ul>
+<li>Hashmap vs Closed Loop Tradeoff (File: contigious-address-names-extraction.md line 53)</li>
+</ul>
+</li>
+<li><ul>
+<li>Stepper Predictive Range Computation (File: contigious-address-names-extraction.md line 60)</li>
+</ul>
+</li>
+<li><ul>
+<li>graph key names integration (File: graph-boundary-outline.md line 31)</li>
+</ul>
+</li>
+<li><ul>
+<li>stepper machine naming normalization (File: graph-boundary-outline.md line 37)</li>
+</ul>
+</li>
+<li><ul>
+<li>compass vs tape boundary (File: graph-boundary-outline.md line 43)</li>
+</ul>
+</li>
+<li><ul>
+<li>pointer async freeze semantics (File: graph-boundary-outline.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Formal roles separation (Pointer vs Stepper vs Stepper Machine vs Machine Parent) (File: restructured-notes-2025.md line 53)</li>
+</ul>
+</li>
+<li><ul>
+<li>Vector address collision avoidance (File: restructured-notes-2025.md line 59)</li>
+</ul>
+</li>
+<li><ul>
+<li>Compass loop modulo policy (File: restructured-notes-2025.md line 71)</li>
+</ul>
+</li>
+<li><ul>
+<li>Bit Field Definitions (File: vector-bits-extraction.md line 31)</li>
+</ul>
+</li>
+<li><ul>
+<li>Collision Avoidance Algorithm (File: vector-bits-extraction.md line 37)</li>
+</ul>
+</li>
+<li><ul>
+<li>Permission / Ownership Semantics (File: vector-bits-extraction.md line 43)</li>
+</ul>
+</li>
+<li><ul>
+<li>Encryption Handling (File: vector-bits-extraction.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identifier hierarchy semantics (File: root-monolith-step-addresses-layers-extraction.md line 39)</li>
+</ul>
+</li>
+<li><ul>
+<li>Domain transformation rules (File: root-monolith-step-addresses-layers-extraction.md line 44)</li>
+</ul>
+</li>
+<li><ul>
+<li>Temporal vs structural address multiplexing (File: root-monolith-step-addresses-layers-extraction.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Query access location semantics (f) (File: root-monolith-step-addresses-layers-extraction.md line 59)</li>
+</ul>
+</li>
+<li><ul>
+<li>Placeholder resolution handling (File: root-monolith-step-addresses-layers-extraction.md line 64)</li>
+</ul>
+</li>
+<li><ul>
+<li>Formal roles separation (Pointer vs Stepper vs Stepper Machine vs Machine Parent) (File: sections/procedure-graph.md line 21)</li>
+</ul>
+</li>
+<li><ul>
+<li>Vector address collision avoidance (File: sections/procedure-graph.md line 27)</li>
+</ul>
+</li>
+<li><ul>
+<li>Compass loop modulo policy (File: sections/procedure-graph.md line 39)</li>
+</ul>
+</li>
+<li><ul>
+<li>Stepper Formal Definition (File: sections/graph-overview.md line 67)</li>
+</ul>
+</li>
+<li><ul>
+<li>Pointer Naming Specification (File: sections/graph-overview.md line 73)</li>
+</ul>
+</li>
+<li><ul>
+<li>Compass Collision Resolution (File: sections/graph-overview.md line 79)</li>
+</ul>
+</li>
+<li><ul>
+<li>Graph Handoff Protocol (File: sections/graph-overview.md line 91)</li>
+</ul>
+</li>
+<li><ul>
+<li>Multi-Graph Concurrency Rules (File: sections/graph-overview.md line 103)</li>
+</ul>
+</li>
+<li><ul>
+<li>Vector Address Specification (File: sections/graph-overview.md line 109)</li>
+</ul>
+</li>
+<li><ul>
+<li>Redirect Semantics (File: sections/graph-overview.md line 115)</li>
+</ul>
+</li>
+<li><p>Command Lifecycle & Frame Transition</p>
+</li>
+<li><ul>
+<li>Command schema (File: root-monolith-commands-extraction.md line 27)</li>
+</ul>
+</li>
+<li><ul>
+<li>Frame 0 command privileges (File: root-monolith-commands-extraction.md line 32)</li>
+</ul>
+</li>
+<li><ul>
+<li>Command lifecycle phases (File: root-monolith-commands-extraction.md line 37)</li>
+</ul>
+</li>
+<li><ul>
+<li>Graph traversal coupling (File: root-monolith-commands-extraction.md line 42)</li>
+</ul>
+</li>
+<li><ul>
+<li>Memory operation integration (File: root-monolith-commands-extraction.md line 47)</li>
+</ul>
+</li>
+<li><ul>
+<li>Frame switching authorization model (File: uncovered-triage.md line 65)</li>
+</ul>
+</li>
+<li><ul>
+<li>Command invocation lifecycle coupling (File: uncovered-triage.md line 70)</li>
+</ul>
+</li>
+<li><ul>
+<li>Quantum→Command transition semantics (File: root-monolith-frame-switching-extraction.md line 34)</li>
+</ul>
+</li>
+<li><ul>
+<li>Timeline linearization rules (File: root-monolith-frame-switching-extraction.md line 39)</li>
+</ul>
+</li>
+<li><ul>
+<li>Persistence across frame switch (File: root-monolith-frame-switching-extraction.md line 44)</li>
+</ul>
+</li>
+<li><ul>
+<li>Control signaling mechanism (File: root-monolith-frame-switching-extraction.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Frame Transition Preconditions (File: command-frame-lifecycle-skeleton.md line 39)</li>
+</ul>
+</li>
+<li><ul>
+<li>Lifecycle Phase Naming (File: command-frame-lifecycle-skeleton.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Timeline Linearization Criteria (File: command-frame-lifecycle-skeleton.md line 54)</li>
+</ul>
+</li>
+<li><p>Capability Advertisement & Set Schema</p>
+</li>
+<li><ul>
+<li>Capability Field Enumeration (File: capability-advertisement-extraction.md line 28)</li>
+</ul>
+</li>
+<li><ul>
+<li>Negotiation / Merge Procedure (File: capability-advertisement-extraction.md line 34)</li>
+</ul>
+</li>
+<li><ul>
+<li>Capability Update Semantics (File: capability-advertisement-extraction.md line 40)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security & Trust Model (File: capability-advertisement-extraction.md line 46)</li>
+</ul>
+</li>
+<li><ul>
+<li>Field Enumeration (File: capability-set-schema-extraction.md line 31)</li>
+</ul>
+</li>
+<li><ul>
+<li>Matching / Evaluation Algorithm (File: capability-set-schema-extraction.md line 42)</li>
+</ul>
+</li>
+<li><ul>
+<li>Validation & Sanitization (File: capability-set-schema-extraction.md line 53)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security Handling (File: capability-set-schema-extraction.md line 64)</li>
+</ul>
+</li>
+<li><ul>
+<li>Versioning / Evolution (File: capability-set-schema-extraction.md line 75)</li>
+</ul>
+</li>
+<li><ul>
+<li>Translator Selection Coupling (File: capability-set-schema-extraction.md line 86)</li>
+</ul>
+</li>
+<li><ul>
+<li>Capability Set Schema (File: promotion-candidate-checklist.md line 73)</li>
+</ul>
+</li>
+<li><ul>
+<li>Capability Field List (File: sections/capability-advertisement.md line 33)</li>
+</ul>
+</li>
+<li><ul>
+<li>Translator Selection Rules (File: sections/capability-advertisement.md line 39)</li>
+</ul>
+</li>
+<li><ul>
+<li>Session Merge Semantics (File: sections/capability-advertisement.md line 45)</li>
+</ul>
+</li>
+<li><ul>
+<li>Capability Revocation / Update (File: sections/capability-advertisement.md line 51)</li>
+</ul>
+</li>
+<li><ul>
+<li>Role Derivation Algorithm (File: sections/capability-advertisement.md line 57)</li>
+</ul>
+</li>
+<li><ul>
+<li>Registry Involvement (If Any) (File: sections/capability-advertisement.md line 63)</li>
+</ul>
+</li>
+<li><ul>
+<li>Capability Advertisement Protocol (File: sections/mesh-roles.md line 29)</li>
+</ul>
+</li>
+<li><ul>
+<li>Translator Selection Criteria (File: sections/mesh-roles.md line 35)</li>
+</ul>
+</li>
+<li><ul>
+<li>Capability Schema Definition (File: sections/mesh-roles-matrix.md line 57)</li>
+</ul>
+</li>
+<li><ul>
+<li>Translator Selection Mechanics (File: sections/mesh-roles-matrix.md line 63)</li>
+</ul>
+</li>
+<li><p>Memory Identity & Persistence</p>
+</li>
+<li><ul>
+<li>Tensor Identity Schema (File: memory-identity-states.md line 30)</li>
+</ul>
+</li>
+<li><ul>
+<li>Lifecycle State Enumeration (File: memory-identity-states.md line 36)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security Validation (File: memory-identity-states.md line 42)</li>
+</ul>
+</li>
+<li><ul>
+<li>Unpack Protocol (File: memory-identity-states.md line 48)</li>
+</ul>
+</li>
+<li><ul>
+<li>Compression Claim Clarification (File: memory-identity-states.md line 54)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity persistence mechanics (File: sections/memory-identity.md line 22)</li>
+</ul>
+</li>
+<li><ul>
+<li>Deterministic reconstruction guarantees (File: sections/memory-identity.md line 28)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security and sandboxing model (File: sections/memory-identity.md line 34)</li>
+</ul>
+</li>
+<li><ul>
+<li>Storage efficiency validation (File: sections/memory-identity.md line 40)</li>
+</ul>
+</li>
+<li><ul>
+<li>Model streaming protocol (File: sections/memory-identity.md line 46)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity vs pointer addressing (File: sections/memory-identity.md line 52)</li>
+</ul>
+</li>
+<li><ul>
+<li>Integration with filesystem aggregates (File: sections/memory-identity.md line 16)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity persistence mechanics (File: restructured-notes-2025.md line 158)</li>
+</ul>
+</li>
+<li><ul>
+<li>Deterministic reconstruction guarantees (File: restructured-notes-2025.md line 164)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security and sandboxing model (File: restructured-notes-2025.md line 170)</li>
+</ul>
+</li>
+<li><ul>
+<li>Storage efficiency validation (File: restructured-notes-2025.md line 176)</li>
+</ul>
+</li>
+<li><ul>
+<li>Model streaming protocol (File: restructured-notes-2025.md line 182)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity vs pointer addressing (File: restructured-notes-2025.md line 188)</li>
+</ul>
+</li>
+<li><ul>
+<li>Tensor-to-Aggregate Mapping (File: sections/identity-persistence.md line 25)</li>
+</ul>
+</li>
+<li><ul>
+<li>Training Determinism Requirements (File: sections/identity-persistence.md line 31)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security & Validation Model (File: sections/identity-persistence.md line 37)</li>
+</ul>
+</li>
+<li><ul>
+<li>Streaming Reconstruction Mechanics (File: sections/identity-persistence.md line 43)</li>
+</ul>
+</li>
+<li><ul>
+<li>Resource Cost Envelope (File: sections/identity-persistence.md line 49)</li>
+</ul>
+</li>
+<li><ul>
+<li>Failure & Partial Reconstruction (File: sections/identity-persistence.md line 55)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity Versioning (File: sections/identity-persistence.md line 61)</li>
+</ul>
+</li>
+<li><ul>
+<li>Grain to Slot Mapping (File: sections/identity-memory-unification.md line 36)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity Tensor Storage Placement (File: sections/identity-memory-unification.md line 42)</li>
+</ul>
+</li>
+<li><ul>
+<li>Tensor Unpack to Particles Process (File: sections/identity-memory-unification.md line 48)</li>
+</ul>
+</li>
+<li><ul>
+<li>Slot Permission Model (File: sections/identity-memory-unification.md line 54)</li>
+</ul>
+</li>
+<li><ul>
+<li>Tick Slot Semantics (File: sections/identity-memory-unification.md line 60)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity Versioning (File: sections/identity-memory-unification.md line 66)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity persistence mechanics (File: memory-identity-overview.md line 22)</li>
+</ul>
+</li>
+<li><ul>
+<li>Deterministic reconstruction guarantees (File: memory-identity-overview.md line 28)</li>
+</ul>
+</li>
+<li><ul>
+<li>Tensor Persistence State Taxonomy (File: memory-identity-overview.md line 16)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity ↔ Filesystem Mapping (File: memory-identity-overview.md line 34)</li>
+</ul>
+</li>
+<li><ul>
+<li>Security Validation Mechanism (File: memory-identity-overview.md line 45)</li>
+</ul>
+</li>
+<li><ul>
+<li>Temporal Identity Utilization (File: memory-identity-overview.md line 51)</li>
+</ul>
+</li>
+<li><ul>
+<li>Identity Memory Isolation Semantics (File: single-identity-extraction.md line 21)</li>
+</ul>
+</li>
+<li><ul>
+<li>Permissions State Representation (File: single-identity-extraction.md line 28)</li>
+</ul>
+</li>
+<li><ul>
+<li>Protected Area Lifecycle (File: single-identity-extraction.md line 35)</li>
+</ul>
+</li>
+<li><p>Filesystem Layering & Particle Model</p>
+</li>
+<li><p>Sector Definition (File: fs-overview.md line 45)</p>
+</li>
+<li><p>Permission / Access Model (File: fs-overview.md line 51)</p>
+</li>
+<li><p>Allocation / Mapping Tables (File: fs-overview.md line 57)</p>
+</li>
+<li><p>Grain Iterator Semantics (File: fs-overview.md line 63)</p>
+</li>
+<li><p>Mass Composition Rules (File: fs-overview.md line 69)</p>
+</li>
+<li><p>File Names specification (File: restructured-notes-2025.md line 94)</p>
+</li>
+<li><p>Permission externalization model (File: restructured-notes-2025.md line 100)</p>
+</li>
+<li><p>Particle phase transitions (File: restructured-notes-2025.md line 106)</p>
+</li>
+<li><p>Orphan particle recovery (File: restructured-notes-2025.md line 112)</p>
+</li>
+<li><p>Colloid partial fetch semantics (File: restructured-notes-2025.md line 118)</p>
+</li>
+<li><p>Membrane FS interaction (File: restructured-notes-2025.md line 124)</p>
+</li>
+<li><p>Header chain integrity / tamper model (File: restructured-notes-2025.md line 130)</p>
+</li>
+<li><p>Aggregate mutation workflow (File: restructured-notes-2025.md line 136)</p>
+</li>
+<li><p>File Names specification (File: sections/filesystem.md line 21)</p>
+</li>
+<li><p>Permission externalization model (File: sections/filesystem.md line 27)</p>
+</li>
+<li><p>Particle phase transitions (File: sections/filesystem.md line 33)</p>
+</li>
+<li><p>Orphan particle recovery (File: sections/filesystem.md line 39)</p>
+</li>
+<li><p>Colloid partial fetch semantics (File: sections/filesystem.md line 45)</p>
+</li>
+<li><p>Membrane FS interaction (File: sections/filesystem.md line 51)</p>
+</li>
+<li><p>Header chain integrity / tamper model (File: sections/filesystem.md line 57)</p>
+</li>
+<li><p>Aggregate mutation workflow (File: sections/filesystem.md line 63)</p>
+</li>
+<li><p>File Resolution Procedure (File: sections/filesystem-overview.md line 60)</p>
+</li>
+<li><p>Grain Iterator Semantics (File: sections/filesystem-overview.md line 66)</p>
+</li>
+<li><p>Volume Top Level Naming Rules (File: sections/filesystem-overview.md line 72)</p>
+</li>
+<li><p>Phase Transition Triggers (File: sections/filesystem-overview.md line 78)</p>
+</li>
+<li><p>Orphan Recovery Workflow (File: sections/filesystem-overview.md line 84)</p>
+</li>
+<li><p>Phase Transition Mechanics (File: sections/filesystem-layering-outline.md line 43)</p>
+</li>
+<li><p>Boot & Phase Sequencing</p>
+</li>
+<li><p>Integrated Boot-Security Ordering Contract (File: boot-security-phase-correlation.md line 33)</p>
+</li>
+<li><p>Failure Handling Semantics (File: boot-security-phase-correlation.md line 38)</p>
+</li>
+<li><p>Phase mapping table (File: restructured-notes-2025.md line 220)</p>
+</li>
+<li><p>Pointer 0 payload specification (File: restructured-notes-2025.md line 226)</p>
+</li>
+<li><p>Boot SEM TAPE format (File: restructured-notes-2025.md line 232)</p>
+</li>
+<li><p>BIOS completion signaling (File: restructured-notes-2025.md line 238)</p>
+</li>
+<li><p>Driver selection mapping (File: restructured-notes-2025.md line 244)</p>
+</li>
+<li><p>Loop step frequency governance (File: restructured-notes-2025.md line 250)</p>
+</li>
+<li><p>Multi-pointer concurrency rules (File: restructured-notes-2025.md line 256)</p>
+</li>
+<li><p>Phase mapping table (File: sections/boot-loop.md line 24)</p>
+</li>
+<li><p>Pointer 0 payload specification (File: sections/boot-loop.md line 30)</p>
+</li>
+<li><p>Boot SEM TAPE format (File: sections/boot-loop.md line 36)</p>
+</li>
+<li><p>BIOS completion signaling (File: sections/boot-loop.md line 42)</p>
+</li>
+<li><p>Driver selection mapping (File: sections/boot-loop.md line 48)</p>
+</li>
+<li><p>Loop step frequency governance (File: sections/boot-loop.md line 54)</p>
+</li>
+<li><p>Multi-pointer concurrency rules (File: sections/boot-loop.md line 60)</p>
+</li>
+<li><p>Stage Boundaries (File: sections/boot-sequence-diagram.md line 33)</p>
+</li>
+<li><p>Error / Retry Flow (File: sections/boot-sequence-diagram.md line 39)</p>
+</li>
+<li><p>BIOS to Loop Handoff Markers (File: sections/boot-sequence-diagram.md line 45)</p>
+</li>
+<li><p>Timing Targets (File: sections/boot-sequence-diagram.md line 51)</p>
+</li>
+<li><p>SEM TAPE Format (File: sections/boot-sequence-table.md line 35)</p>
+</li>
+<li><p>BIOS Completion Criteria (File: sections/boot-sequence-table.md line 41)</p>
+</li>
+<li><p>Driver Mapping Policy (File: sections/boot-sequence-table.md line 47)</p>
+</li>
+<li><p>Pointer 0 Payload Schema (File: sections/boot-sequence-table.md line 53)</p>
+</li>
+<li><p>Root Types Load Ordering (File: sections/boot-sequence-table.md line 59)</p>
+</li>
+<li><p>Loop Step Frequency (File: sections/boot-sequence-table.md line 65)</p>
+</li>
+<li><p>Multi-Phase Timing Targets (File: sections/boot-sequence-table.md line 71)</p>
+</li>
+<li><p>Pointer 0 Asset List (File: sections/pointer-0-payload.md line 25)</p>
+</li>
+<li><p>Magic Value Specification (File: sections/pointer-0-payload.md line 31)</p>
+</li>
+<li><p>Memory Layout (File: sections/pointer-0-payload.md line 37)</p>
+</li>
+<li><p>Execution Handoff Semantics (File: sections/pointer-0-payload.md line 43)</p>
+</li>
+<li><p>Absence Components Confirmation (File: sections/pointer-0-payload.md line 49)</p>
+</li>
+<li><p>Mandatory vs Optional Phase Steps (File: root-monolith-phase-sequence-extraction.md line 37)</p>
+</li>
+<li><p>User Tape Validation (File: root-monolith-phase-sequence-extraction.md line 42)</p>
+</li>
+<li><p>Enforced Code Update Policy (File: root-monolith-phase-sequence-extraction.md line 47)</p>
+</li>
+<li><p>Loop Persistence State (File: root-monolith-phase-0-extraction.md line 37)</p>
+</li>
+<li><p>Fundamental Library Load Ordering (File: root-monolith-phase-0-extraction.md line 42)</p>
+</li>
+<li><p>Phase 0 Ordered Requirements (File: root-monolith-triage.md line 108)</p>
+</li>
+<li><p>Root Types Load Ordering (File: sections/boot-sequence-table.md line 59)</p>
+</li>
+<li><p>Security Initialization & Privilege Boundaries</p>
+</li>
+<li><p>Security Bit Chain Formalization (File: root-monolith-security-init-extraction.md line 37)</p>
+</li>
+<li><p>CRC Randomization Mechanism (File: root-monolith-security-init-extraction.md line 42)</p>
+</li>
+<li><p>root.lock() Operation Contract (File: root-monolith-security-init-extraction.md line 47)</p>
+</li>
+<li><p>Phase-0 Protection Mechanism (File: root-monolith-phase-0-extraction.md line 32)</p>
+</li>
+<li><p>Loop Persistence State (File: root-monolith-phase-0-extraction.md line 37)</p>
+</li>
+<li><p>Fundamental Library Load Ordering (File: root-monolith-phase-0-extraction.md line 42)</p>
+</li>
+<li><p>Security Initialization Chain (File: root-monolith-triage.md line 98)</p>
+</li>
+<li><p>Phase 0 Ordered Requirements (File: root-monolith-triage.md line 108)</p>
+</li>
+<li><p>Enforcement Mechanism (File: graph-key-0-enforcement-extraction.md line 32)</p>
+</li>
+<li><p>Reserved ID Registry (File: graph-key-0-enforcement-extraction.md line 43)</p>
+</li>
+<li><p>BIOD Role Clarification (File: graph-key-0-enforcement-extraction.md line 54)</p>
+</li>
+<li><p>Failure Handling (File: graph-key-0-enforcement-extraction.md line 65)</p>
+</li>
+<li><p>Security ring enforcement (File: restructured-notes-2025.md line 65)</p>
+</li>
+<li><p>Security Ring Enforcement (File: sections/graph-overview.md line 85)</p>
+</li>
+<li><p>Frame 0 Privilege Boundary (File: command-frame-lifecycle-skeleton.md line 44)</p>
+</li>
+<li><p>Frame 0 Privilege Boundary (File: promotion-candidate-checklist.md line 31)</p>
+</li>
+<li><p>Phase-0 Protection Mechanism (File: root-monolith-phase-0-extraction.md line 32)</p>
+</li>
+<li><p>Reserved Graph Key Enforcement (File: promotion-candidate-checklist.md line 45)</p>
+</li>
+<li><p>root.lock() Operation Contract (File: root-monolith-security-init-extraction.md line 47)</p>
+</li>
+<li><p>Library Exposure & Auto-Exposure</p>
+</li>
+<li><p><a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>._vpt Schema (File: library-exposure-pathways-matrix.md line 33)</p>
+</li>
+<li><p>Exposure Precedence (File: library-exposure-pathways-matrix.md line 28)</p>
+</li>
+<li><p>Auto-Exposure Inclusion Criteria (File: library-exposure-pathways-matrix.md line 38)</p>
+</li>
+<li><p>Allocation Boundary Definition (File: graph-memory-loading-contracts-outline.md line 29)</p>
+</li>
+<li><p>Predictable Naming Collision Policy (File: graph-memory-loading-contracts-outline.md line 34)</p>
+</li>
+<li><p>Executable Exposure Contract (File: graph-memory-loading-contracts-outline.md line 39)</p>
+</li>
+<li><p>Source Equivalence Rules (File: graph-memory-loading-contracts-outline.md line 44)</p>
+</li>
+<li><p>Library Auto-Exposure Inclusion Criteria (File: graph-memory-loading-contracts-outline.md line 49)</p>
+</li>
+<li><p><a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">vol</abbr></a>._vpt File Structure (File: root-monolith-libs-extraction.md line 26)</p>
+</li>
+<li><p>Module Application Constraints (File: root-monolith-libs-extraction.md line 31)</p>
+</li>
+<li><p>Library Provision Mechanisms (File: root-monolith-triage.md line 103)</p>
+</li>
+<li><p>Library Auto-Exposure Rules (File: root-monolith-comprehensive-extraction.md line 51)</p>
+</li>
+<li><p>Input / Event Taxonomy & Translation</p>
+</li>
+<li><p>Canonical Event Type Enumeration (File: input-event-taxonomy.md line 33)</p>
+</li>
+<li><p>Event Translation Rules (File: input-event-taxonomy.md line 39)</p>
+</li>
+<li><p>Local vs Mesh Propagation Semantics (File: input-event-taxonomy.md line 45)</p>
+</li>
+<li><p>Security / Authorization for Input Mounting (File: input-event-taxonomy.md line 51)</p>
+</li>
+<li><p>Portal Interface Contract (File: input-event-taxonomy.md line 57)</p>
+</li>
+<li><p>Event Translation Mapping (File: sections/interface-event-taxonomy.md line 42)</p>
+</li>
+<li><p>Ordering & Timing Guarantees (File: sections/interface-event-taxonomy.md line 48)</p>
+</li>
+<li><p>Security & Permission Model (File: sections/interface-event-taxonomy.md line 54)</p>
+</li>
+<li><p>Canonical Event Taxonomy (File: sections/interface-input-events.md line 27)</p>
+</li>
+<li><p>Input Permission Model (File: sections/interface-input-events.md line 39)</p>
+</li>
+<li><p>Event Ordering Guarantees (File: sections/interface-input-events.md line 45)</p>
+</li>
+<li><p>Stream Input Handling (File: sections/interface-input-events.md line 51)</p>
+</li>
+<li><p>Container stream protocol (File: sections/interface-placeholder.md line 26)</p>
+</li>
+<li><p>Layer ID lifecycle (File: sections/interface-placeholder.md line 32)</p>
+</li>
+<li><p>Offload panel integration rules (File: sections/interface-placeholder.md line 38)</p>
+</li>
+<li><p>Translator specification (inputs) (File: sections/interface-placeholder.md line 44)</p>
+</li>
+<li><p>Facade mapping registry (File: sections/interface-placeholder.md line 50)</p>
+</li>
+<li><p>Mesh state facade semantics (File: sections/interface-placeholder.md line 56)</p>
+</li>
+<li><p>Input Stream Stepping Semantics (File: root-monolith-triage.md line 123)</p>
+</li>
+<li><p>Input Termination Criteria (File: root-monolith-monolith-readme-extraction.md line 44)</p>
+</li>
+<li><p>Input to Command Bridging (File: input-lifecycle-skeleton.md line 41)</p>
+</li>
+<li><p>Addressing Domains & Layered Space</p>
+</li>
+<li><p>Domain Relationship Specification (File: addressing-domain-enumeration.md line 31)</p>
+</li>
+<li><p>Identifier Collision Rules (File: addressing-domain-enumeration.md line 36)</p>
+</li>
+<li><p>Frame vs Domain Namespace Separation (File: addressing-domain-enumeration.md line 41)</p>
+</li>
+<li><p>Layered addressing contract (File: uncovered-triage.md line 55)</p>
+</li>
+<li><p>Domain Relationship to Address Layers (File: sequence-series-comparison.md line 26)</p>
+</li>
+<li><p>Address resolver specification (File: sections/root-apps-placeholder.md line 25)</p>
+</li>
+<li><p>Coverage & Audit Governance</p>
+</li>
+<li><p>Formal Ranking Validation (File: gap-priority-matrix.md line 269)</p>
+</li>
+<li><p>Batch Prioritization Confirmation (File: gap-resolution-batches.md line 48)</p>
+</li>
+<li><p>Methodological limitations (File: coverage-metrics.md line 118)</p>
+</li>
+<li><p>Core coverage gaps (File: origin-derivative-coverage-map.md line 33)</p>
+</li>
+<li><p>Filesystem coverage gaps (File: origin-derivative-coverage-map.md line 58)</p>
+</li>
+<li><p>Mesh coverage gaps (File: origin-derivative-coverage-map.md line 72)</p>
+</li>
+<li><p>Interface coverage gaps (File: origin-derivative-coverage-map.md line 84)</p>
+</li>
+<li><p>Memory coverage gaps (File: origin-derivative-coverage-map.md line 93)</p>
+</li>
+<li><p>Root apps coverage gaps (File: origin-derivative-coverage-map.md line 109)</p>
+</li>
+<li><p>Misc coverage gaps (File: origin-derivative-coverage-map.md line 123)</p>
+</li>
+<li><p>Automated coverage metrics (File: origin-derivative-coverage-map.md line 135)</p>
+</li>
+<li><p>Gap matrix synchronization status (File: origin-docs-modification-report.md line 42)</p>
+</li>
+<li><p>Execution of Next Actions (File: origin-docs-modification-report.md line 57)</p>
+</li>
+<li><p>Incorporation of New Extraction Governance (File: governance-index.md line 76)</p>
+</li>
+<li><p>Enumerated list of which origin files received relocation headers (File: origin-docs-modification-report.md line 18)</p>
+</li>
+<li><p>Exhaustive mapping origin->derivative (File: origin-docs-modification-report.md line 33)</p>
+</li>
+<li><p>Evidence Pass & Monitoring Workflow</p>
+</li>
+<li><p>Exhausted Gap Monitoring Automation (File: exhausted-gaps-index.md line 55)</p>
+</li>
+<li><p>Reopen Logging <a class="glossary-ref" href="../../../../glossary.md/#template"><abbr title="Nim language compile-time construct">Template</abbr></a> (File: exhausted-gaps-index.md line 60)</p>
+</li>
+<li><p>Insert Adoption Confirmation (policy-evidence-exhaustion.md Incomplete: Adoption Confirmation) once first Pass #2 begins. (File: gap-closure-roadmap.md line 98)</p>
+</li>
+<li><p>Evidence Exhaustion Procedure Confirmation (File: gap-closure-roadmap.md line 118)</p>
+</li>
+<li><p>Pass Logging Automation (File: policy-evidence-exhaustion.md line 64)</p>
+</li>
+<li><p>Cluster Inventory Verification Method (File: policy-evidence-exhaustion.md line 69)</p>
+</li>
+<li><p>Adoption Confirmation (File: policy-evidence-exhaustion.md line 104)</p>
+</li>
+<li><p>Automated Trigger Detection (File: policy-gap-monitoring.md line 36)</p>
+</li>
+<li><p>Reopened Gap Index Section (File: policy-gap-monitoring.md line 41)</p>
+</li>
+<li><p>Glossary & Terminology Normalization</p>
+</li>
+<li><p>Glossary completeness (File: restructured-notes-2025.md line 316)</p>
+</li>
+<li><p>Glossary completeness (File: sections/glossary.md line 104)</p>
+</li>
+<li><p>Need explicit structural field list for Walking Register. (File: sections/glossary.md line 166)</p>
+</li>
+<li><p>Need explicit inclusion criteria for virtual-ram function set and formal slice boundary metrics. (File: sections/glossary.md line 170)</p>
+</li>
+<li><p>Candidate Term Formalization (File: sections/glossary.md line 172)</p>
+</li>
+<li><p>Glossary completeness (File: sections/glossary.md line 247)</p>
+</li>
+<li><p>Mesh role taxonomy terms (File: sections/glossary.md line 252)</p>
+</li>
+<li><p>Memory identity detailed enumeration (File: sections/glossary.md line 257)</p>
+</li>
+<li><p>Interface input event taxonomy (File: sections/glossary.md line 263)</p>
+</li>
+<li><p>Boot sequence nomenclature normalization (File: sections/glossary.md line 269)</p>
+</li>
+<li><p>Collision Resolution Procedure (File: term-collisions.md line 40)</p>
+</li>
+<li><p>Additional Collision Discovery (File: term-collisions.md line 46)</p>
+</li>
+<li><p>Promotion Candidate Enumeration (File: term-promotion-readiness-matrix.md line 64)</p>
+</li>
+<li><p>Collision Resolution Dependencies (File: term-promotion-readiness-matrix.md line 69)</p>
+</li>
+<li><p>Alias Conflict Resolution Procedure (File: policy-alias-format.md line 32)</p>
+</li>
+<li><p>Membrane taxonomy (File: sections/mesh-placeholder.md line 22)</p>
+</li>
+<li><p>Unified taxonomy for 'core', 'system core', 'kernel', 'os-runtime' (File: prototype-clusters.md line 67)</p>
+<h1>Wave 14 Added Clusters (Organizational Only)</h1>
+<ul>
+<li>Core Runtime Structure & Orientation (Wave 14)<ul>
+<li>Root Monolith Content Assessment (File: uncovered-triage.md line 40)</li>
+<li>Root Monolith Scope Clarification (File: root-monolith-index.md line 33)</li>
+<li>Extraction Set Completeness (File: root-monolith-index.md line 38)</li>
+<li>Frame Context Summary Mapping (File: backlink-plan.md line 21)</li>
+<li>Acquisition-triggered frame orientation (File: uncovered-triage.md line 60)</li>
+<li>Acquisition unit contract (File: root-monolith-memory-module-extraction.md line 31)</li>
+<li>Frame orientation semantics (File: root-monolith-memory-module-extraction.md line 36)</li>
+<li>Block processing details (File: root-monolith-memory-module-extraction.md line 41)</li>
+<li>Data vs function graph mapping (File: root-monolith-memory-module-extraction.md line 46)</li>
+<li>Non-acquisition unit role (File: root-monolith-memory-module-extraction.md line 51)</li>
+<li>Acquisition Unit Semantics (File: root-monolith-graph-walk-extraction.md line 32)</li>
+<li>Command Reference Resolution (File: root-monolith-graph-walk-extraction.md line 39)</li>
+<li>Frame Transition Effects (File: root-monolith-graph-walk-extraction.md line 46)</li>
+<li>Frame Switcher Semantics (File: root-monolith-comprehensive-extraction.md line 36)</li>
+<li>Code Allocator Mechanism (File: root-monolith-comprehensive-extraction.md line 41)</li>
+<li>Variation Tree Definition (File: root-monolith-comprehensive-extraction.md line 46)</li>
+<li>Module Dependency Graph (File: root-monolith-triage.md line 113)</li>
+<li>Byte Function Load Contract (File: root-monolith-triage.md line 118)</li>
+<li>Function Reconstruction Ordering (File: root-monolith-byte-function-load-extraction.md line 22)</li>
+<li>Checksum Referencing (File: root-monolith-byte-function-load-extraction.md line 27)</li>
+<li>Execution Safety (File: root-monolith-byte-function-load-extraction.md line 32)</li>
+</ul>
+</li>
+<li>Sequence vs Series & Ordering Semantics (Wave 14)<ul>
+<li>Sequence vs series graph traversal distinction (File: uncovered-triage.md line 75)</li>
+<li>Sequence vs Series Differentiators (File: sequence-series-comparison.md line 21)</li>
+<li>Domain Relationship to Address Layers (File: sequence-series-comparison.md line 26)</li>
+<li>Sequence vs series memory graph distinction (File: root-monolith-step-addresses-layers-extraction.md line 54)</li>
+<li>Ordering guarantees & error handling semantics in boot handoff (File: prototype-clusters.md line 48)</li>
+<li>Formal Ordering Guarantees (File: sections/onboarding-sequence.md line 28)</li>
+<li>Handshake Protocol (File: sections/onboarding-sequence.md line 34)</li>
+<li>Role Assignment Criteria (File: sections/onboarding-sequence.md line 40)</li>
+<li>Registry Integration (File: sections/onboarding-sequence.md line 46)</li>
+<li>Failure / Retry Semantics (File: sections/onboarding-sequence.md line 52)</li>
+<li>Security / Authorization (File: sections/onboarding-sequence.md line 58)</li>
+<li>Frame Linearization Criteria (File: frame-model-skeleton.md line 49)</li>
+<li>Acquisition Pipeline Ordering (File: frame-model-skeleton.md line 54)</li>
+<li>Timeline linearization rules (File: root-monolith-frame-switching-extraction.md line 39)</li>
+<li>Timeline Linearization Criteria (File: command-frame-lifecycle-skeleton.md line 54)</li>
+</ul>
+</li>
+<li>Registry, Mesh Roles & Capability Mediation (Wave 14)<ul>
+<li>Registry Command Schema (File: sections/mesh-roles.md line 41)</li>
+<li>Session Sharing Semantics (File: sections/mesh-roles.md line 47)</li>
+<li>Role Boundary Definitions (File: sections/mesh-roles.md line 53)</li>
+<li>Mesh Topology Representation (File: sections/mesh-roles.md line 59)</li>
+<li>Registry Command Entry Format (File: sections/mesh-roles-matrix.md line 69)</li>
+<li>Session Arbitration Rules (File: sections/mesh-roles-matrix.md line 75)</li>
+<li>GPU Utilization Boundaries (File: sections/mesh-roles-matrix.md line 81)</li>
+<li>Capability Mediation (File: sections/registry-capability-broker.md line 19)</li>
+<li>Persistence Model (File: sections/registry-capability-broker.md line 25)</li>
+<li>Event / Command Relationship (File: sections/registry-capability-broker.md line 31)</li>
+<li>Security / Isolation (File: sections/registry-capability-broker.md line 37)</li>
+<li>Registry data model (File: sections/mesh-placeholder.md line 46)</li>
+<li>Multi-graph injection rules (File: sections/mesh-placeholder.md line 34)</li>
+<li>Mesh position addressing (File: sections/mesh-placeholder.md line 28)</li>
+<li>Onboarding challenge protocol (File: sections/mesh-placeholder.md line 40)</li>
+<li>Translator selection criteria (File: sections/mesh-placeholder.md line 52)</li>
+<li>Visual scaling limits (File: sections/mesh-placeholder.md line 58)</li>
+<li>Multiprocessing container allocation (File: sections/mesh-placeholder.md line 64)</li>
+<li>Leaf utility distribution workflow (File: sections/mesh-placeholder.md line 70)</li>
+<li>Role Enumeration (File: sections/mesh-role-derivation.md line 27)</li>
+<li>Derivation Inputs (File: sections/mesh-role-derivation.md line 33)</li>
+<li>Subgraph Injection Rules (File: sections/mesh-role-derivation.md line 39)</li>
+<li>Topology Position Semantics (File: sections/mesh-role-derivation.md line 45)</li>
+<li>Leaf Task Specialization (File: sections/mesh-role-derivation.md line 51)</li>
+<li>Membrane Influence (File: sections/mesh-role-derivation.md line 57)</li>
+</ul>
+</li>
+<li>Archival, Tagging & Policy Procedures (Wave 14)<ul>
+<li>Archival Tagging Policy (File: uncovered-triage.md line 86)</li>
+<li>Archival Supersession Verification Automation (File: policy-archival.md line 51)</li>
+<li>Decision Artifact Interaction (File: policy-archival.md line 57)</li>
+<li>Insert Adoption Confirmation (policy-evidence-exhaustion.md Incomplete: Adoption Confirmation) once first Pass #2 begins. (File: gap-closure-roadmap.md line 98)</li>
+<li>Evidence Exhaustion Procedure Confirmation (File: gap-closure-roadmap.md line 118)</li>
+<li>Automated Occurrence Counting (File: collision-resolution-procedure.md line 28)</li>
+<li>Additional Overview Candidates (File: overview-index.md line 19)</li>
+<li>Source Precedence Rules (File: user-tape-validation-extraction.md line 40)</li>
+</ul>
+</li>
+<li>Garbage Collection, Resource & Scheduling (Wave 14)<ul>
+<li>Threshold Definitions (File: garbage-collector-extraction.md line 28)</li>
+<li>Light vs Hard Clean Operations (File: garbage-collector-extraction.md line 35)</li>
+<li>Scheduling Semantics (File: garbage-collector-extraction.md line 42)</li>
+<li>Freeze Mechanism Behavior (File: garbage-collector-extraction.md line 49)</li>
+<li>Resource Classification (File: garbage-collector-extraction.md line 56)</li>
+<li>Best Fit Hardware Selection (File: sections/graph-overview.md line 97)</li>
+</ul>
+</li>
+<li>Security Model Extensions & Coupling (Wave 14)<ul>
+<li>Security Model (File: frame-0-privilege-boundary-extraction.md line 51)</li>
+<li>Security / Integrity of SEM TAPE (File: sections/sem-tape-extraction.md line 40)</li>
+<li>Security Coupling (File: user-tape-validation-extraction.md line 73)</li>
+<li>Security / Isolation (File: sections/registry-capability-broker.md line 37)</li>
+<li>Security / Authorization (File: sections/onboarding-sequence.md line 58)</li>
+<li>Security / Authorization for Input Mounting (File: input-event-taxonomy.md line 51)</li>
+<li>Security & Permission Model (File: sections/interface-event-taxonomy.md line 54)</li>
+<li>Security & Trust Model (File: capability-advertisement-extraction.md line 46)</li>
+<li>Security Handling (File: capability-set-schema-extraction.md line 64)</li>
+</ul>
+</li>
+<li>Interface Presentation & Layer Capabilities (Wave 14)<ul>
+<li>Branding color operational binding (File: sections/interface-placeholder.md line 62)</li>
+<li>3D layer capability boundaries (File: sections/interface-placeholder.md line 68)</li>
+<li>Facade mapping registry (File: sections/interface-placeholder.md line 50)</li>
+<li>Mesh state facade semantics (File: sections/interface-placeholder.md line 56)</li>
+<li>Layer ID lifecycle (File: sections/interface-placeholder.md line 32)</li>
+<li>Offload panel integration rules (File: sections/interface-placeholder.md line 38)</li>
+<li>Container stream protocol (File: sections/interface-placeholder.md line 26)</li>
+</ul>
+</li>
+<li>SEM TAPE & Pointer 0 Detailed Spec (Wave 14)<ul>
+<li>SEM TAPE Field Enumeration (File: sections/sem-tape-extraction.md line 22)</li>
+<li>mcom Descriptor Specification (File: sections/sem-tape-extraction.md line 28)</li>
+<li>Step Value Encoding (File: sections/sem-tape-extraction.md line 34)</li>
+<li>Pointer 0 Asset List (File: sections/pointer-0-payload.md line 25)</li>
+<li>Magic Value Specification (File: sections/pointer-0-payload.md line 31)</li>
+<li>Memory Layout (File: sections/pointer-0-payload.md line 37)</li>
+<li>Execution Handoff Semantics (File: sections/pointer-0-payload.md line 43)</li>
+<li>Absence Components Confirmation (File: sections/pointer-0-payload.md line 49)</li>
+<li>Root Frame Privilege & Exclusive Operations (Wave 14)<ul>
+<li>Exclusive Operation Set (File: frame-0-privilege-boundary-extraction.md line 29)</li>
+<li>Escalation Criteria (File: frame-0-privilege-boundary-extraction.md line 40)</li>
+<li>Namespace/Scope Definition (File: frame-0-privilege-boundary-extraction.md line 62)</li>
+<li>Command Lifecycle Phase Enumeration (File: input-lifecycle-skeleton.md line 36)</li>
+<li>Frame 0 Privilege Scope (File: input-lifecycle-skeleton.md line 46)</li>
+<li>Frame Type Taxonomy (File: frame-model-skeleton.md line 44)</li>
+<li>Frame class taxonomy (File: root-monolith-frame-switching-extraction.md line 29)</li>
+<li>Walking Register Structure (File: root-monolith-monolith-readme-extraction.md line 49)</li>
+</ul>
+</li>
+<li>Core System Differentiation & Event Naming (Wave 14)<ul>
+<li>Health Doctor operational model (File: sections/core-runtime.md line 17)</li>
+<li>Formal hierarchy & load sequencing of Chamber → Mantle → Magmatic → Igneous (File: sections/core-runtime.md line 24)</li>
+<li>Kernel vs System Core boundary (File: sections/core-runtime.md line 30)</li>
+<li>Event naming decision criteria (File: sections/core-runtime.md line 36)</li>
+</ul>
+</li>
+<li>Root Apps & Demo Execution Surfaces (Wave 14)<ul>
+<li>Graph machine interface (File: sections/root-apps-placeholder.md line 19)</li>
+<li>Virtual memory model details (File: sections/root-apps-placeholder.md line 31)</li>
+<li>Kernel dispatch process (File: sections/root-apps-placeholder.md line 37)</li>
+<li>Import lib synthetic modeling (File: sections/root-apps-placeholder.md line 43)</li>
+<li>Eval lib safety constraints (File: sections/root-apps-placeholder.md line 49)</li>
+<li>Stepping lib API boundaries (File: sections/root-apps-placeholder.md line 55)</li>
+<li>Manifest key inventory (File: sections/root-apps-placeholder.md line 61)</li>
+<li>Demo app boot ordering (File: sections/root-apps-placeholder.md line 67)</li>
+<li>Permission system demo scope (File: sections/root-apps-placeholder.md line 73)</li>
+<li>Cold-Store Entropy Policy (File: root-monolith-monolith-readme-extraction.md line 54)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><em>No Needed: lists here; elevation required before formal Incomplete block creation. All titles remain verbatim in incomplete-block-audit-report.md until enumerated per plan.</em></p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">active-gaps-index.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

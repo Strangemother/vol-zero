@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs/inputs | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs/inputs</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Inputs</h1>
+<p>One of the features for <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is agnostic awareness of HID or other input mouted devices.
+<a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Shares connected resources aross the mesh without distinction and drives the IO of the device from any NODE.</p>
+<p>An input may exist as a HOST driver object, the CORE Motherboard devices, GPIO, etc... Essentially any NODE in a <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> mesh.
+Mounting an input can occur through a CONTAINER, Directly from a RUNTIME as a NODE or from the CORE itself.</p>
+<p>A NODE may be designed to work as a computational leaf, therefore doesn't have any driver inputs.
+It could be a simple CONTAINER (or some other VDU)</p>
+<h2>Container</h2>
+<p>A CONTAINER maintains a <em>portal</em> to view the <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>. Consider it like a desktop. In its raw form it can be thought-of as a website
+reading all the settings from one CORE, but also helping as a NODE with visual decoding and presenting.</p>
+<p>Inputs may flow through the container into the connected NODE and into the mesh. This could be finger presses or a webcam stream.
+As the visual output is a flow of events from one or more RUNTIMEs on the mesh. A translator will work input (and output) data from the connected RUNTIME
+into the correct format for the connected CONTAINER.</p>
+<p><strong>Use Case</strong></p>
+<p>As an example we have a linux CORE with a RUNTIME on a network running a waiting MESH.
+Another NODE SOC (such as RASPI) has no container, but has a TRANSLATOR converting text to LED as morse-code flashes.
+On a Windows system another RUNTIME and CONTAINER is connected to the waiting MESH through a previous SSH Key pairing.
+The CONTAINER RUNTIME has an open-gl TRANSLATOR to simply <em>print</em> keypressess to the CONTAINER view.
+The RUNTIME on the windows system is pre-configured as a open-GL CONTAINER with keyboard and mouse inputs.
+Once the new Windows CONTAINER is ready, the CORE will redirect all drawing events to the CONTAINER.
+A user presses a key on the Windows system (within the container). This is sent as a MESH event
+Hearing a keypress the CONTAINER will render the event. It may not rely on the network event as the event manifested in the local RUNTIME
+The NODE will also hear the keypress event and will flash accordingly.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">inputs.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

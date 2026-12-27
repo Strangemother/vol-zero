@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/identity-memory-unification | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/identity-memory-unification</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>See: <a href="../filesystem-overview.md/">filesystem-overview.md</a></h1>
+<p>See also: <a href="../filesystem-overview.md/">filesystem-overview.md</a>
+Status: Working-Spec
+Last-Touched: 2025-09-13
+Depends-On: grains.md, File System.md, init-slots.md, first.md, memory-as-weights-and-biases.md</p>
+<h1>Identity &amp; Memory Unification (Extraction Note)</h1>
+<p>Purpose: Collate explicit statements referencing memory slots, grain/particle addressing, and neural network identity model. No inferred linkage beyond cited phrases.</p>
+<h2>Sourced Statements</h2>
+<ol>
+<li>Grain acts as address-like pointer plus iteration context grouping particles for an aggregate (Source: <a href="../../../docs/fs/grains.md/">grains.md</a>; <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Grain resolves particle content into session space (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Particles are unchanging byte/binary content units (Source: <a href="../../../docs/fs/File%20System.md/">File System.md</a>)</li>
+<li>Memory 'slots' provide static facades within the memory module assigned to unique names; underlying addresses hidden (Source: <a href="../../../docs/memory/init-slots.md/">init-slots.md</a>)</li>
+<li>Some memory slots are assigned for the CPU only; they factor in the first root bits (Source: <a href="../../../docs/memory/first.md/">first.md</a>)</li>
+<li>Two slots: #1 for micro ticks, #2 for master ticks for every micro overflow (Source: <a href="../../../docs/memory/first.md/">first.md</a>)</li>
+<li>Identity model concept: neural network file (weights/biases) representing linear data (Source: <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a>)</li>
+<li>Tensor unpack loads model then emits original linear data (Source: <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a>)</li>
+</ol>
+<h2>Observed Entities (Names Only)</h2>
+<ul>
+<li>Grain</li>
+<li>Particle</li>
+<li>Aggregate</li>
+<li>Memory slot</li>
+<li>CPU-only slot</li>
+<li>Micro ticks / master ticks slots (#1, #2)</li>
+<li>Identity model (neural network file)</li>
+<li>Tensor unpack</li>
+</ul>
+<h2>Descriptive Restatements (No New Claims)</h2>
+<ul>
+<li>Grains provide addressing/iteration bridging particles to aggregates while memory slots provide named access facades (Sources: <a href="../../../docs/fs/grains.md/">grains.md</a>; <a href="../../../docs/memory/init-slots.md/">init-slots.md</a>)</li>
+<li>Identity model proposes replacing linear stored bytes with tensor representation then reconstructing via unpack (Source: <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a>)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Grain to Slot Mapping
+Needed:</p>
+<ul>
+<li>Whether grains can be mounted as memory slots</li>
+<li>Rules for exposing grain iteration via slot facade
+Candidate Sources: <a href="../../../docs/fs/grains.md/">grains.md</a>, <a href="../../../docs/memory/init-slots.md/">init-slots.md</a></li>
+</ul>
+<p>Incomplete: Identity Tensor Storage Placement
+Needed:</p>
+<ul>
+<li>Location (aggregate vs slot vs separate structure) for neural network file</li>
+<li>Lifecycle events (creation, update, retirement)
+Candidate Sources: <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a>, <a href="../../../docs/fs/File%20System.md/">File System.md</a></li>
+</ul>
+<p>Incomplete: Tensor Unpack to Particles Process
+Needed:</p>
+<ul>
+<li>Whether unpack emits particles, grains, or direct byte stream</li>
+<li>Error handling for partial unpack
+Candidate Sources: <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a></li>
+</ul>
+<p>Incomplete: Slot Permission Model
+Needed:</p>
+<ul>
+<li>Definition of write protections for CPU-only slots</li>
+<li>Escalation path for modifying protected slots
+Candidate Sources: <a href="../../../docs/memory/first.md/">first.md</a>, <a href="../../../docs/memory/init-slots.md/">init-slots.md</a></li>
+</ul>
+<p>Incomplete: Tick Slot Semantics
+Needed:</p>
+<ul>
+<li>Formal meaning of micro vs master tick values</li>
+<li>Increment / overflow behavior
+Candidate Sources: <a href="../../../docs/memory/first.md/">first.md</a></li>
+</ul>
+<p>Incomplete: Identity Versioning
+Needed:</p>
+<ul>
+<li>Scheme for tracking tensor revisions</li>
+<li>Relation to aggregate mutation or slot updates
+Candidate Sources: <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a></li>
+</ul>
+<p>Verbatim scope: <a href="../../../docs/fs/grains.md/">grains.md</a>, <a href="../../../docs/fs/File%20System.md/">File System.md</a>, <a href="../../../docs/memory/init-slots.md/">init-slots.md</a>, <a href="../../../docs/memory/first.md/">first.md</a>, <a href="../../../docs/concepts/memory-as-weights-and-biases.md/">memory-as-weights-and-biases.md</a> only.</p>
+<hr />
+<h3>Promotion Record</h3>
+<p>Promoted to Working-Spec on 2025-09-13 referencing promotion-plan.md Batch 2.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/sections</div>
+                    <div class="divider">/</div>
+                    <div class="filename">identity-memory-unification.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

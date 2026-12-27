@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/mesh-role-derivation | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/sections/mesh-role-derivation</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>See also: <a href="../mesh-roles-matrix.md/">mesh-roles-matrix.md</a>
+Status: Working-Spec
+Last-Touched: 2025-09-13
+Depends-On: mesh.md, nodes.md</p>
+<h1>Mesh Role Derivation (Extraction Stub)</h1>
+<p>Purpose: Capture explicit wording (if any) around how roles or positions within the mesh are established. Avoid introducing algorithms not present in sources.</p>
+<h2>Sourced Statements</h2>
+<ol>
+<li>All units connected to the backbone assign a mesh and gain a position within the topology (Source: <a href="../../../docs/mesh.md/">mesh.md</a>)</li>
+<li>Units may contain their own subgraph or inject a routine into the walking primary (Source: <a href="../../../docs/mesh.md/">mesh.md</a>)</li>
+<li><a class="glossary-ref" href="../../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> captures new nodes and integrates them to the MESH as a role governed by capabilities of the new RUNTIME (Source: <a href="../../../docs/nodes.md/">nodes.md</a>)</li>
+<li>A unit may announce intent to become part of the system; mesh responds and onboards the unit (Source: <a href="../../../docs/mesh.md/">mesh.md</a>)</li>
+<li>Core utilities and applications are distributed to other CORE or NODE machinery, each leaf performing a unique task (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+<li>Distributed environment setup: RUNTIME can run as an app connecting to a CORE (Source: <a href="../../../docs/Scaling.md/">Scaling.md</a>)</li>
+</ol>
+<h2>Observed Concepts (Names Only)</h2>
+<ul>
+<li>position within the topology</li>
+<li>subgraph</li>
+<li>inject a routine</li>
+<li>role (governed by capabilities)</li>
+<li>onboarding</li>
+<li>membrane</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Incomplete: Role Enumeration
+Needed:</p>
+<ul>
+<li>List of possible mesh roles (none enumerated in sources)</li>
+<li>Distinction (if any) between role and position
+Candidate Sources: <a href="../../../docs/nodes.md/">nodes.md</a>, <a href="../../../docs/mesh.md/">mesh.md</a></li>
+</ul>
+<p>Incomplete: Derivation Inputs
+Needed:</p>
+<ul>
+<li>Inputs (capabilities, topology state, session data) used to select role</li>
+<li>Whether onboarding handshake yields provisional vs final role
+Candidate Sources: <a href="../../../docs/nodes.md/">nodes.md</a>, <a href="../../../docs/mesh.md/">mesh.md</a></li>
+</ul>
+<p>Incomplete: Subgraph Injection Rules
+Needed:</p>
+<ul>
+<li>Conditions permitting a unit to inject a routine into the walking primary</li>
+<li>Isolation or safety constraints
+Candidate Sources: <a href="../../../docs/mesh.md/">mesh.md</a></li>
+</ul>
+<p>Incomplete: Topology Position Semantics
+Needed:</p>
+<ul>
+<li>Stability guarantees of position assignment</li>
+<li>Reassignment triggers (network changes, capability update)
+Candidate Sources: <a href="../../../docs/mesh.md/">mesh.md</a>, <a href="../../../docs/nodes.md/">nodes.md</a></li>
+</ul>
+<p>Incomplete: Leaf Task Specialization
+Needed:</p>
+<ul>
+<li>Formal definition of "leaf" vs other unit types</li>
+<li>Whether specialization influences role naming or topology weighting
+Candidate Sources: <a href="../../../docs/Scaling.md/">Scaling.md</a>, <a href="../../../docs/mesh.md/">mesh.md</a></li>
+</ul>
+<p>Incomplete: Membrane Influence
+Needed:</p>
+<ul>
+<li>Whether membrane type constrains or informs role derivation</li>
+<li>Cross-membrane onboarding sequence ordering
+Candidate Sources: <a href="../../../docs/mesh.md/">mesh.md</a></li>
+</ul>
+<p>Verbatim scope: <a href="../../../docs/mesh.md/">mesh.md</a>, <a href="../../../docs/nodes.md/">nodes.md</a> only.</p>
+<hr />
+<h3>Promotion Record</h3>
+<p>Promoted to Working-Spec on 2025-09-13 referencing promotion-plan.md (extended set). All incomplete blocks remain outstanding; no ordering or algorithms added.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor/sections</div>
+                    <div class="divider">/</div>
+                    <div class="filename">mesh-role-derivation.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

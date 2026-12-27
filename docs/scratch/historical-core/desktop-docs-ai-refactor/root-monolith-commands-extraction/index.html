@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/root-monolith-commands-extraction | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/root-monolith-commands-extraction</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Root Monolith – Commands (Extraction)</h1>
+<p>Status: Draft
+Owner: <a class="glossary-ref" href="../../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Extraction Agent
+Last-Touched: 2025-09-13
+Depends-On: docs/root-monolith/commands.md
+Verbatim scope: docs/root-monolith/commands.md</p>
+<h2>Purpose (Sourced)</h2>
+<p>The source enumerates command-related conceptual references but lacks a formal command schema; it ties command handling to frame context (e.g., frame 0) and suggests staged or layered command processing. (Source: docs/root-monolith/commands.md)</p>
+<h2>Sourced Elements</h2>
+<ul>
+<li>Indicates a relationship between commands and an initial frame ("frame 0") context where certain operations or orchestration occur. (Source: docs/root-monolith/commands.md)</li>
+<li>Suggests commands interact with or traverse both data and function graphs; precise traversal mechanics are not defined. (Source: docs/root-monolith/commands.md)</li>
+<li>Implies staged command lifecycle but no discrete phases (parse, validate, execute, commit) are explicitly specified. (Source: docs/root-monolith/commands.md)</li>
+<li>References potential integration with acquisition or mapping steps indirectly (alignment with memory operations) without formal coupling contract. (Source: docs/root-monolith/commands.md)</li>
+</ul>
+<h2>Observed Structure</h2>
+<ul>
+<li>Commands appear to act as catalysts or triggers within an early frame, possibly setting up or initiating graph traversal or memory mapping sequences. (Source: docs/root-monolith/commands.md)</li>
+<li>Absence of explicit formatting, opcodes, or argument notation indicates ideation stage. (Source: docs/root-monolith/commands.md)</li>
+</ul>
+<h2>Extracted Term Candidates (Require Glossary Stubs)</h2>
+<ul>
+<li>command lifecycle (Source: docs/root-monolith/commands.md)</li>
+<li>frame 0 (Source: docs/root-monolith/commands.md)</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<pre><code>Incomplete: Command schema
+Needed: Field list (name/opcode, arguments, idempotency flag?); serialization or in-memory representation; addressing of targets.
+Candidate Sources: docs/core/system core.md, docs/root-monolith/graph-walk.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Frame 0 command privileges
+Needed: Special capabilities vs later frames; security or isolation properties; constraints on side effects.
+Candidate Sources: docs/core/frame-context.md, docs/root-monolith/Frame Switching.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Command lifecycle phases
+Needed: Phase enumeration (parse, plan, execute, finalize?); error propagation rules; rollback semantics.
+Candidate Sources: docs/core/Procedure Graph.md, docs/core/structure.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Graph traversal coupling
+Needed: How a command selects or enumerates graph nodes; deterministic vs dynamic path selection; concurrency handling.
+Candidate Sources: docs/root-monolith/graph-walk.md, docs/core/graph pointer.md, TODO: discover
+</code></pre>
+<pre><code>Incomplete: Memory operation integration
+Needed: Whether commands can trigger acquisition/mapping; ordering with respect to acquisition units; conflict handling when memory not yet mapped.
+Candidate Sources: docs/root-monolith/memory-module.md, docs/core/system core.md, TODO: discover
+</code></pre>
+<h2>Notes</h2>
+<ul>
+<li>No attempt made to infer unmentioned structural details; all gaps explicitly surfaced. (Source: docs/root-monolith/commands.md)</li>
+<li>Will cross-reference with frame-switching and graph pointer materials once sufficient explicit linkage emerges. (Source: docs/root-monolith/commands.md)</li>
+<li>Glossary stubs added: command lifecycle, frame 0 (See: sections/glossary.md). (Source: docs/root-monolith/commands.md)</li>
+</ul>
+<p>Backlink: Referenced by input-lifecycle-skeleton.md
+Additional Backlink: Referenced by command-frame-lifecycle-skeleton.md</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">root-monolith-commands-extraction.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

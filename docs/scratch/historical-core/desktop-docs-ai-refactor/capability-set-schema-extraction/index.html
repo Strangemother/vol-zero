@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/desktop-docs-ai-refactor/capability-set-schema-extraction | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/desktop-docs-ai-refactor/capability-set-schema-extraction</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>Status: Draft
+Last-Touched: 2025-09-13
+Depends-On: capability-advertisement-extraction.md, mesh-roles-matrix.md, sections/glossary.md
+Verbatim scope: capability-advertisement-extraction.md, mesh-roles-matrix.md, sections/glossary.md</p>
+<h1>Capability Set Schema (Extraction)</h1>
+<p>Purpose: Aggregate sourced statements referencing capability set usage in mesh onboarding and translator/role integration. Surface absent schema fields & evaluation rules. No new semantics introduced.</p>
+<h2>Sourced Statements</h2>
+<ol>
+<li>Role integration governed by capabilities of new RUNTIME (capability set) when meshing into existing SESSION. (Source: capability-advertisement-extraction.md)</li>
+<li>Capability Set governs role integration when new RUNTIME connects. (Source: mesh-roles-matrix.md)</li>
+<li>Capability Set (glossary) defined as aggregate capabilities of new RUNTIME governing its role integration. (Source: sections/glossary.md)</li>
+<li>Matching logic between capability set and chosen translator not specified. (Source: sections/capability-advertisement.md)</li>
+<li>Explicit mapping rule from capability set to assigned mesh role absent. (Source: sections/capability-advertisement.md)</li>
+<li>Handling of malicious or overstated capability sets identified as gap. (Source: capability-advertisement-extraction.md)</li>
+</ol>
+<h2>Observed Themes (Descriptive)</h2>
+<ul>
+<li>Central Selection Input: Capability set influences translator choice and mesh role assignment.</li>
+<li>Security Concern: Overstatement or malicious declaration considered but not defined.</li>
+<li>Absent Formal Schema: No enumerated fields, required vs optional segregation, or validation ordering.</li>
+</ul>
+<h2>Incomplete Blocks</h2>
+<p>Evidence Exhausted: Field Enumeration
+Passes: 2
+Last Pass: 2025-09-13
+Sources Reviewed: docs/mesh.md, docs/nodes.md, docs/Scaling.md, docs/registry.md, capability-advertisement-extraction.md, mesh-roles-matrix.md, sections/glossary.md, docs/root-monolith/security research.md
+Decision Basis: Null criteria met (no field list or grouping surfaced) per Pass #2 planning block.
+Action: Await new origin material or design decision record.</p>
+<pre><code>Incomplete: Field Enumeration
+Needed: Canonical list of capability set fields; minimal mandatory subset; grouping (e.g., compute, memory, IO, mesh-relay).
+Candidate Sources: docs/nodes.md, capability-advertisement-extraction.md
+</code></pre>
+<p>Evidence Exhausted: Matching / Evaluation Algorithm
+Passes: 2
+Last Pass: 2025-09-13
+Sources Reviewed: docs/mesh.md, docs/nodes.md, docs/Scaling.md, docs/registry.md, capability-advertisement-extraction.md, mesh-roles-matrix.md
+Decision Basis: Null criteria met (no deterministic process statements discovered) per Pass #2 planning block.
+Action: Await new origin material or design decision record.</p>
+<pre><code>Incomplete: Matching / Evaluation Algorithm
+Needed: Deterministic process for mapping capability set to translator and mesh role.
+Candidate Sources: capability-advertisement-extraction.md, mesh-roles-matrix.md
+</code></pre>
+<p>Evidence Exhausted: Validation & Sanitization
+Passes: 2
+Last Pass: 2025-09-13
+Sources Reviewed: docs/mesh.md, docs/nodes.md, capability-advertisement-extraction.md, docs/root-monolith/security research.md
+Decision Basis: Null criteria met (no rejection or normalization rules) per Pass #2 planning block.
+Action: Await new origin material or design decision record.</p>
+<pre><code>Incomplete: Validation &amp; Sanitization
+Needed: Rules for rejecting malformed/overstated capability sets; normalization steps.
+Candidate Sources: capability-advertisement-extraction.md
+</code></pre>
+<p>Evidence Exhausted: Security Handling
+Passes: 2
+Last Pass: 2025-09-13
+Sources Reviewed: docs/mesh.md, docs/nodes.md, docs/root-monolith/security research.md, capability-advertisement-extraction.md
+Decision Basis: Null criteria met (no mitigation or detection strategy statements) per Pass #2 planning block.
+Action: Await new origin material or design decision record.</p>
+<pre><code>Incomplete: Security Handling
+Needed: Detection &amp; response strategy for malicious capability overstatement or spoofed declarations.
+Candidate Sources: capability-advertisement-extraction.md
+</code></pre>
+<p>Evidence Exhausted: Versioning / Evolution
+Passes: 2
+Last Pass: 2025-09-13
+Sources Reviewed: docs/mesh.md, docs/nodes.md, docs/Scaling.md, docs/registry.md, capability-advertisement-extraction.md
+Decision Basis: Null criteria met (no evolution mechanism references) per Pass #2 planning block.
+Action: Await new origin material or design decision record.</p>
+<pre><code>Incomplete: Versioning / Evolution
+Needed: Mechanism (if any) for extending capability set fields while preserving backward compatibility.
+Candidate Sources: capability-advertisement-extraction.md
+</code></pre>
+<p>Evidence Exhausted: Translator Selection Coupling
+Passes: 2
+Last Pass: 2025-09-13
+Sources Reviewed: docs/mesh.md, docs/nodes.md, capability-advertisement-extraction.md, mesh-roles-matrix.md
+Decision Basis: Null criteria met (no dependency ordering statements) per Pass #2 planning block.
+Action: Await new origin material or design decision record.</p>
+<pre><code>Incomplete: Translator Selection Coupling
+Needed: Explicit dependency ordering between capability evaluation and translator assignment.
+Candidate Sources: sections/capability-advertisement.md
+</code></pre>
+<h2>Gap Relationship</h2>
+<p>Primary blocker preventing Capability Set term promotion (See: promotion-candidate-checklist.md; term-promotion-readiness-matrix.md)</p>
+<p>Backlinks: Will be registered in governance-index.md and promotion-candidate-checklist.md
+Roadmap Backlink: See gap-closure-roadmap.md for aggregated blocker prioritization
+Evidence Exhaustion Policy: See policy-evidence-exhaustion.md for marking protocol</p>
+<h2>Evidence Pass #1 Log (2025-09-13)</h2>
+<p>Scope: Origin docs and relocated notes scanned for explicit capability set schema, evaluation, validation, or security semantics.</p>
+<p>Search Queries Executed:</p>
+<ul>
+<li>"capability set" (no direct origin matches) (Source: search results summary – absence noted)</li>
+<li>"capability-set" (no matches) (Source: search results summary – absence noted)</li>
+<li>"capabilities" (Sources: docs/nodes.md; docs/discussion/gnu.md; docs/display (container).md)</li>
+<li>"capability" (Source: docs/nodes.md; docs/registry.md relocation note only)</li>
+</ul>
+<p>Findings:</p>
+<ol>
+<li>nodes.md references capturing capabilities of new RUNTIME to integrate into MESH; no field granularity. (Source: docs/nodes.md)</li>
+<li>registry.md relocation line provides link context only; no schema clauses. (Source: docs/registry.md)</li>
+<li>discussion/gnu.md uses term capabilities in general context without structured schema meaning. (Source: docs/discussion/gnu.md)</li>
+<li>display (container).md mentions drawing capabilities unrelated to mesh onboarding capability set schema. (Source: docs/display (container).md)</li>
+<li>No enumeration, validation, or translator selection ordering statements discovered in origin docs.</li>
+</ol>
+<p>Result Assessment:</p>
+<ul>
+<li>All Incomplete blocks remain fully unresolved post Pass #1.</li>
+<li>Absence of any direct schema hints suggests low likelihood of uncovering specifics without new origin authoring.</li>
+</ul>
+<p>Next Action Recommendation:</p>
+<ul>
+<li>Schedule Evidence Pass #2 with expanded scope including any mesh, scaling, registry, and potential security documents for indirect constraints; if still null, consider evidence exhaustion marking per policy.</li>
+</ul>
+<p>Pass Status: Completed (No schema/evaluation evidence). Draft retained.</p>
+<h3>Pass Planning: Pass #2 (Mesh &amp; Security Expansion)</h3>
+<p>Scope Expansion: docs/mesh.md, docs/registry.md (context), docs/Scaling.md, docs/security research.md (if mesh security interlocks), docs/nodes.md (re-scan), docs/registry.md (re-scan)
+Primary Objectives:</p>
+<ul>
+<li>Detect indirect translator selection ordering cues.</li>
+<li>Surface any mention of validation / normalization or rejection of overstated capabilities.</li>
+<li>Identify any role assignment determinism hints (e.g., scaling or registry constraints).
+Success Criteria (Blocker Relief):</li>
+<li>Discovery of any explicit field grouping or enumeration OR</li>
+<li>Statement defining evaluation or selection ordering OR</li>
+<li>Security handling description for malicious declarations.
+Null Criteria:</li>
+<li>No new statements covering enumeration, evaluation ordering, or security mitigation.
+Deferral Note: May run parallel with User Tape Pass #2; schedule after Integrity Core Pass #2 initiation.
+Scheduled: 2025-09-13 (planned)</li>
+</ul>
+<h2>Evidence Pass #2 Log (2025-09-13)</h2>
+<p>Scope: Expanded mesh, scaling, registry, nodes, security research, and capability related origin docs per planning block.</p>
+<p>Search Queries Executed:</p>
+<ul>
+<li>"capability set" (no matches) (Source: search results summary – absence noted)</li>
+<li>"Capability Set" (no matches) (Source: search results summary – absence noted)</li>
+<li>"capability" / "capabilities" (Sources: docs/nodes.md; docs/mesh.md; docs/Scaling.md; docs/registry.md; docs/display (container).md)</li>
+<li>"translator" (no ordering references tied to capability evaluation) (Source: search results summary – absence noted)</li>
+<li>"role" combined with capability context scan (Sources: docs/nodes.md; docs/mesh.md)</li>
+<li>"validation" / "sanitize" / "normalization" (no capability set schema context found) (Source: search results summary – absence noted)</li>
+<li>"malicious" (no matches) (Source: search results summary – absence noted)</li>
+<li>"overstated" (no matches) (Source: search results summary – absence noted)</li>
+<li>"version" / "versioning" (no capability set evolution semantics) (Source: search results summary – absence noted)</li>
+</ul>
+<p>Findings:</p>
+<ol>
+<li>Mesh & nodes docs reiterate that capabilities influence integration but provide no field enumeration or algorithmic evaluation detail. (Sources: docs/nodes.md; docs/mesh.md)</li>
+<li>Scaling and registry docs contain no explicit capability schema or translator selection ordering semantics. (Sources: docs/Scaling.md; docs/registry.md)</li>
+<li>No validation, sanitization, or security mitigation mechanisms (e.g., rejection, normalization) surfaced. (Sources: all scanned – absence noted)</li>
+<li>No versioning or evolution pathway references for capability set fields encountered. (Sources: all scanned – absence noted)</li>
+</ol>
+<p>Assessment:</p>
+<ul>
+<li>Success Criteria NOT met (no enumeration, ordering, or security handling discovered).</li>
+<li>Null Criteria MET (no new statements across scope).</li>
+</ul>
+<p>Next Step Recommendation:</p>
+<ul>
+<li>Proceed to exhaustion precondition evaluation after integrating User Tape Pass #2 null result; prepare inventory verification (capability set already covered broad mesh cluster; dedicated inventory section may simply cite full cluster scan and absence).</li>
+</ul>
+<p>Pass Status: Completed (Null) – Maintain Incomplete blocks pending exhaustion decision gate.</p>
+<h2>Inventory Verification (Capability Set) – 2025-09-13</h2>
+<p>Scope Enumeration:</p>
+<ul>
+<li>Mesh & Nodes: docs/mesh.md; docs/nodes.md; docs/Scaling.md; docs/registry.md</li>
+<li>Capability Advertisement & Roles: capability-advertisement-extraction.md; mesh-roles-matrix.md; sections/glossary.md</li>
+<li>Security / Supporting: docs/root-monolith/security research.md (scan for malicious declaration mitigation – absence noted)</li>
+</ul>
+<p>Consolidated Query Set (Pass #1 + Pass #2):</p>
+<ul>
+<li>"capability set"; "Capability Set"; "capability"; "capabilities"; "translator"; "validation"; "sanitize"; "normalization"; "malicious"; "overstated"; "version"; "versioning"; "role"</li>
+</ul>
+<p>Coverage Assessment:</p>
+<ol>
+<li>All mesh onboarding & scaling origin sources enumerated and scanned; no additional uncited origin file in cluster referencing schema structure (Sources: file list above – absence noted)</li>
+<li>No field enumeration, ordering, validation, sanitization, security handling, or versioning semantics discovered (Sources: docs/mesh.md; docs/nodes.md; docs/Scaling.md – absence noted)</li>
+<li>Extracted advertisement & roles matrices contain only gap identification, no normative schema (Sources: capability-advertisement-extraction.md; mesh-roles-matrix.md)</li>
+</ol>
+<p>Conclusion:</p>
+<ul>
+<li>Null expansion confirmed; criteria satisfied for exhaustion evaluation post roadmap update aligning with other blockers (Source: policy-evidence-exhaustion.md)</li>
+</ul>
+<p>Action Recommendation:</p>
+<ul>
+<li>Insert Evidence Exhaustion Decision blocks (all four) and relocate gaps to roadmap 'Awaiting New Source Material' if unified decision adopted.</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core/desktop-docs-ai-refactor</div>
+                    <div class="divider">/</div>
+                    <div class="filename">capability-set-schema-extraction.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
