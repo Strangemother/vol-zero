@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/ghostly-companion-notes/architecture-map | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/ghostly-companion-notes/architecture-map</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Architectural map (preliminary, not a specification)</h1>
+<p>These are starting points from the historical repository. <strong>Current <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Zero equivalents are not yet verified.</strong></p>
+<p>| Theme | Historical source | Idea to preserve | Investigation |
+| --- | --- | --- | --- |
+| Genesis / Origin | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/Genesis-Origin.md">Genesis-Origin.md</a> | Start with a nearly functionless origin space. | How does <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Zero establish its root and first capabilities? |
+| Radicle | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/Radicle.md">Radicle.md</a> | Seed the origin with root runtime capabilities. | Is there an equivalent initializer or split sequence? |
+| Graph execution | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/core/Procedure%20Graph.md">Procedure Graph.md</a>, <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/core/graph%20stepper.md">graph stepper.md</a> | Keep graph, pointer, stepper, and machine conceptually distinct. | Inspect modern node addressing and execution control. |
+| Context / Frame | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/core/frame-context.md">frame-context.md</a> | Execution occurs within a scoped context. | Map actual context ownership, isolation, and lifetimes. |
+| Tape / Phase 0 | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/tape.md">tape.md</a>, <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/root-monolith/phase-0.md">phase-0.md</a> | Protect boot/root graph entry and guide startup execution. | Compare with Limine handoff and root stepping. |
+| Membranes / Mesh | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/mesh.md">mesh.md</a> | Boundaries for cells, communications, and negotiated onboarding. | Identify implemented transport boundaries, if any. |
+| Data particles / grains | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/fs/grains.md">grains.md</a> | Logical data assembled from distributed/independent pieces. | Keep separate from presently implemented memory allocator. |
+| Experimental storage | <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/docs/concepts/memory-as-weights-and-biases.md">memory-as-weights-and-biases.md</a> | Research question: can a learned representation reconstruct stored data? | Evaluate exact fidelity, size, security and cost; not established design. |</p>
+<h2>AI-assistance caution</h2>
+<p><a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/ai-docs/active-gaps-index.md">AI docs gap index</a> flags unresolved ordering, pointer return, caching, security and filesystem details. <a href="https://github.com/Strangemother/Virtual-Operating-Layer/blob/primary/ai-docs-2/fs/overview.md">AI docs 2 filesystem overview</a> describes a proposed model rather than a fixed protocol. Use these as navigation aids, not authority over original notes.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/ghostly-companion-notes</div>
+                    <div class="divider">/</div>
+                    <div class="filename">architecture-map.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

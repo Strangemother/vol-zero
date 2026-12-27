@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/kernel/memory/definitions | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/kernel/memory/definitions</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Memory Definitions</h1>
+<p><a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> redefines computing primitives to align with the new concepts applied in this Operating System. In this first section, definitions align with classic computing but with modifications to fit the <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> architecture.</p>
+<h2>Binary Digits</h2>
+<p>Binary digits, or <code>bits</code>, are the most fundamental unit of information in computing. We don't redefine their basic concept in <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>; a <code>bit</code> still represents a binary value of either 0 or 1.</p>
+<h2>Particle</h2>
+<p>Aligning with standard computing terminology, a <code>particle</code> can be considered <em>a byte</em>; being composed of 8 <code>bits</code>. In <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>, we adopt the term <code>particle</code> HOWEVER a particle is not strictly limited to 8 <code>bits</code> and may vary depending on the architecture and context within the <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> system.</p>
+<p>Therefore 1 <code>particle</code> typically represents 8 <code>bits</code>, but will grow depending on the base computing unit value (e.g., 16 <code>bits</code> or 32 <code>bits</code>) in the <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> system.</p>
+<h2>Cluster</h2>
+<p>A <code>cluster</code> in <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> represents a collection of <code>particles</code>. While in traditional computing, a cluster might refer to a group of bytes or memory blocks, in <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>, it is a higher-level abstraction that groups multiple <code>particles</code> together.</p>
+<p>A single <code>cluster</code> typically contains 2x <code>particles</code> (though this can vary)  and counting of multiple clusters is defines a <code>X cluster</code>.</p>
+<p>In the core definition, a 2x Cluster would be a <code>Duo Cluster</code> continuing through <code>Tri</code>, <code>Quad</code>, <code>Quint</code>, and so on. Though through a doubling sequence, <code>Duo</code>, <code>Quad</code>, <code>Octo</code>, <code>Hexadeca</code>, and so forth would be used to represent X clusters.</p>
+<hr />
+<p>Where in a standard 8 bit particle, is a 1x <code>cluster</code>, a <code>Quad Cluster</code> is 4x <code>particles</code> or 32 <code>bits</code>.</p>
+<p>In a 32 <code>bit</code> particle, a 1x <code>cluster</code> would still be 2x <code>particles</code>, but the actual bit count would be 64 <code>bits</code>. Consequently, a <code>Quad Cluster</code> in this context would be 4x <code>particles</code> or 128 <code>bits</code>.</p>
+<h2>1D Parcel</h2>
+<p>A Parcel is single contiguous block of particles.
+In a standard setup this is 256 clusters or 32 <code>particles</code> in a standard 8 <code>bit</code> particle setup. This changes depending on the particle size and the architecture of the <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> system.</p>
+<p>Allocation may occur at the Parcel level. Once allocated the clusters and particles within the Parcel are accessible.</p>
+<h2>Volume</h2>
+<p>A <code>Volume</code> is composed of multiple (non contigious) <code>Parcels</code>. A volume can be any size within the possible extent. It may be static or dynamic, and its allocation can span across different memory regions as needed.</p>
+<p>By default, a <code>Volume</code> can be at minimum a single <code>Parcel</code> but has an undefined size and can grow dynamically as more memory is allocated to it.</p>
+<h2>Extent</h2>
+<p>An <code>Extent</code> defines the total possible memory supplied to the current <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> runtime. It is the encompassing boundary within which all <code>Volumes</code>, <code>Parcels</code>, <code>Clusters</code>, and <code>Particles</code> must reside.</p>
+<p>It doesn't define the maximum amount of memory <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> can actually allocate at any given time. for example if the system has 8GB of physical memory, the <code>Extent</code> will define a smaller value, based upon live resources.</p>
+<p>The maximum size of an <code>Extent</code> is the total addressable memory space of the system. This may <em>spill</em> to persistent disk memory - however currently this is not implemented.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/kernel/memory</div>
+                    <div class="divider">/</div>
+                    <div class="filename">definitions.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

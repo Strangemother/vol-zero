@@ -13,22 +13,38 @@
 <body>
     <main class="page-shell">
         
-        <header class="site-header">
-            <a class="site-title" href="./">VOL kernel <span class="version">0.1.0</span></a>
-            <a class="github-link" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="./">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="src/">Source</a>
+                    <a class="github-link" href="docs/">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
         </header>
         
 <section class="welcome-panel" aria-labelledby="page-title">
     
     <div class="documentation">
-        <div align="center">
+        <!-- ---
+what: "The primary / index file"
+--- -->
 
-<img src="final3.svg" alt="Logo" height="200">
+<div align="center">
+
+<img src="logo/final3.svg" alt="Logo" height="200">
 
 </div>
 
-<h1>Vol-Zero OS Documentation</h1>
-<p>Welcome to the official documentation for Vol-Zero OS. This guide provides comprehensive information on the core modules, system architecture, and essential functions for interacting with the operating system.</p>
+<h1>Vol Zero</h1>
+<p>The official documentation for <a class="glossary-ref" href="docs/glossary.md/#vol"><abbr title="Virtual Object Layer">Vol</abbr></a>-Zero OS. This guide provides comprehensive information on the core modules, system architecture, and essential functions for interacting with the operating system.</p>
 
     </div>
     
@@ -37,34 +53,47 @@
         <h2>Source</h2>
         <ul class="file-list">
             
-            <li>
-                <a href="core/">core/</a>
-            </li>
-            
-            <li>
-                <a href="ext/">ext/</a>
-            </li>
-            
-            <li>
-                <a href="include/">include/</a>
-            </li>
-            
-            <li>
-                <a href="hosted_main/">hosted_main</a>
-            </li>
-            
-            <li>
-                <a href="main/">main</a>
-            </li>
-            
-            <li>
-                <a href="panicoverride/">panicoverride</a>
-            </li>
+            <li>No Nim files or directories.</li>
             
         </ul>
     </section>
 </section>
 
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/indicies</div>
+                    <div class="divider">/</div>
+                    <div class="filename">index.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
     </main>
 </body>
 </html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/README | VOL Documentation</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../src/">Source</a>
+                    <a class="github-link" href="../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/README</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <div align="center">
+
+<img src="../logo/final3.svg" alt="Logo" height="200">
+
+<h1>VOL Zero</h1>
+</div>
+
+<p><a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is a minimal x86-64 operating system kernel built with Nim and the Limine
+<a class="glossary-ref" href="../glossary.md/#bootloader"><abbr title="Initial program loader for the OS">bootloader</abbr></a>. The project supports both freestanding kernel builds and a hosted
+build that exercises shared runtime modules as a normal application.</p>
+<p>The repository produces:</p>
+<ol>
+<li>A minimal x86-64 <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> kernel image.</li>
+<li>A hosted <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> application for development and testing.</li>
+</ol>
+<h2>Quick start</h2>
+<blockquote>
+<p>One shot tool <code> tool c; tool r vbox --serial tcp; tool t</code> <a href="../tool.md/">read more here</a></p>
+</blockquote>
+<p>For the fastest setup, use the convenience tool to build and run the kernel.</p>
+<div class="highlight"><pre><span></span><span class="c1"># install the convenience tool</span>
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>tools/app
+tool<span class="w"> </span>-h
+</pre></div>
+<p>You may need to install the core libs for the os:</p>
+<div class="highlight"><pre><span></span><span class="c1"># installs dependencies, builds, and runs QEMU</span>
+tool<span class="w"> </span>first-time
+</pre></div>
+<p>You can always just <em>compile and run</em>:</p>
+<div class="highlight"><pre><span></span><span class="c1"># compile and run QEMU</span>
+tool<span class="w"> </span>cr
+</pre></div>
+<p>Or, if you prefer a graphical interface,
+start VirtualBox (also with TCP serial output):</p>
+<div class="highlight"><pre><span></span><span class="c1"># Run VirtualBox with TCP serial output</span>
+tool<span class="w"> </span>r<span class="w"> </span>vbox<span class="w"> </span>--serial<span class="w"> </span>tcp
+<span class="c1"># tail the serial output</span>
+tool<span class="w"> </span>t<span class="w"> </span>
+</pre></div>
+<p>This command runs Oracle VirtualBox with the most recent kernel image.</p>
+<p>See <a href="../running.md/">Running the kernel</a> for display, UEFI, HDD, and VirtualBox
+options.</p>
+<h2>Important information</h2>
+<ul>
+<li>The freestanding kernel requires Nim 2.2.12.</li>
+<li>Run build commands from the repository root unless a page says otherwise.</li>
+<li>The default output is an ISO for QEMU or VirtualBox. HDD/USB images are also
+available.</li>
+<li>The <code>tool</code> command wraps the common build, run, cleanup, and hosted workflows.</li>
+</ul>
+<p>For platform-specific setup, see
+<a href="../windows/windows-wsl.md/">Windows Subsystem for Linux</a> or
+<a href="../windows/windows-native.md/">Windows development with MSYS2</a>.</p>
+<h2>Documentation</h2>
+<ul>
+<li><a href="../running.md/">Running the kernel</a>: run the ISO with QEMU or VirtualBox.</li>
+<li><a href="../tool.md/">The <code>tool</code> command</a>: install and use the project helper.</li>
+<li><a href="../dev/build.md/">Build dependencies and usage</a>: dependencies, hosted builds,
+toolchain selection, Makefile targets, and cleanup.</li>
+<li><a href="../dev/versioning.md/">Kernel versioning</a>: update and consume the canonical version.</li>
+<li><a href="../license.md/">License and links</a>: project license and upstream references.</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">README.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

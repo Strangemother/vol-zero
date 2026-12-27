@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/research/asm/concepts | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/research/asm/concepts</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Compiler concepts</h1>
+<h2>Purpose</h2>
+<p>The compiler lets Python describe low-level programs while emitting explicit,
+ordinary assembly for a selected assembler. Python is the authoring and build
+language; the output assembly remains the inspectable product.</p>
+<p>The project is intentionally an abstraction layer, not a replacement CPU
+language. A user should be able to choose between literal assembly, structured
+API calls, and concise register syntax without losing control of the emitted
+instructions.</p>
+<h2>Pipeline</h2>
+<div class="highlight"><pre><span></span>Python source
+    -&gt; recorded operations (IR)
+    -&gt; validation and optional abstract-machine state
+    -&gt; target syntax renderer
+    -&gt; .asm text
+    -&gt; external assembler and linker
+    -&gt; binary
+</pre></div>
+<p>The recorder is the important boundary. Every supported API operation creates
+an operation in order; rendering and validation happen after recording. This
+makes output deterministic and allows the same program to be inspected,
+rendered in Intel syntax, or rendered in AT&T syntax.</p>
+<p>Python control flow runs at build time. It generates operations, selects
+operations, or repeats operations. It is not automatically runtime assembly
+control flow. Runtime <code>if</code>, loops, and jumps must be represented by explicit
+assembly operations or a future compiler construct.</p>
+<h2>Core objects</h2>
+<h3>Operand</h3>
+<p>An operand is a typed value such as a register, immediate, label, memory
+reference, or expression. It should retain enough information to validate
+instruction forms and render target syntax.</p>
+<p>Suggested initial forms:</p>
+<div class="highlight"><pre><span></span><span class="n">Register</span><span class="p">(</span><span class="s2">"rax"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
+<span class="n">Immediate</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">LabelRef</span><span class="p">(</span><span class="s2">"message"</span><span class="p">)</span>
+<span class="n">Memory</span><span class="p">(</span><span class="n">base</span><span class="o">=</span><span class="n">Register</span><span class="p">(</span><span class="s2">"ebp"</span><span class="p">),</span> <span class="n">offset</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+<h3>Operation</h3>
+<p>An operation is an instruction or directive with an opcode and operands.
+Examples include <code>mov</code>, <code>add</code>, <code>inc</code>, <code>xor</code>, <code>call</code>, <code>section</code>, <code>db</code>, and <code>equ</code>.
+An operation should be printable without requiring the simulator.</p>
+<h3>Program and blocks</h3>
+<p>A program owns ordered operations. Sections and labels provide structure and
+indentation for the authoring API, but the final output is a flat ordered
+assembly file. A block may be built by a Python function and inserted explicitly
+into a program.</p>
+<h3>Register file</h3>
+<p>The register file has two roles:</p>
+<ol>
+<li>It provides typed operand objects such as <code>reg.rax</code>.</li>
+<li>It optionally tracks abstract state for diagnostics, such as the known
+value of <code>rax</code> after <code>mov rax, 5</code>.</li>
+</ol>
+<p>Register state is meta-time information. It must never be confused with the
+runtime value in the generated binary.</p>
+<h2>API levels</h2>
+<p>These forms should describe the same operation where possible:</p>
+<div class="highlight"><pre><span></span><span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>                 <span class="c1"># explicit API</span>
+<span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">into</span><span class="o">=</span><span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="p">)</span>      <span class="c1"># named operands</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>                      <span class="c1"># register convenience API</span>
+</pre></div>
+<p>Assignment and operator overloading are attractive sugar, but they should be
+added only after the explicit API is stable. Python assignment cannot be
+intercepted reliably for every desired assembly meaning, so <code>reg.rax = 5</code>
+should remain a proposal rather than a foundation.</p>
+<p>Raw assembly is an escape hatch, not a normal API:</p>
+<div class="highlight"><pre><span></span><span class="n">asm</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"bits 16"</span><span class="p">)</span>
+</pre></div>
+<p>Raw text should be marked as target-specific and should bypass only the checks
+that the compiler cannot understand.</p>
+<h2>Validation</h2>
+<p>Instruction signatures describe legal operand combinations and widths. The
+full shape reference, including NASM, GAS, AArch64, and WebAssembly profiles,
+is in <a href="../instruction-signatures.md/">Instruction signatures</a>.</p>
+<p>For the initial x86 profile, the basic <code>mov</code> forms are:</p>
+<div class="highlight"><pre><span></span>mov &lt;reg&gt;, &lt;reg&gt;
+mov &lt;reg&gt;, &lt;mem&gt;
+mov &lt;mem&gt;, &lt;reg&gt;
+mov &lt;reg&gt;, &lt;const&gt;
+mov &lt;mem&gt;, &lt;const&gt;
+</pre></div>
+<p>Validation should report errors before invoking the external assembler when it
+can. Examples include using <code>rax</code> in a 16-bit program, using an invalid memory
+form, or referencing an unknown label. Warnings can cover less certain issues,
+such as a flag being written and never read.</p>
+<h2>Target syntax</h2>
+<p>The operation model is target-neutral where possible. The renderer owns syntax:</p>
+<div class="highlight"><pre><span></span>Intel: mov eax, 10
+AT&amp;T:  movl $10, %eax
+</pre></div>
+<p>The same operation should not be represented as a preformatted string. This is
+what makes multiple renderers, validation, and later architecture support
+possible.</p>
+<h2>Scope boundary</h2>
+<p>The first useful compiler should support one architecture, one assembler, and
+a small instruction set. The historical notes mention x86, ARM, BIOS, NASM,
+AT&T, and multiple assembler conventions; these are research inputs, not a
+requirement for the first implementation.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/research/asm</div>
+                    <div class="divider">/</div>
+                    <div class="filename">concepts.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

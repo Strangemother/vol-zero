@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/kernel/memory/balanced-ternary-encoding | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/kernel/memory/balanced-ternary-encoding</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Balanced Ternary and Binary Particle Mapping</h1>
+<blockquote>
+<p><strong>Status: proposed implementation model.</strong> Companion to <a href="../ternary-particles.md/">Ternary Particle Model</a>. This document does not replace the original particle definition, and does not claim the mapping is already implemented.</p>
+</blockquote>
+<h2>Purpose and terminology</h2>
+<p>A <strong>particle</strong> measures a quantity of <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> information, analogous to a byte. It is <strong>not</strong> a type tag or semantic descriptor. A default particle comprises <strong>two triplets</strong>, each with three trits: six trits total, or <strong>729 possible states</strong>. Type, meaning, and interpretation belong to the surrounding context.</p>
+<p>The companion particle document illustrates conventional unbalanced ternary digits (0, 1, 2). <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>'s <em>preferred computational interpretation</em> is <strong>balanced ternary</strong>: each trit is −1, 0, or +1. Both alphabets have three states per trit and can describe the same 729 physical code points. The encoding convention must be explicit at an interface boundary.</p>
+<h2>Balanced representation</h2>
+<p>A balanced six-trit particle is a vector $t=(t_0,\ldots,t_5)$ with $t_i\in{-1,0,+1}$. With the leftmost trit most significant, its signed value is:</p>
+<pre><code class="language-math">V(t)=\sum_{i=0}^{5}t_i 3^{5-i}
+\qquad\text{where}\qquad -364\le V(t)\le364.
+</code></pre>
+<p>The state count remains:</p>
+<pre><code class="language-math">3^6=729=2\times364+1.
+</code></pre>
+<p>This is a <strong>signed interpretation</strong>, not metadata embedded in a particle.</p>
+<h2>Worked example: six logical trits to binary</h2>
+<p>Consider the particle:</p>
+<div class="highlight"><pre><span></span>Triplet A         Triplet B
+[ +1, 0, −1 ]     [ 0, +1, −1 ]
+└──── 3 trits ─┘  └──── 3 trits ─┘
+          6 trits total
+</pre></div>
+<p>Its signed balanced-ternary value is:</p>
+<pre><code class="language-math">V=1\cdot3^5+0\cdot3^4-1\cdot3^3+0\cdot3^2+1\cdot3^1-1\cdot3^0
+=243-27+3-1=218.
+</code></pre>
+<p>To store <em>every</em> possible signed particle value in a nonnegative binary code, bias by <strong>364</strong>:</p>
+<pre><code class="language-math">C=V+364=582.
+</code></pre>
+<p>Convert 582 into exactly <strong>10 binary bits</strong>:</p>
+<div class="highlight"><pre><span></span>Logical particle: [+1, 0, −1] [0, +1, −1]
+Signed integer:    +218
+Biased code:        582
+Binary encoding:    1001000110
+</pre></div>
+<p>This maps an entire particle to one binary code: it does <strong>not</strong> map each trit individually to a fixed number of bits.</p>
+<h3>Decoding</h3>
+<p>Read <code>1001000110</code> as unsigned binary → <strong>582</strong>. Subtract the offset of <strong>364</strong> → <strong>218</strong>. Express 218 in balanced base three with exactly six trits → <strong>[+1, 0, −1, 0, +1, −1]</strong>. The conversion is reversible.</p>
+<p>Because ten bits can represent 1024 values but the particle has only 729 valid states, codes <strong>729–1023</strong> are invalid in this example scheme.</p>
+<h2>Physical packing choices</h2>
+<p>A single particle needs <strong>at least 10 bits</strong> since $2^9=512<729\le1024=2^{10}$.</p>
+<ul>
+<li><strong>Aligned container example:</strong> store the ten-bit code in a 16-bit word, with six high bits zero. Simpler indexing and updates; 6 bits unused per particle.</li>
+<li><strong>Dense packing example:</strong> concatenate ten-bit codes. More compact, but particle boundaries can cross byte boundaries and require masks, shifts, or read-modify-write.</li>
+<li><strong>Other representations:</strong> possible, but must preserve all 729 values unambiguously.</li>
+</ul>
+<p>These are <strong>illustrations</strong>, not an adopted <a class="glossary-ref" href="../../../glossary.md/#abi"><abbr title="Application Binary Interface">ABI</abbr></a> or wire format. To make the format operational, specify bit order, endianness, packing order, invalid-code behavior, atomic update rules, and conversion at binary transport boundaries. Variable-width particles require explicit width negotiation or conversion to a canonical interchange width.</p>
+<h2>Relationship to the particle definition</h2>
+<p>See <a href="../ternary-particles.md/">Ternary Particle Model</a> for the <em>unit hierarchy, addressability, and storage model</em>. This document explains <em>balanced numerical meaning and one concrete binary encoding</em>.</p>
+<p><strong>Invariant:</strong> one default particle = <strong>2 triplets = 6 trits = 729 states</strong>, independent of the chosen value interpretation or physical packing.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/kernel/memory</div>
+                    <div class="divider">/</div>
+                    <div class="filename">balanced-ternary-encoding.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/research/asm/registers | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/research/asm/registers</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>x86 register reference</h1>
+<p>This is a register catalog for the x86 target family used by the NASM-style
+examples. It is organized by register role and width, not by instruction.
+Availability depends on execution mode, CPU feature flags, and encoding rules.</p>
+<p>The compiler should expose registers through a target profile instead of
+assuming every name is valid in every program.</p>
+<h2>General-purpose registers</h2>
+<h3>Legacy registers</h3>
+<p>These registers exist in 16-bit, 32-bit, and 64-bit x86 modes. The name selects
+the accessible width:</p>
+<p>| 64-bit | 32-bit | 16-bit | low 8-bit | high 8-bit |
+| --- | --- | --- | --- | --- |
+| <code>rax</code> | <code>eax</code> | <code>ax</code> | <code>al</code> | <code>ah</code> |
+| <code>rbx</code> | <code>ebx</code> | <code>bx</code> | <code>bl</code> | <code>bh</code> |
+| <code>rcx</code> | <code>ecx</code> | <code>cx</code> | <code>cl</code> | <code>ch</code> |
+| <code>rdx</code> | <code>edx</code> | <code>dx</code> | <code>dl</code> | <code>dh</code> |
+| <code>rsi</code> | <code>esi</code> | <code>si</code> | <code>sil</code> | none |
+| <code>rdi</code> | <code>edi</code> | <code>di</code> | <code>dil</code> | none |
+| <code>rbp</code> | <code>ebp</code> | <code>bp</code> | <code>bpl</code> | none |
+| <code>rsp</code> | <code>esp</code> | <code>sp</code> | <code>spl</code> | none |</p>
+<p>The <code>r8</code> through <code>r15</code> registers are available in 64-bit mode:</p>
+<p>| 64-bit | 32-bit | 16-bit | low 8-bit |
+| --- | --- | --- | --- |
+| <code>r8</code> | <code>r8d</code> | <code>r8w</code> | <code>r8b</code> |
+| <code>r9</code> | <code>r9d</code> | <code>r9w</code> | <code>r9b</code> |
+| <code>r10</code> | <code>r10d</code> | <code>r10w</code> | <code>r10b</code> |
+| <code>r11</code> | <code>r11d</code> | <code>r11w</code> | <code>r11b</code> |
+| <code>r12</code> | <code>r12d</code> | <code>r12w</code> | <code>r12b</code> |
+| <code>r13</code> | <code>r13d</code> | <code>r13w</code> | <code>r13b</code> |
+| <code>r14</code> | <code>r14d</code> | <code>r14w</code> | <code>r14b</code> |
+| <code>r15</code> | <code>r15d</code> | <code>r15w</code> | <code>r15b</code> |</p>
+<p><code>r8</code> through <code>r15</code> and their aliases are not available in 16-bit or 32-bit
+execution mode. The 32-bit write form, such as <code>eax</code> or <code>r8d</code>, zero-extends
+into the corresponding 64-bit register in 64-bit mode.</p>
+<h3>Important encoding caveat</h3>
+<p>In 64-bit mode, the high-byte names <code>ah</code>, <code>bh</code>, <code>ch</code>, and <code>dh</code> cannot be encoded
+in an instruction that uses a REX prefix. The compiler should validate this at
+instruction encoding/rendering time, not merely accept every 8-bit register
+combination.</p>
+<p>The names <code>spl</code>, <code>bpl</code>, <code>sil</code>, and <code>dil</code> require a REX prefix in 64-bit mode.
+They are not interchangeable with <code>ah</code>, <code>bh</code>, <code>ch</code>, or <code>dh</code>.</p>
+<h2>Instruction-pointer registers</h2>
+<p>| Register | Width | Mode | Purpose |
+| --- | ---: | --- | --- |
+| <code>ip</code> | 16 | 16-bit | instruction pointer |
+| <code>eip</code> | 32 | 32-bit | instruction pointer |
+| <code>rip</code> | 64 | 64-bit | instruction pointer |</p>
+<p>These are normally implicit. Direct writes to the instruction pointer use
+control-flow instructions such as <code>jmp</code>, <code>call</code>, and <code>ret</code>, rather than ordinary
+<code>mov</code> forms. <code>rip</code>-relative memory addressing is a 64-bit addressing feature,
+not a normal general-purpose register operand.</p>
+<h2>Flags registers</h2>
+<p>| Register | Width | Common use |
+| --- | ---: | --- |
+| <code>flags</code> | 16 | 16-bit flags register |
+| <code>eflags</code> | 32 | 32-bit flags register |
+| <code>rflags</code> | 64 | 64-bit flags register |</p>
+<p>Important individual flags include:</p>
+<p>| Flag | Bit | Meaning |
+| --- | ---: | --- |
+| <code>CF</code> | 0 | carry or borrow |
+| <code>PF</code> | 2 | parity |
+| <code>AF</code> | 4 | auxiliary carry |
+| <code>ZF</code> | 6 | zero |
+| <code>SF</code> | 7 | sign |
+| <code>TF</code> | 8 | trap/single-step |
+| <code>IF</code> | 9 | interrupt enable |
+| <code>DF</code> | 10 | string direction |
+| <code>OF</code> | 11 | signed overflow |</p>
+<p>Most flags are read or written implicitly by instructions. The API should
+model flag effects on operations rather than expose <code>rflags</code> as an ordinary
+register for every instruction. For example, <code>inc</code> changes many arithmetic
+flags but does not change <code>CF</code>.</p>
+<h2>Segment registers</h2>
+<div class="highlight"><pre><span></span>cs  code segment
+ss  stack segment
+ds  data segment
+es  extra data segment
+fs  extra segment, commonly used for thread or system data
+gs  extra segment, commonly used for thread or system data
+</pre></div>
+<p>Segment registers are 16-bit architectural registers. Segmentation behaves
+differently in 16-bit, 32-bit, and 64-bit modes; in 64-bit operating systems,
+<code>fs</code> and <code>gs</code> remain especially relevant while most legacy segmentation is
+flat. They are not interchangeable with general-purpose registers.</p>
+<h2>x87 floating-point stack</h2>
+<div class="highlight"><pre><span></span>st0  st1  st2  st3  st4  st5  st6  st7
+</pre></div>
+<p>The x87 register file is an eight-entry stack of 80-bit floating-point
+registers. Instructions may use implicit <code>st0</code> and stack-position semantics,
+so these should not be represented as ordinary flat registers without tracking
+stack effects.</p>
+<h2>MMX registers</h2>
+<div class="highlight"><pre><span></span>mm0  mm1  mm2  mm3  mm4  mm5  mm6  mm7
+</pre></div>
+<p>MMX registers are 64-bit integer/vector registers that alias the x87 register
+storage. Mixing MMX and x87 instructions requires care because the shared state
+must be cleared before returning to x87 use.</p>
+<h2>SIMD registers</h2>
+<h3>XMM</h3>
+<p>SSE provides 128-bit registers:</p>
+<div class="highlight"><pre><span></span>xmm0 - xmm7       32-bit mode and 64-bit mode
+xmm8 - xmm15      64-bit mode
+</pre></div>
+<p>Some processors and operating-system configurations expose additional XMM
+registers in 64-bit mode. The target profile should use the selected CPU and
+<a class="glossary-ref" href="../../../../glossary.md/#abi"><abbr title="Application Binary Interface">ABI</abbr></a> feature set when deciding the valid range.</p>
+<h3>YMM</h3>
+<p>AVX extends the SIMD register width to 256 bits:</p>
+<div class="highlight"><pre><span></span>ymm0 - ymm7       32-bit mode and 64-bit mode
+ymm8 - ymm15      64-bit mode
+</pre></div>
+<p>The low 128 bits overlap the corresponding XMM register. A YMM operand is not a
+new independent register name in the same sense as a general-purpose register;
+it is a wider view of the SIMD state.</p>
+<h3>ZMM and mask registers</h3>
+<p>AVX-512 provides 512-bit registers and opmask registers:</p>
+<div class="highlight"><pre><span></span>zmm0 - zmm31
+k0 - k7
+</pre></div>
+<p>Availability depends on AVX-512 hardware, operating-system support, and the
+selected instruction form. <code>k0</code> often has special semantics and is not always
+usable as a writable mask operand.</p>
+<h2>System and implementation registers</h2>
+<p>These are useful for operating-system and kernel code, but should be placed in
+a privileged register namespace rather than the ordinary user register list.</p>
+<h3>Control registers</h3>
+<p>Common names are:</p>
+<div class="highlight"><pre><span></span>cr0  cr2  cr3  cr4
+cr8              ; available in 64-bit mode
+</pre></div>
+<p><code>cr1</code> is reserved. Other control registers may exist on particular processors.
+Access generally requires privileged execution, and each register has
+instruction-specific read/write rules.</p>
+<h3>Debug registers</h3>
+<div class="highlight"><pre><span></span>dr0  dr1  dr2  dr3
+dr6  dr7
+</pre></div>
+<p><code>dr4</code> and <code>dr5</code> are obsolete aliases or reserved depending on configuration.
+Debug registers are privileged and have special breakpoint semantics.</p>
+<h3>Test registers</h3>
+<p>Older x86 processors defined test registers such as <code>tr6</code> and <code>tr7</code>. They are
+obsolete and should not be part of a modern default target profile.</p>
+<h2>Register namespaces for the compiler</h2>
+<p>A practical internal model can classify registers like this:</p>
+<div class="highlight"><pre><span></span>GeneralRegister(name="rax", width=64, mode="x64")
+SubRegister(name="eax", parent="rax", width=32)
+FlagRegister(name="rflags", width=64, implicit=True)
+SegmentRegister(name="fs", width=16, privileged=False)
+SimdRegister(name="xmm0", width=128, feature="sse")
+MaskRegister(name="k1", width=64, feature="avx512")
+ControlRegister(name="cr3", width=64, privileged=True)
+</pre></div>
+<p>Each register entry should record at least:</p>
+<ul>
+<li>canonical name and aliases;</li>
+<li>width in bits;</li>
+<li>architecture and execution-mode availability;</li>
+<li>parent or overlapping register, if any;</li>
+<li>required CPU feature;</li>
+<li>whether it is implicit, privileged, or special-purpose.</li>
+</ul>
+<h2>Target notes</h2>
+<h3>NASM and x86</h3>
+<p>NASM uses these names directly in Intel-style operands:</p>
+<div class="highlight"><pre><span></span><span class="nf">mov</span><span class="w"> </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span>
+<span class="nf">mov</span><span class="w"> </span><span class="no">rax</span><span class="p">,</span><span class="w"> </span><span class="no">rbx</span>
+<span class="nf">movdqu</span><span class="w"> </span><span class="no">xmm0</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="no">rdi</span><span class="p">]</span>
+</pre></div>
+<p>The active <code>bits 16</code>, <code>bits 32</code>, or <code>bits 64</code> directive changes which names and
+encodings are legal. CPU feature declarations and instruction selection also
+affect SIMD register availability.</p>
+<h3>GAS / AT&amp;T x86</h3>
+<p>GAS typically prefixes register names with <code>%</code>:</p>
+<div class="highlight"><pre><span></span><span class="nf">movl</span><span class="w"> </span><span class="no">$10</span><span class="p">,</span><span class="w"> </span><span class="nv">%eax</span>
+<span class="nf">movq</span><span class="w"> </span><span class="nv">%rbx</span><span class="p">,</span><span class="w"> </span><span class="nv">%rax</span>
+<span class="nf">movdqu</span><span class="w"> </span><span class="p">(</span><span class="nv">%rdi</span><span class="p">),</span><span class="w"> </span><span class="nv">%xmm0</span>
+</pre></div>
+<p>The register model is the same x86 model; the renderer changes prefixes,
+operand order, mnemonic suffixes, and memory syntax.</p>
+<h3>AArch64</h3>
+<p>AArch64 has a different register file and should use a separate target profile:</p>
+<div class="highlight"><pre><span></span>x0 - x30       64-bit general-purpose registers
+w0 - w30       low 32-bit views of x0 - x30
+sp             stack pointer
+xzr / wzr      zero registers
+v0 - v31       SIMD/floating-point registers
+</pre></div>
+<p><code>x31</code> is context-dependent in instruction syntax and may represent <code>sp</code> or the
+zero register; the target profile must retain that distinction. <code>pc</code> is not a
+general-purpose operand in ordinary AArch64 instructions.</p>
+<h3>WebAssembly</h3>
+<p>WebAssembly has no named CPU register file. It uses an operand stack, typed
+locals, typed globals, and linear memory. A WASM target should expose locals
+and stack values as compiler IR operands rather than pretending that <code>eax</code> or
+<code>xmm0</code> exists.</p>
+<h2>Recommended initial profile</h2>
+<p>For the first NASM-oriented implementation, expose only:</p>
+<div class="highlight"><pre><span></span>x64: rax rbx rcx rdx rsi rdi rbp rsp r8-r15
+     al ah bl bh cl ch dl dh
+     sil dil bpl spl
+     ax bx cx dx si di bp sp
+     eax ebx ecx edx esi edi ebp esp
+     rip rflags cs ss ds es fs gs
+</pre></div>
+<p>Add XMM, control, debug, and other special registers as feature-gated
+namespaces. This keeps ordinary instruction validation small while leaving a
+clear path to kernel and SIMD support.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/research/asm</div>
+                    <div class="divider">/</div>
+                    <div class="filename">registers.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/research/asm/readme | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/research/asm/readme</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>ASM compiler research</h1>
+<p>This directory is the design notebook for a Python-to-assembly compiler. The
+original notes remain in the small topic files and in <code>combined.md</code>; the
+documents below are the organized working view.</p>
+<h2>Start here</h2>
+<ul>
+<li><a href="../concepts.md/">Concepts</a>: the proposed architecture and vocabulary.</li>
+<li><a href="../instruction-signatures.md/">Instruction signatures</a>: operand shapes,
+target profiles, and WebAssembly stack effects.</li>
+<li><a href="../mov.md/"><code>mov</code> design reference</a>: the consolidated operation model,
+operand forms, API ideas, validation, and two-parameter generalization.</li>
+<li><a href="../registers.md/">Registers</a>: x86 register names, aliases, widths, and
+target-specific availability.</li>
+<li><a href="../examples.md/">Examples</a>: small source-to-assembly examples, from literal
+instructions to register sugar.</li>
+<li><a href="../demos.md/">Demos</a>: end-to-end demonstrations that can become acceptance
+tests for the compiler.</li>
+<li><a href="../python-poc.md/">Python PoC</a>: a deliberately small implementation path for
+testing the intermediate representation, register model, and renderer.</li>
+<li><a href="../roadmap.md/">Roadmap</a>: decisions, open questions, and an incremental build
+order.</li>
+</ul>
+<h2>Historical notes</h2>
+<p>The files <code>asm.md</code>, <code>reg.md</code>, and <code>add.md</code> are the primary source notes. The
+remaining material in <code>combined.md</code> contains earlier experiments covering
+calls, sections, assets, jumps, templates, flags, and boot examples. Keep
+those files as an archive: new design decisions should be copied into the
+organized documents with a source note, rather than silently rewriting the
+history.</p>
+<h2>References</h2>
+<ul>
+<li>https://www.felixcloutier.com/x86/</li>
+<li>https://github.com/unicorn-engine/unicorn</li>
+<li>https://azeria-labs.com/writing-arm-assembly-part-1/</li>
+<li>https://wiki.osdev.org/Creating_a_64-bit_kernel</li>
+<li>https://prosepoetrycode.potterpcs.net/2023/01/a-barebones-kernel-in-nim/</li>
+<li>https://gitlab.com/momikey/nim-limine-barebones/-/tree/master?ref_type=heads</li>
+<li>https://0xc0ffee.netlify.app/osdev/22-elf-loader-p2</li>
+<li>https://github.com/dom96/nimkernel</li>
+<li>https://tonybaloney.github.io/posts/extending-python-with-assembly.html</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/research/asm</div>
+                    <div class="divider">/</div>
+                    <div class="filename">readme.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

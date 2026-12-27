@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/kernel/memory/ternary-particles | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/kernel/memory/ternary-particles</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Ternary Particle Model</h1>
+<blockquote>
+<p><strong>Status: proposed logical architecture.</strong> This document records an agreed design direction, not an implemented kernel <a class="glossary-ref" href="../../../glossary.md/#abi"><abbr title="Application Binary Interface">ABI</abbr></a>, memory allocator, filesystem, or transport protocol. Read alongside <a href="../definitions.md/">Memory Definitions</a>, which currently describes the earlier binary-based particle model.</p>
+</blockquote>
+<h2>Why ternary?</h2>
+<p><a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Zero is intended to expose a <strong>ternary logical model</strong> above conventional <strong>binary hardware</strong>. Hardware bits still encode physical data; <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>'s logical values are trits. This separation makes the conceptual model independent of the underlying machine's byte width.</p>
+<h2>Units</h2>
+<p>| Unit | Definition | Possible values |
+| --- | --- | ---: |
+| Bit | Hardware binary digit: 0 or 1 | 2 |
+| Trit | Logical ternary digit: 0, 1, or 2 | 3 |
+| Triplet | Three trits | 3³ = 27 |
+| Particle (default) | Two triplets = six trits | 3⁶ = 729 |</p>
+<p>A <strong>trit</strong> is the smallest logical <em>value</em>. A <strong>particle</strong> is the intended smallest independently <em>addressable</em> <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> unit. A <strong>triplet</strong> is a grouping, not a separate addressable unit.</p>
+<div class="highlight"><pre><span></span>One trit:                  [ t₀ ]            ∈ {0, 1, 2}
+
+One triplet:               [ t₀ ][ t₁ ][ t₂ ]
+                              3 trits → 27 states
+
+One particle:              [ t₀ ][ t₁ ][ t₂ ] [ t₃ ][ t₄ ][ t₅ ]
+                           └── triplet A ───┘ └── triplet B ───┘
+                             3 trits, 27 states each
+                             6 trits, 729 states total
+</pre></div>
+<h2>Mathematical definition</h2>
+<p>For a sequence of $n$ trits with $t_i \in {0,1,2}$, its unsigned base-three interpretation is</p>
+<pre><code class="language-math">V(t_0,\ldots,t_{n-1})=\sum_{i=0}^{n-1}t_i3^{n-1-i},
+\qquad 0\le V&lt;3^n.
+</code></pre>
+<p>A triplet has</p>
+<pre><code class="language-math">\underbrace{3\times3\times3}_{\text{three trits}}=3^3=27
+</code></pre>
+<p>possible states. Two independent triplets make one default particle:</p>
+<pre><code class="language-math">\underbrace{27\times27}_{\text{two triplets}}=3^6=729.
+</code></pre>
+<p>Consequently, a default particle's unsigned value ranges from <strong>0 through 728</strong>, inclusive. The representation of signed values is not yet specified.</p>
+<h2>Why six trits?</h2>
+<p>Six trits form <strong>two symmetric three-trit triplets</strong>. This is an intentional grouping choice, not a requirement of ternary arithmetic; three triplets (nine trits) would also be mathematically valid, but are <strong>not</strong> the default selected here.</p>
+<p>An existing ternary term, <em>tryte</em>, is sometimes used for six trits. The word <strong>particle</strong> in <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> conveys the <em>addressable unit</em> abstraction rather than merely a ternary numeral grouping.</p>
+<h2>Addressing, files, and communication</h2>
+<p>The target design is to use particles as the fundamental addressable units in <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>'s memory and file-storage abstractions. Operations can interpret or manipulate constituent trits without individually addressing them as standalone allocation units.</p>
+<ul>
+<li><strong>Empty files</strong> may have logical length zero and allocate no data particles, while still having metadata.</li>
+<li><strong>Non-empty files</strong> can occupy at least one particle; the file's logical information length and allocated storage length must remain separate.</li>
+<li><strong>Internal <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> communication</strong> should specify ternary logical data. Binary hardware, networks, and byte-oriented devices will need explicit transport encodings.</li>
+</ul>
+<p>The claim that a short text file occupies one particle concerns its <strong>minimum storage allocation</strong>, not a universal encoding for characters, file metadata, or file headers. Those formats require separate specifications.</p>
+<h2>Binary encoding and implementation questions</h2>
+<p>Since $2^9=512<729\le1024=2^{10}$, storing all possible six-trit values in one fixed-width binary container requires <strong>at least ten physical bits</strong>. One naive ten-bit encoding leaves <strong>295 unused bit patterns</strong>. A practical implementation may choose larger aligned containers or different packing strategies.</p>
+<p>Before implementation, <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> must specify:</p>
+<ol>
+<li>Exact particle packing, trit order, and bit-level serialization.</li>
+<li>Invalid encodings and conversion into and out of conventional bytes.</li>
+<li>Addressing granularity and how it relates to actual host-page allocation.</li>
+<li>Logical file lengths, empty files, metadata, and partially filled particles.</li>
+<li>Whether subsystem-specific particle widths are allowed and how they are declared and interoperated.</li>
+<li>Mapping of current binary-oriented <strong>clusters, parcels, volumes, and extents</strong> from <a href="../definitions.md/">Memory Definitions</a> to this new model.</li>
+</ol>
+<p><strong>Design invariant for the default architecture:</strong> <strong>one particle = two triplets = six trits = 729 states</strong>.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/kernel/memory</div>
+                    <div class="divider">/</div>
+                    <div class="filename">ternary-particles.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

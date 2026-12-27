@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/research/asm/examples | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/research/asm/examples</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Examples</h1>
+<p>These examples are syntax sketches. They show the intended API and emitted
+assembly; they are not yet claims about an implemented compiler.</p>
+<h2>1. Literal API</h2>
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">asm</span><span class="w"> </span><span class="kn">import</span> <span class="n">ASM</span><span class="p">,</span> <span class="n">reg</span>
+
+<span class="n">program</span> <span class="o">=</span> <span class="n">ASM</span><span class="p">()</span>
+<span class="n">program</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">eax</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">program</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">eax</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">ecx</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">program</span><span class="o">.</span><span class="n">render</span><span class="p">())</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="nf">mov</span><span class="w"> </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span>
+<span class="nf">add</span><span class="w"> </span><span class="no">eax</span><span class="p">,</span><span class="w"> </span><span class="no">ecx</span>
+</pre></div>
+<p>This is the baseline API. It should be implemented before syntactic sugar.</p>
+<h2>2. A small arithmetic program</h2>
+<div class="highlight"><pre><span></span><span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">rcx</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="n">asm</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">rcx</span><span class="p">)</span>
+</pre></div>
+<div class="highlight"><pre><span></span><span class="nf">mov</span><span class="w"> </span><span class="no">rax</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+<span class="nf">mov</span><span class="w"> </span><span class="no">rcx</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span>
+<span class="nf">add</span><span class="w"> </span><span class="no">rax</span><span class="p">,</span><span class="w"> </span><span class="no">rcx</span>
+</pre></div>
+<p>The historical shorthand <code>rax = 5; rcx = 12; rax + rcx</code> is useful as a design
+idea, but it needs explicit semantics for discarded expression results.</p>
+<h2>3. Register convenience methods</h2>
+<div class="highlight"><pre><span></span><span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">rcx</span><span class="p">)</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>             <span class="c1"># implementation may choose xor rax, rax</span>
+<span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="o">.</span><span class="n">inc</span><span class="p">()</span>
+</pre></div>
+<p>Possible output:</p>
+<div class="highlight"><pre><span></span><span class="nf">mov</span><span class="w"> </span><span class="no">rax</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span>
+<span class="nf">add</span><span class="w"> </span><span class="no">rax</span><span class="p">,</span><span class="w"> </span><span class="no">rcx</span>
+<span class="nf">xor</span><span class="w"> </span><span class="no">rax</span><span class="p">,</span><span class="w"> </span><span class="no">rax</span>
+<span class="nf">inc</span><span class="w"> </span><span class="no">rax</span>
+</pre></div>
+<p><code>inc</code> and <code>dec</code> deserve a warning in the design: unlike <code>add</code> and <code>sub</code>, they
+do not update the carry flag on x86. A compiler optimization must not silently
+replace one with the other when flags are observable.</p>
+<h2>4. Sections, labels, and data</h2>
+<div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">asm</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="s2">".text"</span><span class="p">):</span>
+    <span class="n">asm</span><span class="o">.</span><span class="n">global_</span><span class="p">(</span><span class="s2">"_start"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">asm</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="s2">"_start"</span><span class="p">):</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">eax</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"exit"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">asm</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="s2">".data"</span><span class="p">):</span>
+    <span class="n">message</span> <span class="o">=</span> <span class="n">asm</span><span class="o">.</span><span class="n">db</span><span class="p">(</span><span class="s2">"Hello, world!"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"message"</span><span class="p">)</span>
+    <span class="n">asm</span><span class="o">.</span><span class="n">equ</span><span class="p">(</span><span class="s2">"message_length"</span><span class="p">,</span> <span class="n">asm</span><span class="o">.</span><span class="n">current_location</span><span class="p">()</span> <span class="o">-</span> <span class="n">message</span><span class="p">)</span>
+</pre></div>
+<p>The <code>with</code> statement is an authoring convenience for nesting. The renderer
+still owns the final section and label syntax.</p>
+<h2>5. Calls and reusable blocks</h2>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clear_screen</span><span class="p">(</span><span class="n">asm</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">asm</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="s2">"clear_screen"</span><span class="p">):</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">bp</span><span class="p">)</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">bp</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">sp</span><span class="p">)</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="s2">"; body supplied by the target-specific demo"</span><span class="p">)</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">bp</span><span class="p">)</span>
+        <span class="n">asm</span><span class="o">.</span><span class="n">ret</span><span class="p">()</span>
+
+<span class="n">clear_screen</span><span class="p">(</span><span class="n">asm</span><span class="p">)</span>
+<span class="n">asm</span><span class="o">.</span><span class="n">call</span><span class="p">(</span><span class="s2">"clear_screen"</span><span class="p">)</span>
+</pre></div>
+<p>A decorator may be added later, but a normal function that receives the program
+is easier to inspect and test first.</p>
+<h2>6. Build-time generation</h2>
+<p>Python is useful for repetitive assembly generation:</p>
+<div class="highlight"><pre><span></span><span class="n">registers</span> <span class="o">=</span> <span class="p">[</span><span class="n">reg</span><span class="o">.</span><span class="n">eax</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">esi</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">edi</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">destination</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">registers</span><span class="p">):</span>
+    <span class="n">asm</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">destination</span><span class="p">,</span> <span class="n">reg</span><span class="o">.</span><span class="n">ebp</span><span class="o">.</span><span class="n">memory</span><span class="p">(</span><span class="n">offset</span><span class="o">=</span><span class="mi">8</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">index</span><span class="p">))</span>
+</pre></div>
+<p>The loop runs during compilation and emits three explicit <code>mov</code> operations.</p>
+<h2>7. Errors and warnings</h2>
+<div class="highlight"><pre><span></span><span class="n">program</span> <span class="o">=</span> <span class="n">ASM</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"x16"</span><span class="p">)</span>
+<span class="n">program</span><span class="o">.</span><span class="n">mov</span><span class="p">(</span><span class="n">reg</span><span class="o">.</span><span class="n">rax</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+<p>Expected diagnostic:</p>
+<div class="highlight"><pre><span></span>error: rax is a 64-bit register and cannot be used in x16 mode
+</pre></div>
+<p>A command-line policy may later select <code>error</code>, <code>warn</code>, or <code>ignore</code>, but the
+internal diagnostic should remain structured rather than printed immediately.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/research/asm</div>
+                    <div class="divider">/</div>
+                    <div class="filename">examples.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

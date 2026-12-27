@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/zero-suite | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/zero-suite</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Zero Suite (first run)</h1>
+<p>The first services to execute after a MBR handoff.</p>
+<ul>
+<li>Code libs and VM</li>
+<li>Pointer class</li>
+<li>Memory Allocations</li>
+<li>Executor placements</li>
+</ul>
+<hr />
+<p>The base system requires:</p>
+<ul>
+<li>VM (source machine)</li>
+<li>Memory</li>
+</ul>
+<p>Once the VM is loaded with possible functions, the first functions will load the contigious memory spaces. A "pointer" is the defacto unit of motion and execution of source, as such the <em>pointer</em> is a VM fundamental.</p>
+<p>The pointers first job will be <em>allocate memory</em> and the zero suite state.</p>
+<hr />
+<p>pointer 0 is an executable (.bin or .elf like structure) to initiate the core code, this is essentially unpacked and loaded into the primary allowed memory. The pointer zero payload has all the assets for an effective VM, for the Pointer to <em>step into</em> position 0 - of which is the <em>default</em>.</p>
+<p>From there the magic value sends the pointer to the first postion.</p>
+<hr />
+<p>During this state there is no graph, pointer stepper (or machine). Generally no <em>os</em> of any form. Think of this as a pointer sitting alone in a void of no tasks or connections.</p>
+<h1>Pointing the Pointer</h1>
+<p>The pointer knows very little about the functionality of its position. In it's zero-state form, it has the <em>source under control</em>, a position (vector location), and <em>maybe</em> a name.</p>
+<p>A Pointer is self-affirming. As the pointer <em>moves</em> to a new position is will naturally actuate its source requirements and the code underneath. The pointer class is a host for injecting features; from the SES code or from external addons (such as core module extensions).</p>
+<hr />
+<p>Primary</p>
+<p>the baked loadout opens an expected file (a compiled exec)</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core</div>
+                    <div class="divider">/</div>
+                    <div class="filename">zero-suite.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

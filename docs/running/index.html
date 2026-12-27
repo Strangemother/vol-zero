@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/running | VOL Documentation</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../src/">Source</a>
+                    <a class="github-link" href="../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/running</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Running the kernel</h1>
+<p>Build the kernel before running it. The default output is a bootable ISO; an
+HDD image can also be built for a hard disk or USB drive.</p>
+<h2>QEMU</h2>
+<p>Run the kernel with a graphical display:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>run
+</pre></div>
+<p>For headless mode with serial output in the terminal:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>run<span class="w"> </span>--no-display
+</pre></div>
+<p>The headless runner prints kernel output and the kernel version. The equivalent
+Make targets are <code>make run</code> and <code>make run-uefi</code> when UEFI firmware is needed.</p>
+<h2>VirtualBox</h2>
+<p>After compiling an ISO, run:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>run<span class="w"> </span>oraclebox
+</pre></div>
+<p>The command creates or updates a VirtualBox VM named from the kernel version,
+attaches the current ISO, and starts the GUI. <code>tool run vbox</code> is a shorter
+alias. When <code>kernel/VERSION</code> changes, the runner migrates one previous
+<code>VOL &lt;version&gt;</code> VM to the new name.</p>
+<p>The graphical VM displays the kernel's display output, including its gradient
+test screen.</p>
+<p>This workflow is intended for WSL with Windows VirtualBox installed. It uses
+<code>VBoxManage.exe</code> and converts the WSL ISO path automatically. Add the
+VirtualBox directory to the WSL <code>PATH</code> if it is installed in a non-standard
+location.</p>
+<p>For a headless launch or custom VM settings:</p>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>tools/run_oraclebox.py<span class="w"> </span>--headless
+python<span class="w"> </span>tools/run_oraclebox.py<span class="w"> </span>--name<span class="w"> </span><span class="s2">"VOL Debug"</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--cpus<span class="w"> </span><span class="m">4</span>
+</pre></div>
+<p>VirtualBox COM1 logging defaults to <code>vol-serial-&lt;version&gt;.log</code>. To stream
+serial output over TCP instead:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>r<span class="w"> </span>vbox<span class="w"> </span>--headless<span class="w"> </span>--serial<span class="w"> </span>tcp
+tool<span class="w"> </span>t
+</pre></div>
+<p>Use <code>--serial file</code> to select raw-file mode explicitly.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">running.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/tool | VOL Documentation</title>
+    <link rel="stylesheet" href="../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../src/">Source</a>
+                    <a class="github-link" href="../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/tool</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>The <code>tool</code> command</h1>
+<p>Install the project helper from the repository root:</p>
+<div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>tools/app
+</pre></div>
+<p>Common workflows include:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>cleanup
+tool<span class="w"> </span>cleanup<span class="w"> </span>--hard
+tool<span class="w"> </span>compile
+tool<span class="w"> </span>compile<span class="w"> </span>app
+tool<span class="w"> </span>first_time
+tool<span class="w"> </span>run
+tool<span class="w"> </span>run<span class="w"> </span>app
+tool<span class="w"> </span>run<span class="w"> </span>--no-display
+tool<span class="w"> </span>run<span class="w"> </span>oraclebox
+tool<span class="w"> </span>cr
+tool<span class="w"> </span>lcr
+</pre></div>
+<p>Short aliases are available as <code>tool l</code>, <code>tool c</code>, <code>tool f</code>, and <code>tool r</code>.
+The common kernel workflow is:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>c
+tool<span class="w"> </span>r<span class="w"> </span>vbox
+tool<span class="w"> </span>run<span class="w"> </span>--no-display
+</pre></div>
+<p>On Windows, run <code>tool f</code> from Ubuntu on WSL2, not from Git CMD, PowerShell, or
+MSYS2; see <a href="../windows/windows-wsl.md/">windows-wsl.md</a>. On Linux, it installs build
+requirements and Nim, builds the kernel, and starts QEMU.</p>
+<p>Use <code>tool install nim</code>, <code>tool i nim</code>, or simply <code>tool i</code> to install and
+configure the required Nim toolchain without starting a build. This also
+links <code>nim</code> and <code>nimble</code> in <code>$HOME/.local/bin</code>; add that directory to <code>PATH</code>
+when necessary.</p>
+<p>The hosted workflow must be compiled before it is run:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>compile<span class="w"> </span>app
+tool<span class="w"> </span>run<span class="w"> </span>app
+</pre></div>
+<p>The executable is written to <code>dist/vol-hosted-{version}-{build_count}</code>. The
+freestanding OS workflow remains the default for <code>tool compile</code>, <code>tool run</code>,
+<code>tool cr</code>, and <code>tool lcr</code>. The aliases <code>tool arc</code> and <code>tool alcr</code> target the
+hosted workflow. The <code>--display</code> run mode is reserved for a future graphical
+runner.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">tool.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

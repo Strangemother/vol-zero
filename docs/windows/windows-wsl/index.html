@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/windows/windows-wsl | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../src/">Source</a>
+                    <a class="github-link" href="../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/windows/windows-wsl</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Windows Subsystem for Linux</h1>
+<p>WSL2 with Ubuntu is the recommended Windows deployment path for this project (because it's easier!).</p>
+<p>The build uses GNU make, POSIX shell commands, x86-64 ELF tools, xorriso, and QEMU, so running it inside Linux avoids most Windows shell and path
+compatibility problems.</p>
+<h2>TL;DR</h2>
+<p>Fundamentally, you just need WSL2 and Ubuntu:</p>
+<div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/mnt/c/dev/vol-zero
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>env
+.<span class="w"> </span>env/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>tools/app
+tool<span class="w"> </span>f
+</pre></div>
+<p>Running commands is the same as in Linux:</p>
+<div class="highlight"><pre><span></span><span class="o">(</span>env<span class="o">)</span><span class="w"> </span>clara@DESKTOP-TMOHNFB:/mnt/c/dev/vol-zero$<span class="w"> </span>tool<span class="w"> </span>--help
+</pre></div>
+<h2>Install WSL2</h2>
+<p>From native Windows, <code>tool f</code> checks whether Ubuntu is installed. If it is missing, it opens a new Administrator PowerShell window, and runs the Ubuntu installation command.
+Restart Windows if prompted, then open "Ubuntu" once and create your Linux user.</p>
+<p>To install WSL manually instead, open PowerShell as Administrator and run:</p>
+<div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-install</span> <span class="n">-d</span> <span class="n">Ubuntu</span>
+</pre></div>
+<p>Restart Windows if prompted, then open <strong>Ubuntu</strong> from the Start menu. Create
+your Linux username and password when Ubuntu asks for them.</p>
+<p>Check that the distribution is using WSL2 from PowerShell:</p>
+<div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-list</span> <span class="p">-</span><span class="n">-verbose</span>
+</pre></div>
+<p>The Ubuntu <code>VERSION</code> column should show <code>2</code>. If it shows <code>1</code>, convert it with:</p>
+<div class="highlight"><pre><span></span><span class="n">wsl</span> <span class="p">-</span><span class="n">-set-version</span> <span class="n">Ubuntu</span> <span class="n">2</span>
+</pre></div>
+<h2>Install Linux dependencies</h2>
+<p>Run these commands in the Ubuntu terminal:</p>
+<div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>build-essential<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>git<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>curl<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>xorriso<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>qemu-system-x86<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>gdisk<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mtools<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>nasm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-venv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>python3-pip<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>ca-certificates
+</pre></div>
+<p>These packages provide GNU make, the C compiler and linker, Git, the ISO and
+disk-image tools, Python, and QEMU. The <code>gdisk</code>, <code>mtools</code>, and <code>nasm</code> packages
+are needed by optional HDD/USB-image or assembly workflows.</p>
+<h2>Get the source</h2>
+<p>The build works from a Windows-mounted directory, but WSL filesystem I/O is
+usually faster. Prefer cloning inside your Linux home directory:</p>
+<div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/src
+<span class="nb">cd</span><span class="w"> </span>~/src
+git<span class="w"> </span>clone<span class="w"> </span>&lt;repository-url&gt;<span class="w"> </span>vol-zero
+<span class="nb">cd</span><span class="w"> </span>vol-zero
+</pre></div>
+<p>Replace <code>&lt;repository-url&gt;</code> with the repository's Git URL. If the repository
+already exists on Windows, it can be used directly from a path such as:</p>
+<div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/mnt/c/dev/vol-zero
+</pre></div>
+<h2>Install Nim 2.2.12</h2>
+<p>The freestanding kernel requires the upstream Nim 2.2.12 Linux binary. The
+project's kernel Makefile expects Nim and Nimble at this exact location:</p>
+<div class="highlight"><pre><span></span>$HOME/.local/opt/nim-2.2.12/bin
+</pre></div>
+<p>Install it in Ubuntu with:</p>
+<div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/opt"</span>
+curl<span class="w"> </span>-fL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://nim-lang.org/download/nim-2.2.12-linux_x64.tar.xz<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>/tmp/nim-2.2.12-linux_x64.tar.xz
+tar<span class="w"> </span>-xJf<span class="w"> </span>/tmp/nim-2.2.12-linux_x64.tar.xz<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-C<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/opt"</span>
+</pre></div>
+<p>Verify both commands:</p>
+<div class="highlight"><pre><span></span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/opt/nim-2.2.12/bin/nim"</span><span class="w"> </span>--version
+<span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/opt/nim-2.2.12/bin/nimble"</span><span class="w"> </span>--version
+</pre></div>
+<h2>Install the project tools</h2>
+<p>From the repository root, create an optional Python virtual environment and
+install the project command:</p>
+<div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>env
+.<span class="w"> </span>env/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>tools/app
+</pre></div>
+<p>The virtual environment is optional, but it keeps the <code>tool</code> command isolated
+from other Python projects. Reactivate it in a new terminal with:</p>
+<div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/src/vol-zero
+.<span class="w"> </span>env/bin/activate
+</pre></div>
+<h2>First setup from Windows</h2>
+<p>After WSL2 and Ubuntu have been installed and Ubuntu's initial Linux user has
+been created, open the <strong>Ubuntu</strong> terminal. Do not use the Windows <code>env_win</code>
+environment; install <code>tool</code> in a Linux environment inside WSL.</p>
+<p>For a checkout at <code>C:\dev\vol-zero</code>, the repository path in WSL is
+<code>/mnt/c/dev/vol-zero</code>. From the Ubuntu terminal:</p>
+<div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/mnt/c/dev/vol-zero
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>env
+.<span class="w"> </span>env/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>tools/app
+tool<span class="w"> </span>f
+</pre></div>
+<p>If the repository is cloned inside your WSL home directory instead, <code>cd</code> to
+that checkout. The <code>tool f</code> command then installs build packages and Nim,
+obtains the pinned kernel dependencies, builds the ISO, and starts QEMU.
+Ubuntu may ask for the Linux user's password to install packages.</p>
+<p>If <code>tool f</code> is accidentally run from native Windows, it exits before invoking
+Make and prints these WSL instructions. If WSL or Ubuntu is not installed,
+run <code>wsl --install -d Ubuntu</code> from an Administrator PowerShell window,
+restart if prompted, open Ubuntu once to create its Linux user, then follow
+the commands above.</p>
+<h2>Build and run</h2>
+<p>From the repository root:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>compile
+tool<span class="w"> </span>run<span class="w"> </span>--no-display
+</pre></div>
+<p>The first command obtains pinned kernel dependencies, builds the kernel, and
+creates a bootable ISO under <code>dist/</code>. The second command runs that ISO in QEMU
+with serial output in the terminal.</p>
+<p>The equivalent Make commands are:</p>
+<div class="highlight"><pre><span></span>make<span class="w"> </span>all
+make<span class="w"> </span>run
+</pre></div>
+<p>For an HDD image instead of an ISO:</p>
+<div class="highlight"><pre><span></span>make<span class="w"> </span>all-hdd
+make<span class="w"> </span>run-hdd
+</pre></div>
+<h2>Run in VirtualBox</h2>
+<p>Install Oracle VirtualBox on Windows, then run this command from WSL after
+building the ISO:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>run<span class="w"> </span>oraclebox
+</pre></div>
+<p>The command uses <code>VBoxManage.exe</code> to create a VM named from the kernel version,
+such as <code>VOL 0.1.0</code>, if needed, attach the current ISO, update its memory and
+CPU settings, and start it in the VirtualBox GUI. Running it again after a new
+build updates the same VM instead of creating a duplicate. When <code>kernel/VERSION</code>
+changes, the runner migrates a single prior <code>VOL &lt;version&gt;</code> entry to the new
+name. Use <code>tool run vbox</code> as a shorter alias.</p>
+<p>For a headless launch or custom VM settings:</p>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>tools/run_oraclebox.py<span class="w"> </span>--headless
+python<span class="w"> </span>tools/run_oraclebox.py<span class="w"> </span>--name<span class="w"> </span><span class="s2">"VOL Debug"</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">4096</span><span class="w"> </span>--cpus<span class="w"> </span><span class="m">4</span>
+</pre></div>
+<p>VirtualBox configures the guest COM1 port automatically and writes raw serial
+output to <code>vol-serial-&lt;version&gt;.log</code> in the workspace, regardless of whether
+the VM is started with a display or with <code>--headless</code>.</p>
+<p>To use a live TCP serial console instead, run:</p>
+<div class="highlight"><pre><span></span>tool<span class="w"> </span>r<span class="w"> </span>vbox<span class="w"> </span>--headless<span class="w"> </span>--serial<span class="w"> </span>tcp
+tool<span class="w"> </span>t
+</pre></div>
+<p>The <code>tool t</code> command waits for the VirtualBox TCP serial server and streams its
+output to the terminal. Use <code>--serial file</code> to select raw-file logging.</p>
+<p>If <code>VBoxManage.exe</code> is installed outside the standard VirtualBox directory,
+add its directory to the WSL <code>PATH</code> before running the command.</p>
+<h2>Existing Windows checkout troubleshooting</h2>
+<p>If the linker reports multiple definitions of <code>flanterm_*</code> symbols from both
+<code>kernel/src/ext/flanterm</code> and <code>kernel_deps/flanterm</code>, the old checkout still
+has Flanterm at its former submodule path. The kernel Makefile excludes that
+legacy path and compiles the pinned dependency from <code>kernel_deps</code>.</p>
+<p>If the repository is under <code>/mnt/c</code> and <code>make all</code> reports:</p>
+<div class="highlight"><pre><span></span>make: ./kernel/get-deps: No such file or directory
+</pre></div>
+<p>normalize the shell script and executable permission once:</p>
+<div class="highlight"><pre><span></span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/\r$//'</span><span class="w"> </span>kernel/get-deps
+chmod<span class="w"> </span>+x<span class="w"> </span>kernel/get-deps
+</pre></div>
+<p>Then retry:</p>
+<div class="highlight"><pre><span></span>make<span class="w"> </span>all
+</pre></div>
+<p>New checkouts include repository attributes that preserve LF endings for this
+script. The top-level Makefile also invokes it through <code>sh</code>, so current
+checkouts do not depend on the mounted drive preserving executable bits.</p>
+<h2>Common checks</h2>
+<p>Confirm the important tools are available with:</p>
+<div class="highlight"><pre><span></span>make<span class="w"> </span>--version
+cc<span class="w"> </span>--version
+git<span class="w"> </span>--version
+xorriso<span class="w"> </span>-version
+qemu-system-x86_64<span class="w"> </span>--version
+<span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/.local/opt/nim-2.2.12/bin/nimble"</span><span class="w"> </span>--version
+</pre></div>
+<p>Clean generated output while retaining downloaded dependencies:</p>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>tools/cleanup.py
+</pre></div>
+<p>Remove generated output and downloaded dependencies too:</p>
+<div class="highlight"><pre><span></span>python<span class="w"> </span>tools/cleanup.py<span class="w"> </span>--hard
+</pre></div>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/windows</div>
+                    <div class="divider">/</div>
+                    <div class="filename">windows-wsl.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

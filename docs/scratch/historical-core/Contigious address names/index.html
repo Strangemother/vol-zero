@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/Contigious address names | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/Contigious address names</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Contigious addresses.</h1>
+<p>When walking the graph, the <em>pointer</em> attains an address and reads the <em>memory</em> at the given location. Tthe address is bound to a small chunk of accessible memory allocated by te primary service.</p>
+<p>A Stepper machine will access an address 'app' to yield a list of congious addresses for a suite of executions. Given we have <em>lots of memory</em>, we should direct the subset of work towards a mapped allocation.</p>
+<p>The initial step will be a virtual addressing for the machine, allowing a persistent base for storing graphs and long-term data, and transient memory (ram). A primary machine allocated a subset of this greater memory - such as 50mg of 100mg.</p>
+<p>Exposing a Linear address list to the digesting service isn't prudent, as this leads to direct memory overflow when the graph steps pointer (walking 1 dimentionally). Futhermore re-addressing the memory would lead to inner graph faults.</p>
+<hr />
+<p>The best solution would be some 'perfect hashmap' allowing the allocation of linear memory through a named reference map. Alternatively we use a closed loop algorithm to <em>lock</em> the memory address into a bound space. Therefore when a stepper <em>walks</em> a graph, it can deduce a range of steps without reading memory (pure computation only), and we can allocate "pages" or subsets of graphs to a walking machine.</p>
+<p>This would manifest as an algorithm to pick when building a stepping solution:</p>
+<div class="highlight"><pre><span></span><span class="n">machine</span> <span class="o">=</span> <span class="n">StepperMachine</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="n">key_function</span><span class="o">=</span><span class="n">minkowski_plane</span><span class="p">)</span>
+<span class="n">stepper</span> <span class="o">=</span> <span class="n">machine</span><span class="o">.</span><span class="n">stepper</span><span class="p">(</span><span class="n">graph</span><span class="p">,</span> <span class="n">initial_vector</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">next_minkowski_vector</span> <span class="o">=</span> <span class="n">machine</span><span class="o">.</span><span class="n">generate</span><span class="p">()</span>
+
+<span class="k">while</span> <span class="n">next_minkowski_vector</span><span class="p">:</span>
+    <span class="n">next_minkowski_vector</span> <span class="o">=</span> <span class="n">stepper</span><span class="o">.</span><span class="n">pointer</span><span class="p">(</span><span class="n">next_minkowski_vector</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+</pre></div>
+<h2>Methods</h2>
+<ul>
+<li>Minkowski plane projects</li>
+<li>Euclid line on a 2D projection</li>
+<li>Hemisphere or subflower vector plots</li>
+<li>130x130 (or more) Knights Tour
+Self-avoiding walk</li>
+</ul>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core</div>
+                    <div class="divider">/</div>
+                    <div class="filename">Contigious address names.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

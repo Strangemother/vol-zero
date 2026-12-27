@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/windows/windows-native | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../src/">Source</a>
+                    <a class="github-link" href="../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/windows/windows-native</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <blockquote>
+<p>Note: This guide assumes a native Windows setup, consider <a href="../windows-wsl.md/">WSL installation</a>.</p>
+</blockquote>
+<p>The supported Windows setup uses <a href="https://www.msys2.org/">MSYS2</a> for the
+POSIX build environment. The repository's Makefiles use GNU make recipes such as <code>sed</code>, <code>rm</code>, <code>cp</code>, <code>dd</code>, and <code>tar</code>; running them from plain PowerShell or from <code>cmd.exe</code> will not provide those commands consistently.</p>
+<h2>Install list</h2>
+<p>Install these items on the Windows host:</p>
+<p>| Component | Why it is needed |
+| --- | --- |
+| Git for Windows | Fetches the repository and kernel dependencies. |
+| Python 3.10 or newer | Runs the project helper scripts and the <code>tool</code> command. |
+| MSYS2 | Provides Bash, GNU make, core POSIX utilities, and the Unix-style build environment. |
+| QEMU for Windows | Runs the generated x86-64 ISO. |
+| Nim 2.2.12 | Builds the freestanding Nim kernel sources. Install/configure it separately; this guide intentionally does not automate the Nim toolchain. |</p>
+<p>During MSYS2 installation, use the <strong>UCRT64</strong> environment. Open the
+<strong>MSYS2 UCRT64</strong> terminal and install the build-side packages:</p>
+<div class="highlight"><pre><span></span>pacman<span class="w"> </span>-Syu
+pacman<span class="w"> </span>-S<span class="w"> </span>--needed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>base-devel<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>make<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-gcc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-binutils<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-nasm<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-xorriso<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-qemu<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>git<span class="w"> </span>curl
+</pre></div>
+<p>If a package is unavailable in the UCRT64 repository, install the equivalent
+package from the MSYS2 repository and keep that command available on <code>PATH</code>.
+The build also downloads Limine and OVMF automatically through <code>curl</code>.</p>
+<p>For the optional <code>make all-hdd</code> target, install the UCRT64 packages providing
+<code>sgdisk</code> and the mtools commands:</p>
+<div class="highlight"><pre><span></span>pacman<span class="w"> </span>-S<span class="w"> </span>--needed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-gptfdisk<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>mingw-w64-ucrt-x86_64-mtools
+</pre></div>
+<p>The HDD image target is optional. ISO builds only require the tools listed in
+the first package command.</p>
+<h2>Python helper installation</h2>
+<p>From PowerShell at the repository root:</p>
+<div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">-e</span> <span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">app</span>
+</pre></div>
+<p>The <code>tool</code> command is convenient for hosted builds and for launching the
+compiled image, but the Windows wrappers below do not require the package to
+be installed.</p>
+<p>Do not run <code>tool first-time</code> from Git CMD, PowerShell, or MSYS2. It stops with
+instructions because the bootstrap requires Linux tools and must run inside
+Ubuntu on WSL2. Follow <a href="../windows-wsl.md/">windows-wsl.md</a>, install the <code>tool</code>
+command in the WSL Python environment, and run <code>tool f</code> from the Ubuntu
+terminal. The MSYS2 wrappers below remain available for manual native Windows
+builds.</p>
+<h2>Build and run</h2>
+<p>From PowerShell at the repository root:</p>
+<div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">build</span><span class="p">.</span><span class="n">ps1</span>
+<span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">run</span><span class="p">.</span><span class="n">ps1</span>
+</pre></div>
+<p>The wrappers retain the current Windows <code>PATH</code>, so Git for Windows and the
+active Python environment remain available inside MSYS2. The Makefile uses
+<code>python</code> from that environment for versioned output filenames.</p>
+<p>The first command runs <code>make all</code> inside MSYS2 and produces the ISO under
+<code>dist\</code>. The second command runs the most recently named ISO headlessly in
+QEMU, with serial output in the current terminal. Use the graphical QEMU
+runner instead with:</p>
+<div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">run</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Display</span>
+</pre></div>
+<p>Useful alternatives:</p>
+<div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Target</span> <span class="n">all-hdd</span>
+<span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">clean</span><span class="p">.</span><span class="n">ps1</span>
+<span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">clean</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Hard</span>
+</pre></div>
+<p>The wrappers invoke MSYS2's Bash directly and add the UCRT64 tool directories
+to <code>PATH</code>. They default to <code>C:\msys64</code>. Override that path when MSYS2 is
+installed in a different location:</p>
+<div class="highlight"><pre><span></span><span class="p">.\</span><span class="n">tools</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">build</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-MsysRoot</span> <span class="n">D</span><span class="p">:\</span><span class="n">msys64</span>
+</pre></div>
+<h2>Nim note</h2>
+<p>The current kernel Makefile expects the Nim/Nimble installation at the path
+used by the existing Linux workflow (<code>$HOME/.local/opt/nim-2.2.12/bin</code>). The
+Windows wrappers do not alter that toolchain or hide this requirement. Before
+building, configure the Nim installation in the MSYS2 environment so that
+<code>nim</code> and <code>nimble</code> resolve at the path expected by <code>kernel/GNUmakefile</code>.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/windows</div>
+                    <div class="divider">/</div>
+                    <div class="filename">windows-native.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

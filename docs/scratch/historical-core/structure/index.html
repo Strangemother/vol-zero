@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/historical-core/structure | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../src/">Source</a>
+                    <a class="github-link" href="../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/historical-core/structure</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Stucture</h1>
+<p>I'm not sure why this doesn't exist yet. An architectural overview of components from the core machine to <em>desktop</em>.</p>
+<h1>FS: Filesystem</h1>
+<p><a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> filesystem. At the moment just called VFS. It couples two stages of interaction</p>
+<p>Host:
+HOST read write file structure, such as reading NTFS files.
+This will be a simple "port" to the HOST. If the host exists.</p>
+<p>VFS:
+A custom virtual file system implementing graph data with automatic history
+and transaction references.
+Permissions are not integrated to the base FS - instead defined by a sibling record.</p>
+<h2>Root</h2>
+<p>The root file system includes base content for container and HOST configuration, followed by <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> implementation for HOST then runtime configuration.
+Once the Base can read write the 'machine', the <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> may <em>boot</em> the session application and routines. Each mesh DEVICE has its own HOST config and so on.</p>
+<p>The root data persists in the HOST (such as windows), a boot config and 'bios' for the VFS, and a final 'runtime config'. This information is accessible to the the CORE runtime but not necessarily available in the high-level routines.</p>
+<h2>HEADER</h2>
+<p>The entire file system (bridging HOST and VFS) maintains a separate record of file meta data. inclusive of</p>
+<ul>
+<li>Permissions</li>
+<li>Date</li>
+<li>Location - such as:<ul>
+<li>disc header location</li>
+<li>transaction address</li>
+<li>HOST FS</li>
+</ul>
+</li>
+<li>Other meta.</li>
+</ul>
+<p>At the moment this can be both a graph and standard key value - such as a binary SQLite.
+Each header should chain to a key of other headers. (Yes a blockchain) and probably stored locally to the <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> runtime; such as within its CORE os.</p>
+<p>Evolving to running natively (as the root file system) - at the moment it's just prototype raid simulation.</p>
+<h2>VFS</h2>
+<p>The VFS three stages of implementation:</p>
+<ul>
+<li>http://elm-chan.org/fsw/ff/00index_e.html</li>
+<li>https://github.com/althonos/fs.sshfs</li>
+</ul>
+<h3>Bios TAPE</h3>
+<p>read more tape.md</p>
+<p>Although currently (poorly) implemented, the TAPE is a TYPEA file system type containing procedural instructions as transaction for CPU or higher level instructions 'taped' into the BIOS or other accepting runtime. Taking the 'Tape' analogy from literal magnetic tapes, where they read start to finish.</p>
+<p><strong>Note:</strong> <em>This touches on a definitive topic of 'file pointers'</em></p>
+<p>Todays method of sequential reading defines a walking 'pointer' for socket and general streams (and other stuff like collections). Through the three-phases of VFS and the higher-level of GRAPH db, a pointer becomes a BLOCK, and reading data in CHUNKS across the entire architecture</p>
+<h3>Sector data</h3>
+<p>Considering the runtime, standard apps will have a standard file to IO. The VFS records through a HOST container translator as VFS data records. Normal <em>files</em> on a Win or Linux system but readable only through a VFS mounting.</p>
+<ul>
+<li>VFS data will be blocks of data as chunks of sequential <em>n</em> size.</li>
+<li>An  example 100mb of text content is broken into segments, written as VFS formatted files on the HOST or some device location (network for example).</li>
+<li>A record of the file exists in the HEADER - along with its permissions and filename. Yes loosing the HEADER record will probably render the chunk useless.</li>
+<li>Encryption at this level would work - as each file (<a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> block segment) can have its own encryption routine.</li>
+</ul>
+<h3>Network / Remote</h3>
+<p>The <code>Sector data</code> methodology is translated to remote network content. As <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is mesh capable at the root, a user can map a remote device and "flag" it as an expandable unit - including it to the CORE ring of devices.</p>
+<h3>VFS-Graph</h3>
+<p>The content written through VFS protocols is an automatic graph and self-evident chain of transactions. By applying a record of transaction as a single HEADER entry and VFS sector file, the GRAPH defines a tree record. Persisting history is easy. but defining a start node in this method is not efficient.</p>
+<p>Consider a file of 100gb, and attempting to read the sequential data changes. Walking the headers is quick but building a file from this is hard.</p>
+<ol>
+<li>Store a transaction of changes in graph descending order. Reading changes from start to finish can read a full graph.</li>
+<li>Store a an order of transactions relative to byte order. Ensuring iteration from top to bottom through end leaf shards</li>
+</ol>
+<ul>
+<li>A file starts as inputted bytes. Written through a <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> GUI - such as 100mb of TEXT.</li>
+<li>The file content is persistent text data (local segment or remote segment - but each as one or more BLOCKS of text) written though the VFS as a simple file.</li>
+<li>The transaction ID is stored in the HEADER record - stored in the graph.</li>
+<li>The VFS-graph has the HEADER record with its file reference (VFS Segment block), permission and byte start stop relative to the given content..
+This may be <code>0 - 100mb</code> or <code>0 - 50mb</code> proceeding to another graph node.</li>
+<li>A 'order' record persists graph ID records, in order of bytes. Leading to a pointer file of many IDS to sequentially read.</li>
+</ul>
+<p>After 3 file edits (Load>save 50mg, prepend>save 30mb, append>save 20mb) we have an out of order header graph.
+As such an edit to the <em>top</em> of a file generates a LEAF (last node in a graph chain) to the file graph, with the last changes.</p>
+<p>Reading the <em>graph leaf id sequential order</em> file, we can rebuild the procedural file from partially distributed content.
+In addition this content <em>must</em> yield in a segmented fashion.</p>
+<h1>NN: Neural Net</h1>
+<p>Built into the core is a Neural Net and basic perceptron setup, allowing integration with the core system
+to use by the developer (high-level) and low-level health-care.</p>
+<h1>Scheduling</h1>
+<p>Core routine start, stop and execution of application. requesting routine work at the correct time.</p>
+<ul>
+<li>maintains an order of start stop executables</li>
+<li>It's not a 'time' clock -</li>
+<li>It does not handle OS CPU execution</li>
+</ul>
+<h1>Sublet</h1>
+<p>The main System maintains one thread of execution leaving others free for system utils. Notably any interfacing of the core routine should occur through a translator.
+Each task the system runs executes within an isolated sandbox and/or thread. Defined as a 'sublet'</p>
+<h1>Multiprocessing</h1>
+<p>Spawn sublets, headless and threaded process cores through a central routine and asynchronous API - such as purpose built API for thread talk.
+A sublet has a strengthened container forbidding some functionality.</p>
+<h1>Permissions</h1>
+<p>The current start of system <em>permissions</em> is pretty well applied. Some considerations for how permissions persist across machines is the biggest concern.</p>
+<p>With <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> - the base system, FS Header and user defined content have a physical divide governed by implementation</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/historical-core</div>
+                    <div class="divider">/</div>
+                    <div class="filename">structure.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

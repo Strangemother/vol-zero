@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/scratch/research/asm/asm | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../../../src/">Source</a>
+                    <a class="github-link" href="../../../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/scratch/research/asm/asm</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <p>notes for asm conversion.</p>
+<p>A explain level to translate easy-to-read into asm</p>
+<ul>
+<li>like for like string generative commands</li>
+<li>Build literal ASM</li>
+<li>Functional call makers</li>
+</ul>
+<p>The registers and values used are written as literals and tracked in a pseudo
+VM or simulator within python. Each function called can occur on the python equivelent.
+This should be pretty easy.</p>
+<p>Each unit called is a class instance to manage and write the entity. Each instance
+may be instansiated via inline execution or string statement capture.</p>
+<ul>
+<li>Somehow produce a revese capture.</li>
+<li>For each iteration type, a detection function can intercept for write down.</li>
+<li>Each block is rendered through recursive iteration.</li>
+<li>A unit may be indented; within a label function.</li>
+</ul>
+<h1>Basic.</h1>
+<p>A basic command has a statement and two values</p>
+<pre><code>mov edx, 10</code></pre>
+<p>with representation concepts:</p>
+<pre><code>move(10, into=edx)
+mov(edx, 10)</code></pre>
+<p>when performing on the CLI, the statements should resolve:</p>
+<pre><code>edx == 10</code></pre>
+<p>Other:</p>
+<pre><code>move(-1, ax)
+asm.mov(reg.AX, value=10)</code></pre>
+<p>Perhaps even:</p>
+<pre><code>reg.AX = 10</code></pre>
+<p>performs write magic.</p>
+<hr />
+<p>the stack is a heap is setup for calling.</p>
+<p>esp: top of the stack
+ebp: bottom of the stack</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/scratch/research/asm</div>
+                    <div class="divider">/</div>
+                    <div class="filename">asm.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

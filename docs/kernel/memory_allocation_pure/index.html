@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/kernel/memory_allocation_pure | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../src/">Source</a>
+                    <a class="github-link" href="../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/kernel/memory_allocation_pure</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Pure Memory Operations</h1>
+<p>This document explains how the kernel's pure memory functions work with the
+physical allocator. The functions are in
+<code>kernel/src/core/memory/pure.nim</code>.</p>
+<p>The word "pure" here means that these functions manipulate memory that already
+exists. They do not find free RAM and they do not create pointers. Allocation
+and access are separate steps:</p>
+<div class="highlight"><pre><span></span>allocatePhysicalBytes -&gt; reserves physical memory
+physicalBytes         -&gt; gives access through the HHDM
+memset/memcpy/...      -&gt; read or modify that accessible memory
+</pre></div>
+<h2>Complete Example</h2>
+<p>This example allocates one page, clears it, writes a source buffer into it,
+and checks the copied bytes.</p>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">core</span><span class="o">/</span><span class="n">memory</span><span class="o">/</span><span class="n">allocate</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">memory_allocate</span>
+<span class="kn">import</span><span class="w"> </span><span class="n">core</span><span class="o">/</span><span class="n">memory</span><span class="o">/</span><span class="n">pure</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">memory_pure</span>
+
+<span class="k">let</span><span class="w"> </span><span class="n">pageSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span>
+<span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">pageSize</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">    </span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Could not access allocated memory</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+<span class="w">    </span><span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memset</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">csize_t</span><span class="p">(</span><span class="n">pageSize</span><span class="p">))</span>
+
+<span class="w">    </span><span class="kd">var</span><span class="w"> </span><span class="n">source</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">]</span>
+<span class="w">    </span><span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memcpy</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span><span class="w"> </span><span class="n">csize_t</span><span class="p">(</span><span class="n">source</span><span class="p">.</span><span class="n">len</span><span class="p">))</span>
+
+<span class="w">    </span><span class="k">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memcmp</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span><span class="w"> </span><span class="n">csize_t</span><span class="p">(</span><span class="n">source</span><span class="p">.</span><span class="n">len</span><span class="p">))</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">        </span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Memory copied successfully</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+</pre></div>
+<p>The page is 4096 bytes, but only the first four bytes are used for the source
+buffer. The remaining bytes are still part of the allocation and were cleared
+by <code>memset</code>.</p>
+<h2><code>memset</code>: Fill Memory</h2>
+<p><code>memset</code> writes the same byte value repeatedly:</p>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">memset</span><span class="o">*</span><span class="p">(</span><span class="n">destination</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="n">cint</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">csize_t</span><span class="p">):</span><span class="w"> </span><span class="n">pointer</span>
+</pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">buffer</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span>
+<span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memset</span><span class="p">(</span><span class="n">buffer</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">csize_t</span><span class="p">(</span><span class="n">buffer</span><span class="p">.</span><span class="n">len</span><span class="p">))</span>
+</pre></div>
+<p>Every byte in <code>buffer</code> becomes zero. To fill a page obtained from the
+allocator:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">    </span><span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memset</span><span class="p">(</span>
+<span class="w">        </span><span class="n">bytes</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">csize_t</span><span class="p">(</span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span><span class="p">)</span>
+<span class="w">    </span><span class="p">)</span>
+</pre></div>
+<p><code>value</code> is treated as a byte. Only its lowest eight bits are written. The
+function does not check the destination length, so <code>size</code> must not be larger
+than the memory available at <code>destination</code>.</p>
+<p><code>memset</code> is commonly used to initialize newly allocated memory, but it does not
+perform the allocation itself.</p>
+<h2><code>memcpy</code>: Copy Non-Overlapping Memory</h2>
+<p><code>memcpy</code> copies a specified number of bytes from a source to a destination:</p>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">memcpy</span><span class="o">*</span><span class="p">(</span><span class="n">destination</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">csize_t</span><span class="p">):</span><span class="w"> </span><span class="n">pointer</span>
+</pre></div>
+<p>Example with ordinary Nim arrays:</p>
+<div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">source</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="o">]</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">destination</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span>
+
+<span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memcpy</span><span class="p">(</span>
+<span class="w">    </span><span class="n">destination</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span>
+<span class="w">    </span><span class="n">source</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span>
+<span class="w">    </span><span class="n">csize_t</span><span class="p">(</span><span class="n">source</span><span class="p">.</span><span class="n">len</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+<p>Example copying into an allocated page:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">source</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="o">]</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">    </span><span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memcpy</span><span class="p">(</span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span><span class="w"> </span><span class="n">csize_t</span><span class="p">(</span><span class="n">source</span><span class="p">.</span><span class="n">len</span><span class="p">))</span>
+</pre></div>
+<p>The source and destination must not overlap. Use <code>memmove</code> when they may refer
+to overlapping parts of the same allocation. Both regions must be valid for at
+least <code>size</code> bytes, and the destination must be writable.</p>
+<h2><code>memmove</code>: Copy Overlapping Memory</h2>
+<p><code>memmove</code> copies bytes safely when the source and destination overlap:</p>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">memmove</span><span class="o">*</span><span class="p">(</span><span class="n">destination</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">csize_t</span><span class="p">):</span><span class="w"> </span><span class="n">pointer</span>
+</pre></div>
+<p>For example, this shifts the contents of a buffer one byte to the right:</p>
+<div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">buffer</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="o">]</span>
+
+<span class="k">discard</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memmove</span><span class="p">(</span>
+<span class="w">    </span><span class="n">buffer</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span>
+<span class="w">    </span><span class="n">buffer</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span>
+<span class="w">    </span><span class="n">csize_t</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+<p>After the move, the buffer contains:</p>
+<div class="highlight"><pre><span></span>[1, 1, 2, 3, 4]
+</pre></div>
+<p>The implementation chooses a safe copy direction based on the addresses. As
+with <code>memcpy</code>, it cannot determine the size of the regions, so the caller must
+supply a valid byte count.</p>
+<h2><code>memcmp</code>: Compare Memory</h2>
+<p><code>memcmp</code> compares two byte regions:</p>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">memcmp</span><span class="o">*</span><span class="p">(</span><span class="n">first</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">second</span><span class="p">:</span><span class="w"> </span><span class="n">pointer</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">csize_t</span><span class="p">):</span><span class="w"> </span><span class="n">cint</span>
+</pre></div>
+<p>Example:</p>
+<div class="highlight"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">]</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">right</span><span class="p">:</span><span class="w"> </span><span class="nb">array</span><span class="o">[</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">]</span>
+
+<span class="k">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_pure</span><span class="p">.</span><span class="n">memcmp</span><span class="p">(</span>
+<span class="w">    </span><span class="n">left</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span>
+<span class="w">    </span><span class="n">right</span><span class="p">.</span><span class="k">addr</span><span class="p">,</span>
+<span class="w">    </span><span class="n">csize_t</span><span class="p">(</span><span class="n">left</span><span class="p">.</span><span class="n">len</span><span class="p">)</span>
+<span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">    </span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Memory is equal</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+<span class="w">    </span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Memory is different</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+</pre></div>
+<p>The result has three possible meanings:</p>
+<div class="highlight"><pre><span></span>result == 0  both regions are equal
+result &lt; 0   the first differing byte is smaller in first
+result &gt; 0   the first differing byte is larger in first
+</pre></div>
+<p>Only the sign is important. Do not depend on the exact nonzero value.</p>
+<h2>Pointer and Size Rules</h2>
+<p>These functions receive <code>pointer</code>, so Nim cannot infer the size of the memory.
+The <code>size</code> argument is the caller's responsibility.</p>
+<p>For one allocated page:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span>
+<span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">    </span><span class="n">bytes</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">    </span><span class="n">bytes</span><span class="o">[</span><span class="mi">4095</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+</pre></div>
+<p>This is invalid:</p>
+<div class="highlight"><pre><span></span><span class="n">bytes</span><span class="o">[</span><span class="mi">4096</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+</pre></div>
+<p>Index 4096 is one byte beyond a 4096-byte page. An out-of-bounds access may
+corrupt another allocation or cause a fault. The <code>UncheckedArray</code> type does not
+perform bounds checking.</p>
+<p>Also remember that a physical address is not itself a pointer. Always obtain a
+pointer through <code>physicalBytes</code> or another valid virtual mapping before using
+these functions.</p>
+<h2>Reset and Lifetime</h2>
+<p>The current allocator supports a whole-arena reset:</p>
+<div class="highlight"><pre><span></span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">reset</span><span class="p">()</span>
+</pre></div>
+<p>After reset, future allocations may reuse physical addresses returned earlier.
+Every pointer and physical address obtained before reset must therefore be
+considered invalid. Do not run <code>memcpy</code>, <code>memset</code>, <code>memmove</code>, or <code>memcmp</code> on
+those old pointers after reset.</p>
+<p>The pure functions do not track ownership or lifetime. They operate only on the
+addresses supplied by the caller.</p>
+<h2>Choosing the Function</h2>
+<p>Use the operation that matches the situation:</p>
+<div class="highlight"><pre><span></span>initialize a region       memset
+copy separate regions     memcpy
+copy overlapping regions  memmove
+compare regions           memcmp
+</pre></div>
+<p>A useful mental model is:</p>
+<div class="highlight"><pre><span></span>allocation answers: "Which memory may I use?"
+HHDM answers:       "Which pointer can access it?"
+pure functions answer: "What should I do with those bytes?"
+</pre></div>
+<p>These functions are low-level building blocks. Higher-level allocators can use
+them later for page metadata, bitmaps, free lists, and heap objects.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/kernel</div>
+                    <div class="divider">/</div>
+                    <div class="filename">memory_allocation_pure.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>
