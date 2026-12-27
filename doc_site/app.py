@@ -28,6 +28,26 @@ GLOSSARY_PATH = (DOCS_ROOT / "glossary.md").resolve()
 GLOSSARY = parse_glossary(GLOSSARY_PATH.read_text(encoding="utf-8"))
 
 
+@app.context_processor
+def page_location_defaults():
+	return {"directory": None, "filename": None}
+
+
+def page_location(path: Path | None, is_file: bool = False) -> dict[str, str | None]:
+	if path is None:
+		return {"directory": None, "filename": None}
+
+	relative_path = path.relative_to(PROJECT_ROOT)
+	directory_path = relative_path.parent if is_file else relative_path
+	directory = directory_path.as_posix()
+	if directory == ".":
+		directory = None
+	return {
+		"directory": directory,
+		"filename": relative_path.name if is_file else None,
+	}
+
+
 def markdown_to_html(text):
 	return to_html(text, glossary=GLOSSARY)
 
@@ -52,6 +72,7 @@ def home():
 		"index.html",
 		entries=[],
 		documentation=documentation,
+		**page_location(index_path if index_path.is_file() else None, is_file=True),
 	)
 
 
@@ -63,6 +84,10 @@ def source_root():
 		"index.html",
 		entries=directory_entries(SOURCE_ROOT),
 		documentation=documentation,
+		**page_location(
+			index_path if index_path.is_file() else SOURCE_ROOT,
+			is_file=index_path.is_file(),
+		),
 	)
 
 
@@ -162,6 +187,7 @@ def documentation_view(requested_path: str):
 		file_extension="md",
 		parent_url=parent_url,
 		source_path=f"docs/{relative_path.as_posix()}",
+		**page_location(document_path, is_file=True),
 	)
 
 
@@ -192,6 +218,7 @@ def documentation_directory_view(directory: Path):
 		asset_type='markdown-doc',
 		documentation=readme_path.read_text(encoding="utf-8") if readme_path else None,
 		entries=documentation_directory_entries(directory),
+		**page_location(directory),
 	)
 
 
@@ -287,6 +314,7 @@ def source_file_view(requested_path: str):
 			asset_type='file-doc',
 			documentation=documentation,
 			entries=directory_entries(source_path),
+			**page_location(source_path),
 		)
 	if not source_path.is_file():
 		abort(404)
@@ -309,6 +337,7 @@ def source_file_view(requested_path: str):
 		file_extension=source_path.suffix.lstrip(".").lower(),
 		parent_url=parent_url_for(relative_path),
 		source_path=display_source_path.as_posix(),
+		**page_location(source_path, is_file=True),
 	)
 
 

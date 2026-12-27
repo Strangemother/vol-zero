@@ -112,6 +112,23 @@ tag: h3
         self.assertNotIn(b"tag: h2", glossary_page.data)
         self.assertIn(b'<h2 id="vol">VOL</h2>', glossary_page.data)
 
+    def test_rendered_pages_show_file_location_or_none_for_filename(self):
+        with app.test_client() as client:
+            docs_index = client.get("/")
+            source_index = client.get("/src/")
+            docs_file = client.get("/docs/glossary")
+            source_file = client.get("/src/core/serial")
+            source_directory = client.get("/src/core/")
+            sheet = client.get("/sheet/")
+
+        self.assertIn(b"docs/indicies/docs_index.md", docs_index.data)
+        self.assertIn(b"docs/indicies/src_index.md", source_index.data)
+        self.assertIn(b"docs/glossary.md", docs_file.data)
+        self.assertIn(b"kernel/src/core/serial.nim", source_file.data)
+        self.assertIn(b"kernel/src/core", source_directory.data)
+        self.assertNotIn(b"kernel/src/core/None", source_directory.data)
+        self.assertEqual(sheet.status_code, 200)
+
 
 if __name__ == "__main__":
     unittest.main()

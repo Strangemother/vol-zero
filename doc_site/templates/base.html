@@ -14,14 +14,32 @@
     <main class="page-shell">
         {% block pre_header %}{% endblock %}
         <header class="site-header">
-            <a class="site-title" href="/">VOL kernel <span class="version">{{ project_version }}</span></a>
-            <nav class="site-navigation" aria-label="Main navigation">
-                <a class="github-link" href="/src/">Source</a>
-                <a class="github-link" href="/docs/">Docs</a>
-            </nav>
-            <a class="github-link" href="{{ github_url }}">GitHub</a>
+            <div class="left-container">
+                <a class="site-title" href="/">VOL kernel <span class="version">{{ project_version }}</span></a>
+            </div>
+
+            <div class="center-container">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="/src/">Source</a>
+                    <a class="github-link" href="/docs/">Docs</a>
+                </nav>
+            </div>
+            
+            <div class="right-container">
+                <a class="github-link" target="_blank" href="{{ github_url }}">GitHub</a>
+            </div>
         </header>
         {% block content %}{% endblock %}
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">{{ directory }}</div>
+                    <div class="divider">/</div>
+                    <div class="filename">{{ filename }}</div>
+                </div>
+            </div>
+        </footer>
     </main>
 </body>
 </html>
