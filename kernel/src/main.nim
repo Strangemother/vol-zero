@@ -22,12 +22,24 @@ import core/tell
 import core/human/bytes_x as human_bytes
 
 
+#[
+    Prints a small allocator snapshot to the serial console.
+    Call it before and after an allocation to see the state change.
+
+        print_allocation_state()
+]#
 proc print_allocation_state() =
     serial.write("Allocation state: ")
     let state = mem_allocate.current_state()
     tell.line(state.entryIndex, state.address)
 
 
+#[
+    Prints the boot-time clock details: elapsed time, the raw TSC counter,
+    Limine's boot date, and the reported TSC frequency.
+
+        print_clock_info() # A quick peek at the clock values.
+]#
 proc print_clock_info() =
     tell.line("Clock:")
     tell.line("   Monotonic time:   ", monotonic.delta())
@@ -37,8 +49,17 @@ proc print_clock_info() =
     tell.line("   Frequency:        ", monotonic.tsc_frequency())
     
 
-## VOL through Limine enters the kernel through the C-compatible symbol kmain.
+
+#[
+ Limine calls this C-compatible entry point to start the VOL kernel.
+ 
+ It brings up serial output, runs the memory checks, and tries the
+ framebuffer terminal. Once the boot report is done, the kernel halts.
+
+ A happy boot reports `Memory routines: OK` before the terminal welcome.
+]#
 proc kmain() {.exportc: "kmain", noreturn.} =
+    ## VOL through Limine enters the kernel through the C-compatible symbol kmain.
     monotonic.record_start()
 
     serial.init()
