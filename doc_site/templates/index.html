@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% block body_classes %}index-page{% endblock %}
+
 {% block content %}
 <section class="welcome-panel" aria-labelledby="page-title">
     {% if documentation %}
@@ -11,7 +13,7 @@
     <h1 id="page-title">Documentation workspace</h1>
     {% endif %}
 
-    <section class="metadata">
+    <!--<section class="metadata">
         <h2>Source</h2>
         <ul class="file-list">
             {% for entry in entries %}
@@ -22,6 +24,6 @@
             <li>No Nim files or directories.</li>
             {% endfor %}
         </ul>
-    </section>
+    </section>-->
 </section>
 {% endblock %}

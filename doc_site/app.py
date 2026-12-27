@@ -80,7 +80,7 @@ def source_root():
 	index_path = DOCS_ROOT / "indicies/src_index.md"
 	documentation = index_path.read_text(encoding="utf-8") if index_path.is_file() else None
 	return render_template(
-		"index.html",
+		"src-index.html",
 		entries=directory_entries(SOURCE_ROOT),
 		documentation=documentation,
 		**page_location(
