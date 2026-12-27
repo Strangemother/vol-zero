@@ -1,7 +1,7 @@
 import unittest
 
 from doc_site.app import GLOSSARY, app
-from tools.markdown_tool import parse_glossary, to_html
+from tools.markdown_tool import parse_glossary, strip_frontmatter, to_html
 
 
 GLOSSARY_SOURCE = """# Glossary
@@ -15,21 +15,38 @@ GLOSSARY_SOURCE = """# Glossary
 > Nim language compile-time construct
 """
 
+GLOSSARY_WITH_FRONTMATTER = """---
+title: Glossary
+tag: h2
+---
+
+# Glossary
+
+## HHDM
+
+> Higher Half Direct Map (HHDM)
+
+## template
+
+> Nim language compile-time construct
+"""
+
 
 class GlossaryRenderingTests(unittest.TestCase):
     def test_parse_glossary_entries_and_titles(self):
-        glossary = parse_glossary(GLOSSARY_SOURCE)
+        glossary = parse_glossary(GLOSSARY_WITH_FRONTMATTER)
 
         self.assertEqual(glossary["hhdm"].term, "HHDM")
         self.assertEqual(glossary["hhdm"].title, "Higher Half Direct Map (HHDM)")
         self.assertEqual(glossary["hhdm"].slug, "hhdm")
+        self.assertEqual(glossary["hhdm"].heading_level, 2)
 
     def test_annotations_apply_to_prose_but_not_code_or_links(self):
         source = (
             "HHDM and **template**. `HHDM` and [HHDM](https://example.test).\n\n"
             "```nim\nHHDM\n```\n"
         )
-        html = str(to_html(source, glossary=parse_glossary(GLOSSARY_SOURCE)))
+        html = str(to_html(source, glossary=parse_glossary(GLOSSARY_WITH_FRONTMATTER)))
 
         self.assertEqual(html.count("<abbr "), 2)
         self.assertIn(
@@ -42,9 +59,27 @@ class GlossaryRenderingTests(unittest.TestCase):
         self.assertIn('class="highlight"', html)
 
     def test_glossary_heading_gets_github_style_anchor(self):
-        html = str(to_html(GLOSSARY_SOURCE, glossary=GLOSSARY))
+        html = str(to_html(GLOSSARY_WITH_FRONTMATTER, glossary=GLOSSARY))
 
         self.assertIn('<h2 id="hhdm">HHDM</h2>', html)
+
+    def test_tag_selects_term_heading_level_and_frontmatter_is_removed(self):
+        source = """---
+tag: h3
+---
+
+# Glossary
+
+### Term
+
+> A sample term
+"""
+        glossary = parse_glossary(source)
+        html = str(to_html(strip_frontmatter(source), glossary=glossary))
+
+        self.assertEqual(glossary["term"].heading_level, 3)
+        self.assertIn('<h3 id="term">Term</h3>', html)
+        self.assertNotIn("<h2>tag: h3</h2>", html)
 
     def test_app_uses_glossary_for_markdown_and_nim_documentation(self):
         markdown = app.jinja_env.globals["md_to_html"]
@@ -55,6 +90,27 @@ class GlossaryRenderingTests(unittest.TestCase):
                 'href="/docs/glossary.md#hhdm"',
                 str(render("HHDM")),
             )
+
+    def test_source_and_documentation_have_distinct_routes(self):
+        with app.test_client() as client:
+            root = client.get("/")
+            source_root = client.get("/src/")
+            source_file = client.get("/src/core/serial")
+            legacy_source = client.get("/core/serial")
+            docs_root = client.get("/docs/")
+            glossary_page = client.get("/docs/glossary")
+
+        self.assertEqual(root.status_code, 200)
+        self.assertEqual(source_root.status_code, 200)
+        self.assertIn(b"/src/core/", source_root.data)
+        self.assertEqual(source_file.status_code, 200)
+        self.assertEqual(legacy_source.status_code, 308)
+        self.assertEqual(legacy_source.location, "/src/core/serial")
+        self.assertEqual(docs_root.status_code, 200)
+        self.assertEqual(glossary_page.status_code, 200)
+        self.assertNotIn(b"title: Glossary", glossary_page.data)
+        self.assertNotIn(b"tag: h2", glossary_page.data)
+        self.assertIn(b'<h2 id="vol">VOL</h2>', glossary_page.data)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@ import sys
 import json
 from pathlib import Path
 
-from flask import Flask, abort, render_template, send_from_directory
+from flask import Flask, abort, redirect, render_template, send_from_directory, url_for
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -16,6 +16,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from tools.nim_docs import parse_nim_source
 from tools.markdown_tool import (
 	parse_glossary,
+	strip_frontmatter,
 	code_to_html,
 	signature_to_html,
 	to_html,
@@ -23,7 +24,8 @@ from tools.markdown_tool import (
 
 
 app = Flask(__name__)
-GLOSSARY = parse_glossary((DOCS_ROOT / "glossary.md").read_text(encoding="utf-8"))
+GLOSSARY_PATH = (DOCS_ROOT / "glossary.md").resolve()
+GLOSSARY = parse_glossary(GLOSSARY_PATH.read_text(encoding="utf-8"))
 
 
 def markdown_to_html(text):
@@ -44,7 +46,18 @@ app.jinja_env.globals["github_url"] = GITHUB_URL
 
 @app.get("/")
 def home():
-	index_path = DOCS_ROOT / "index.md"
+	index_path = DOCS_ROOT / "indicies/docs_index.md"
+	documentation = index_path.read_text(encoding="utf-8") if index_path.is_file() else None
+	return render_template(
+		"index.html",
+		entries=[],
+		documentation=documentation,
+	)
+
+
+@app.get("/src/")
+def source_root():
+	index_path = DOCS_ROOT / "indicies/src_index.md"
 	documentation = index_path.read_text(encoding="utf-8") if index_path.is_file() else None
 	return render_template(
 		"index.html",
@@ -84,14 +97,14 @@ def _load_supersheet() -> list[dict[str, str]]:
 			directory_name = ".".join(relative_path.parts[:index])
 			if directory_name not in directories:
 				directories.add(directory_name)
-				directory_url = "/" + "/".join(relative_path.parts[:index]) + "/"
+				directory_url = "/src/" + "/".join(relative_path.parts[:index]) + "/"
 				entries.append({
 					"kind": "dir",
 					"name": directory_name,
 					"url": directory_url,
 				})
 
-		module_url = "/" + relative_path.as_posix()
+		module_url = "/src/" + relative_path.as_posix()
 		entries.append({"kind": "module", "name": module_name, "url": module_url})
 		module = _load_module(source_path)
 		for declaration in module["declarations"]:
@@ -137,10 +150,13 @@ def documentation_view(requested_path: str):
 	parent_url = "/docs/"
 	if str(parent_path) != ".":
 		parent_url += parent_path.as_posix().strip("/") + "/"
+	documentation = document_path.read_text(encoding="utf-8")
+	if document_path == GLOSSARY_PATH:
+		documentation = strip_frontmatter(documentation)
 	return render_template(
 		"doc-file.html",
 		module=None,
-		documentation=document_path.read_text(encoding="utf-8"),
+		documentation=documentation,
 		file_content=None,
 		asset_type='markdown-doc',
 		file_extension="md",
@@ -221,7 +237,7 @@ def directory_entries(directory: Path) -> list[dict[str, str]]:
 		if path.is_dir() or path.is_file():
 			relative_path = path.relative_to(SOURCE_ROOT)
 			url_path = relative_path if path.is_dir() or path.suffix != ".nim" else relative_path.with_suffix("")
-			url = "/" + url_path.as_posix().strip("/")
+			url = "/src/" + url_path.as_posix().strip("/")
 			if path.is_dir():
 				url += "/"
 			entries.append({
@@ -235,19 +251,25 @@ def directory_entries(directory: Path) -> list[dict[str, str]]:
 def parent_url_for(relative_path: Path) -> str:
 	parent = relative_path.parent
 	if str(parent) == ".":
-		return "/"
-	return "/" + parent.as_posix().strip("/") + "/"
+		return "/src/"
+	return "/src/" + parent.as_posix().strip("/") + "/"
 
 
-@app.get("/<path:requested_path>")
-def file_view(requested_path: str):
+def _documentation_asset_response(requested_path: str):
 	document_asset_path = (DOCS_ROOT / requested_path.strip("/")).resolve()
 	try:
 		document_asset_path.relative_to(DOCS_ROOT.resolve())
 	except ValueError:
-		document_asset_path = None
-	if document_asset_path and document_asset_path.is_file() and document_asset_path.suffix.lower() != ".md":
+		return None
+	if document_asset_path.is_file() and document_asset_path.suffix.lower() != ".md":
 		return send_from_directory(DOCS_ROOT, document_asset_path.relative_to(DOCS_ROOT).as_posix())
+
+
+@app.get("/src/<path:requested_path>")
+def source_file_view(requested_path: str):
+	asset_response = _documentation_asset_response(requested_path)
+	if asset_response is not None:
+		return asset_response
 
 	source_path = source_path_for(requested_path)
 	try:
@@ -288,6 +310,29 @@ def file_view(requested_path: str):
 		parent_url=parent_url_for(relative_path),
 		source_path=display_source_path.as_posix(),
 	)
+
+
+@app.get("/<path:requested_path>")
+def legacy_source_view(requested_path: str):
+	asset_response = _documentation_asset_response(requested_path)
+	if asset_response is not None:
+		return asset_response
+
+	source_path = source_path_for(requested_path)
+	try:
+		source_path.relative_to(SOURCE_ROOT.resolve())
+	except ValueError:
+		abort(404)
+	if not source_path.exists():
+		abort(404)
+
+	target = url_for(
+		"source_file_view",
+		requested_path=requested_path.strip("/"),
+	)
+	if source_path.is_dir() and requested_path.endswith("/"):
+		target += "/"
+	return redirect(target, code=308)
 
 
 def main(host: str = "127.0.0.1", port: int = 9050, debug: bool = True):

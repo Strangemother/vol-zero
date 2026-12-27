@@ -164,6 +164,11 @@ body {
     /* outline: solid; */
 }
 
+.site-navigation {
+    display: flex;
+    gap: 0.5rem;
+}
+
 .site-title {
     color: var(--text);
     font-family: monospace;

@@ -40,6 +40,7 @@ class GlossaryTerm:
     term: str
     title: str
     slug: str
+    heading_level: int
 
 
 def _plain_text(tokens: list[dict[str, Any]]) -> str:
@@ -60,8 +61,46 @@ def _github_heading_slug(text: str) -> str:
     return re.sub(r"-+", "-", slug)
 
 
+def _split_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip() != "---":
+        raise ValueError("Glossary frontmatter must start with '---'")
+
+    closing_index = next(
+        (index for index, line in enumerate(lines[1:], start=1) if line.strip() == "---"),
+        None,
+    )
+    if closing_index is None:
+        raise ValueError("Glossary frontmatter is missing its closing '---'")
+
+    metadata: dict[str, str] = {}
+    for line in lines[1:closing_index]:
+        if not line.strip():
+            continue
+        key, separator, value = line.partition(":")
+        if not separator or not key.strip():
+            raise ValueError(f"Invalid glossary frontmatter line: {line.strip()!r}")
+        key = key.strip()
+        if key in metadata:
+            raise ValueError(f"Duplicate glossary frontmatter key: {key}")
+        metadata[key] = value.strip()
+
+    return metadata, "".join(lines[closing_index + 1:])
+
+
+def strip_frontmatter(text: str) -> str:
+    return _split_frontmatter(text)[1]
+
+
 def parse_glossary(text: str) -> dict[str, GlossaryTerm]:
-    tokens = _AST_MARKDOWN(text)
+    metadata, markdown = _split_frontmatter(text)
+    tag = metadata.get("tag", "").lower()
+    tag_match = re.fullmatch(r"h([2-6])", tag)
+    if not tag_match:
+        raise ValueError("Glossary frontmatter 'tag' must be h2 through h6")
+
+    heading_level = int(tag_match.group(1))
+    tokens = _AST_MARKDOWN(markdown)
     glossary: dict[str, GlossaryTerm] = {}
     slug_counts: dict[str, int] = {}
     in_glossary = False
@@ -75,7 +114,7 @@ def parse_glossary(text: str) -> dict[str, GlossaryTerm]:
         if level == 1 and heading_text.casefold() == "glossary":
             in_glossary = True
             continue
-        if not in_glossary or level != 2:
+        if not in_glossary or level != heading_level:
             continue
 
         term = heading_text
@@ -105,7 +144,7 @@ def parse_glossary(text: str) -> dict[str, GlossaryTerm]:
         slug_counts[base_slug] = occurrence + 1
         slug = base_slug if occurrence == 0 else f"{base_slug}-{occurrence}"
 
-        glossary[key] = GlossaryTerm(term, title, slug)
+        glossary[key] = GlossaryTerm(term, title, slug, heading_level)
 
     if not glossary:
         raise ValueError("No glossary terms were found under the Glossary heading")
@@ -153,11 +192,10 @@ class _GlossaryRenderer(_HighlightRenderer):
         token_type = token["type"]
         if token_type == "heading":
             attrs = token.setdefault("attrs", {})
-            if attrs.get("level") == 2:
-                term = _plain_text(token.get("children", [])).strip()
-                entry = self.glossary.get(term.casefold())
-                if entry:
-                    attrs["id"] = entry.slug
+            term = _plain_text(token.get("children", [])).strip()
+            entry = self.glossary.get(term.casefold())
+            if entry and attrs.get("level") == entry.heading_level:
+                attrs["id"] = entry.slug
 
         if token_type in {"heading", "image", "link"}:
             self._annotation_suppressed += 1

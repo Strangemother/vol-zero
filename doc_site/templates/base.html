@@ -15,6 +15,10 @@
         {% block pre_header %}{% endblock %}
         <header class="site-header">
             <a class="site-title" href="/">VOL kernel <span class="version">{{ project_version }}</span></a>
+            <nav class="site-navigation" aria-label="Main navigation">
+                <a class="github-link" href="/src/">Source</a>
+                <a class="github-link" href="/docs/">Docs</a>
+            </nav>
             <a class="github-link" href="{{ github_url }}">GitHub</a>
         </header>
         {% block content %}{% endblock %}
