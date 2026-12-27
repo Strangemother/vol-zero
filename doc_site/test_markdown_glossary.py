@@ -33,7 +33,7 @@ class GlossaryRenderingTests(unittest.TestCase):
 
         self.assertEqual(html.count("<abbr "), 2)
         self.assertIn(
-            '<a href="/docs/glossary.md#hhdm">'
+            '<a class="glossary-ref" href="/docs/glossary.md#hhdm">'
             '<abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a>',
             html,
         )

@@ -145,7 +145,7 @@ class _GlossaryRenderer(_HighlightRenderer):
         title = escape_html(entry.title, quote=True)
         label = escape_html(matched_term)
         return (
-            f'<a href="{href}"><abbr title="{title}">'
+            f'<a class="glossary-ref" href="{href}"><abbr title="{title}">'
             f"{label}</abbr></a>"
         )
 

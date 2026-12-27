@@ -29,6 +29,12 @@ A Bootloader loads the OS initially. It runs before the kernel is started and ex
 
 Limine's Higher Half Direct Map (HHDM) maps kernel memory in the higher half.
 
+## ABI
+
+> Application Binary Interface
+
+Defines how programs interact at the binary level.
+
 ## template
 
 > Nim language compile-time construct
