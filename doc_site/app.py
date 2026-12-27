@@ -16,7 +16,6 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from tools.nim_docs import parse_nim_source
 from tools.markdown_tool import (
 	parse_glossary,
-	strip_frontmatter,
 	code_to_html,
 	signature_to_html,
 	to_html,
@@ -180,8 +179,6 @@ def render_documentation_file(document_path: Path):
 	if str(parent_path) != ".":
 		parent_url += parent_path.as_posix().strip("/") + "/"
 	documentation = document_path.read_text(encoding="utf-8")
-	if document_path == GLOSSARY_PATH:
-		documentation = strip_frontmatter(documentation)
 	return render_template(
 		"doc-file.html",
 		module=None,

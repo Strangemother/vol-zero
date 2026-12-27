@@ -81,6 +81,23 @@ tag: h3
         self.assertIn('<h3 id="term">Term</h3>', html)
         self.assertNotIn("<h2>tag: h3</h2>", html)
 
+    def test_markdown_renderer_strips_frontmatter_from_any_markdown(self):
+        source = """---
+title: Example
+tags:
+  - kernel
+  - docs
+---
+
+# Visible content
+"""
+        html = str(to_html(source))
+
+        self.assertIn("<h1>Visible content</h1>", html)
+        self.assertNotIn("title: Example", html)
+        self.assertNotIn("tags:", html)
+        self.assertEqual(strip_frontmatter("# No metadata\n"), "# No metadata\n")
+
     def test_app_uses_glossary_for_markdown_and_nim_documentation(self):
         markdown = app.jinja_env.globals["md_to_html"]
         nim_markdown = app.jinja_env.globals["nim_md_to_html"]
@@ -108,6 +125,7 @@ tag: h3
         self.assertEqual(legacy_source.location, "/src/core/serial")
         self.assertEqual(docs_root.status_code, 200)
         self.assertIn(b"<h1>Vol Zero</h1>", docs_root.data)
+        self.assertNotIn(b"The primary / index file", docs_root.data)
         self.assertIn(b"docs/indicies", docs_root.data)
         self.assertIn(b"docs_index.md", docs_root.data)
         self.assertEqual(glossary_page.status_code, 200)

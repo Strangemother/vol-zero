@@ -89,7 +89,17 @@ def _split_frontmatter(text: str) -> tuple[dict[str, str], str]:
 
 
 def strip_frontmatter(text: str) -> str:
-    return _split_frontmatter(text)[1]
+    lines = text.splitlines(keepends=True)
+    if not lines or lines[0].strip() != "---":
+        return text
+
+    closing_index = next(
+        (index for index, line in enumerate(lines[1:], start=1) if line.strip() == "---"),
+        None,
+    )
+    if closing_index is None:
+        raise ValueError("Markdown frontmatter is missing its closing '---'")
+    return "".join(lines[closing_index + 1:])
 
 
 def parse_glossary(text: str) -> dict[str, GlossaryTerm]:
@@ -240,6 +250,9 @@ def to_html(
 ) -> Markup:
     """Convert trusted Markdown text, including raw HTML, to HTML."""
 
+    if not text:
+        return Markup("")
+    text = strip_frontmatter(text)
     if not text:
         return Markup("")
     if glossary:
