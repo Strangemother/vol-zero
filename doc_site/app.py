@@ -14,12 +14,28 @@ GITHUB_URL = "https://github.com/Strangemother/vol-zero"
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from tools.nim_docs import parse_nim_source
-from tools.markdown_tool import code_to_html, signature_to_html, to_html
+from tools.markdown_tool import (
+	parse_glossary,
+	code_to_html,
+	signature_to_html,
+	to_html,
+)
 
 
 app = Flask(__name__)
-app.jinja_env.globals["md_to_html"] = to_html
-app.jinja_env.globals["nim_md_to_html"] = lambda text: to_html(text, "nim")
+GLOSSARY = parse_glossary((DOCS_ROOT / "glossary.md").read_text(encoding="utf-8"))
+
+
+def markdown_to_html(text):
+	return to_html(text, glossary=GLOSSARY)
+
+
+def nim_markdown_to_html(text):
+	return to_html(text, "nim", glossary=GLOSSARY)
+
+
+app.jinja_env.globals["md_to_html"] = markdown_to_html
+app.jinja_env.globals["nim_md_to_html"] = nim_markdown_to_html
 app.jinja_env.globals["code_to_html"] = code_to_html
 app.jinja_env.globals["signature_to_html"] = signature_to_html
 app.jinja_env.globals["project_version"] = VERSION

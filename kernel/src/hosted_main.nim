@@ -15,7 +15,7 @@ import core/halt as kernelHalt
 import core/version as kernelVersion
 
 #[
-    This `main`proc runs automatically, immediately testing quick memory routines
+    This `main` proc runs automatically, immediately testing quick memory routines
     then continuing to a normal loadout.
 ]#
 proc main() =
