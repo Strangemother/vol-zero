@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/kernel/memory_allocate | VOL Documentation</title>
+    <link rel="stylesheet" href="../../../style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../../src/">Source</a>
+                    <a class="github-link" href="../../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/kernel/memory_allocate</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Kernel Memory Allocation</h1>
+<p>This document describes the current low-level memory allocation tools in <a class="glossary-ref" href="../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>.
+It is written for code that runs inside the kernel, after Limine has entered
+the kernel through <code>kmain</code>.</p>
+<p>The implementation is intentionally small. It can find usable physical memory,
+reserve it in page-sized units, and expose that memory through Limine's Higher
+Half Direct Map (<a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a>). It is not yet a general-purpose heap, a complete
+virtual-memory manager, or a reclaimable allocator.</p>
+<h2>The Short Version</h2>
+<p>To allocate one physical page and access it through a Nim pointer:</p>
+<div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="n">core</span><span class="p">.</span><span class="n">memory</span><span class="p">.</span><span class="n">allocate</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">memory_allocate</span>
+
+<span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">	</span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Memory allocation or HHDM mapping failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+<span class="w">	</span><span class="n">bytes</span><span class="o">[</span><span class="mi">3</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uint8</span><span class="p">(</span><span class="sc">'X'</span><span class="p">)</span>
+</pre></div>
+<p>The <code>physical</code> value is a physical address. The <code>bytes</code> value is a virtual
+pointer produced through the <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a>. The distinction matters: a physical address
+is a location in RAM, while a pointer is an address the CPU can use after page
+tables translate it.</p>
+<h2>Address Model</h2>
+<p>There are two addresses involved in a memory access:</p>
+<div class="highlight"><pre><span></span>physical address:  0x00100000  location in RAM
+virtual address:   0xffff800000100000  address used by a pointer
+</pre></div>
+<p>The <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> is a mapping created by Limine. It makes physical memory visible at a
+known virtual offset:</p>
+<div class="highlight"><pre><span></span>virtual address = physical address + HHDM offset
+</pre></div>
+<p>The <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> offset is selected by Limine and may vary. It must be requested from
+Limine and must not be hard-coded.</p>
+<p>The kernel is linked in the high half of the virtual address space, as shown in
+<code>kernel/linker-scripts/x86_64.lds</code>. This is one reason a physical address must
+not be assumed to be a directly usable Nim pointer.</p>
+<h2>Module API</h2>
+<p>The Nim interface is in
+<code>kernel/src/core/memory/allocate.nim</code>.</p>
+<h3><code>PhysicalAddress</code></h3>
+<div class="highlight"><pre><span></span><span class="k">type</span><span class="w"> </span><span class="n">PhysicalAddress</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">uint64</span>
+</pre></div>
+<p>This type identifies a physical location. It is deliberately distinct from
+<code>uint64</code>, which makes accidental mixing with ordinary numbers less likely.</p>
+<p>Convert it to a number only when crossing a low-level interface or printing it:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+<span class="n">serial</span><span class="p">.</span><span class="n">writeUInt64</span><span class="p">(</span><span class="n">uint64</span><span class="p">(</span><span class="n">physical</span><span class="p">))</span>
+</pre></div>
+<p>This value is not a pointer and should not be dereferenced.</p>
+<h3><code>VirtualAddress</code></h3>
+<div class="highlight"><pre><span></span><span class="k">type</span><span class="w"> </span><span class="n">VirtualAddress</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">distinct</span><span class="w"> </span><span class="n">uint64</span>
+</pre></div>
+<p>This type identifies a virtual address. <code>physicalToVirtual</code> returns it as a
+number so that conversion to a raw pointer is explicit. Most code should use
+<code>physicalBytes</code> instead of doing that conversion manually.</p>
+<h3><code>pageSize</code></h3>
+<div class="highlight"><pre><span></span><span class="k">const</span><span class="w"> </span><span class="n">pageSize</span><span class="o">*</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="sc">'u64</span>
+</pre></div>
+<p>This is the x86-64 page size used by the current allocator. Requests are
+rounded up to whole pages:</p>
+<div class="highlight"><pre><span></span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w">     </span><span class="c"># consumes 4096 bytes</span>
+<span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span><span class="w">  </span><span class="c"># consumes 4096 bytes</span>
+<span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4097</span><span class="p">)</span><span class="w">  </span><span class="c"># consumes 8192 bytes</span>
+</pre></div>
+<p>The comments above show the allocation sizes conceptually. In Nim, use the
+constant through the module:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span><span class="p">)</span>
+</pre></div>
+<h3><code>allocatePhysicalBytes</code></h3>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">allocatePhysicalBytes</span><span class="o">*</span><span class="p">(</span><span class="n">size</span><span class="p">:</span><span class="w"> </span><span class="n">uint64</span><span class="p">):</span><span class="w"> </span><span class="n">PhysicalAddress</span>
+</pre></div>
+<p>This reserves <code>size</code> bytes from Limine memory-map entries marked
+<code>LIMINE_MEMMAP_USABLE</code>. The allocator rounds the request up to a multiple of
+4096 bytes and returns the first suitable physical address.</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">uint64</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">	</span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"No usable physical memory</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+</pre></div>
+<p>A return value of zero means allocation failed. Do not use it as a pointer.
+The current allocator does not provide <code>free</code>, so every successful allocation
+remains reserved until reboot. It also keeps a single cursor and is not safe
+for concurrent calls from multiple CPUs or interrupt handlers.</p>
+<p>The function accepts a byte count, but the underlying unit is a page. For a
+page allocator, requesting <code>pageSize</code> is usually the clearest choice.</p>
+<h3><code>hhdmAvailable</code></h3>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">hhdmAvailable</span><span class="o">*</span><span class="p">():</span><span class="w"> </span><span class="nb">bool</span>
+</pre></div>
+<p>This reports whether Limine returned an <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> response.</p>
+<div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">hhdmAvailable</span><span class="p">():</span>
+<span class="w">	</span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Cannot access physical memory through HHDM</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+</pre></div>
+<p>Do not infer availability from the offset being nonzero. A zero offset could
+be a valid mapping on some system. Check this function before converting a
+physical address into a pointer.</p>
+<h3><code>hhdmOffset</code></h3>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">hhdmOffset</span><span class="o">*</span><span class="p">():</span><span class="w"> </span><span class="n">uint64</span>
+</pre></div>
+<p>This returns the offset selected by Limine.</p>
+<div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">hhdmAvailable</span><span class="p">():</span>
+<span class="w">	</span><span class="k">let</span><span class="w"> </span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">hhdmOffset</span><span class="p">()</span>
+<span class="w">	</span><span class="n">serial</span><span class="p">.</span><span class="n">writeUInt64</span><span class="p">(</span><span class="n">offset</span><span class="p">)</span>
+</pre></div>
+<p>Most callers do not need this function directly. <code>physicalBytes</code> obtains and
+uses the offset internally. It is useful when building a lower-level mapping
+or diagnostic tool.</p>
+<h3><code>physicalToVirtual</code></h3>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">physicalToVirtual</span><span class="o">*</span><span class="p">(</span>
+<span class="w">	</span><span class="n">physical</span><span class="p">:</span><span class="w"> </span><span class="n">PhysicalAddress</span><span class="p">,</span>
+<span class="w">	</span><span class="n">offset</span><span class="p">:</span><span class="w"> </span><span class="n">uint64</span>
+<span class="p">):</span><span class="w"> </span><span class="n">VirtualAddress</span>
+</pre></div>
+<p>This applies the <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> formula to a physical address:</p>
+<div class="highlight"><pre><span></span><span class="k">if</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">hhdmAvailable</span><span class="p">():</span>
+<span class="w">	</span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+<span class="w">	</span><span class="k">let</span><span class="w"> </span><span class="n">virtual</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalToVirtual</span><span class="p">(</span>
+<span class="w">		</span><span class="n">physical</span><span class="p">,</span>
+<span class="w">		</span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">hhdmOffset</span><span class="p">()</span>
+<span class="w">	</span><span class="p">)</span>
+</pre></div>
+<p>The function returns zero when the physical address is zero or when the
+addition would overflow <code>uint64</code>. It does not itself check that the physical
+address was allocated, that Limine supplied the offset, or that the resulting
+address is mapped. Those checks belong to the caller.</p>
+<p>For ordinary byte access, prefer <code>physicalBytes</code> because it performs the <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a>
+availability check and pointer conversion in one place.</p>
+<h3><code>physicalBytes</code></h3>
+<div class="highlight"><pre><span></span><span class="k">proc</span><span class="w"> </span><span class="nf">physicalBytes</span><span class="o">*</span><span class="p">(</span>
+<span class="w">	</span><span class="n">physical</span><span class="p">:</span><span class="w"> </span><span class="n">PhysicalAddress</span>
+<span class="p">):</span><span class="w"> </span><span class="k">ptr</span><span class="w"> </span><span class="n">UncheckedArray</span><span class="o">[</span><span class="n">uint8</span><span class="o">]</span>
+</pre></div>
+<p>This converts a physical address into a byte-array pointer through the <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a>.</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">	</span><span class="n">bytes</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uint8</span><span class="p">(</span><span class="mh">0x2A</span><span class="p">)</span>
+<span class="w">	</span><span class="n">bytes</span><span class="o">[</span><span class="mi">4095</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uint8</span><span class="p">(</span><span class="mh">0x7F</span><span class="p">)</span>
+</pre></div>
+<p>For a 4096-byte allocation, indexes <code>0</code> through <code>4095</code> are valid. The type is
+an <code>UncheckedArray</code>, so Nim cannot enforce that limit. The caller must retain
+the requested size and stay within it:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">requestedSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">pageSize</span>
+<span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="n">requestedSize</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+
+<span class="k">if</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kp">nil</span><span class="p">:</span>
+<span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="mi">0</span><span class="sc">'u64 ..&lt; requestedSize:</span>
+<span class="w">		</span><span class="n">bytes</span><span class="o">[</span><span class="n">index</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+</pre></div>
+<p>The pointer is <code>nil</code> when the physical address is zero, <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> is unavailable,
+or the physical-to-virtual conversion fails. It does not validate arbitrary
+addresses, track pointer lengths, or make allocation thread-safe.</p>
+<h2>How Limine Fits In</h2>
+<p>The Limine-facing code is in
+<code>kernel/src/ext/limine_requests.c</code>.</p>
+<p>It places two requests in the <code>.limine_requests</code> linker section:</p>
+<ol>
+<li><code>memoryMapRequest</code> asks Limine for the physical memory map.</li>
+<li><code>hhdmRequest</code> asks Limine for the <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> offset.</li>
+</ol>
+<p>The C bridge then exposes small functions for Nim:</p>
+<div class="highlight"><pre><span></span>limine_allocate_physical
+limine_hhdm_offset
+limine_hhdm_available
+</pre></div>
+<p>Keeping the Limine structures in C means the project uses the definitions from
+Limine's <code>limine.h</code> directly. The Nim module presents a smaller, typed
+interface to the rest of the kernel.</p>
+<p>The allocator walks memory-map entries in their supplied order. It skips every
+entry whose type is not <code>LIMINE_MEMMAP_USABLE</code>. It aligns the start address,
+checks the remaining length, returns the allocation, and advances its cursor.</p>
+<h2>Common Mistakes</h2>
+<h3>Treating a physical address as a pointer</h3>
+<p>This is unsafe unless an identity mapping is known to exist:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+<span class="k">let</span><span class="w"> </span><span class="n">wrong</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">cast</span><span class="o">[</span><span class="k">ptr</span><span class="w"> </span><span class="n">uint8</span><span class="o">]</span><span class="p">(</span><span class="n">uint64</span><span class="p">(</span><span class="n">physical</span><span class="p">))</span>
+</pre></div>
+<p>Use <code>physicalBytes(physical)</code> instead.</p>
+<h3>Forgetting allocation failure</h3>
+<p>Always check for zero or <code>nil</code>:</p>
+<div class="highlight"><pre><span></span><span class="k">let</span><span class="w"> </span><span class="n">physical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">allocatePhysicalBytes</span><span class="p">(</span><span class="mi">4096</span><span class="p">)</span>
+<span class="k">if</span><span class="w"> </span><span class="n">uint64</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span>
+<span class="w">	</span><span class="n">serial</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="s">"Allocation failed</span><span class="se">\r\n</span><span class="s">"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+<span class="w">	</span><span class="k">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory_allocate</span><span class="p">.</span><span class="n">physicalBytes</span><span class="p">(</span><span class="n">physical</span><span class="p">)</span>
+</pre></div>
+<h3>Reading past the allocation</h3>
+<p>The pointer has no length metadata. A 4096-byte allocation does not make
+<code>bytes[4096]</code> valid. That access is one byte beyond the allocation and may
+overwrite another page or fault.</p>
+<h3>Allocating before boot information is available</h3>
+<p>The memory map and <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> response are supplied by Limine during boot. This
+allocator should only be used after the kernel entry point has been called and
+the boot protocol responses are available.</p>
+<h3>Assuming the allocator can free memory</h3>
+<p>It cannot yet. The current cursor only moves forward. A future allocator may
+use a bitmap, free list, or another structure to recycle pages.</p>
+<h2>Current Scope and Next Steps</h2>
+<p>This implementation is useful for early kernel work, page-table experiments,
+and small boot-time structures. It intentionally leaves several larger tasks
+for later:</p>
+<ul>
+<li>freeing physical pages;</li>
+<li>tracking allocation ownership and lengths;</li>
+<li>concurrency protection;</li>
+<li>a virtual address-space manager;</li>
+<li>page-table creation and permission flags;</li>
+<li>a heap or small-object allocator above 4096-byte pages.</li>
+</ul>
+<p>The natural next layer is a page allocator that returns and frees individual
+physical frames. A heap can then divide those frames into smaller allocations.
+The virtual-memory manager can eventually replace the <a class="glossary-ref" href="../../glossary.md/#hhdm"><abbr title="Higher Half Direct Map (HHDM)">HHDM</abbr></a> convenience mapping
+with explicit mappings and controlled page permissions.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs/kernel</div>
+                    <div class="divider">/</div>
+                    <div class="filename">memory_allocate.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

@@ -3,7 +3,7 @@ what: "The primary "/" index file"
 ---
 <div align="center">
 
-<img src="./logo/final3.svg" alt="Logo" height="200">
+<img src="../logo/final3.svg" alt="Logo" height="200">
     
 </div>
 

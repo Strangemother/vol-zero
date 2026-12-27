@@ -10,7 +10,7 @@ from collections import deque
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urldefrag, urljoin, urlparse
+from urllib.parse import quote, urldefrag, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 
@@ -40,6 +40,7 @@ class ExportConfig:
     stylesheet_output: str = "style.css"
     manifest_file: str = ".generated-pages.json"
     ignore_patterns: tuple[str, ...] = (".git", ".git/**", "**/.git", "**/.git/**")
+    dev_only_dirs: tuple[str, ...] = ()
 
     @property
     def output_root(self) -> Path:
@@ -50,17 +51,21 @@ class ExportConfig:
         return self.output_root / self.manifest_file
 
 
-def fetch_text(url: str) -> str:
+def fetch_response(url: str) -> tuple[bytes, str, str]:
     request = Request(url, headers={"User-Agent": "vol-zero-static-export/1.0"})
     with urlopen(request, timeout=30) as response:
         charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset)
+        return response.read(), response.headers.get_content_type(), charset
+
+
+def fetch_text(url: str) -> str:
+    body, _content_type, charset = fetch_response(url)
+    return body.decode(charset)
 
 
 def fetch_bytes(url: str) -> bytes:
-    request = Request(url, headers={"User-Agent": "vol-zero-static-export/1.0"})
-    with urlopen(request, timeout=30) as response:
-        return response.read()
+    body, _content_type, _charset = fetch_response(url)
+    return body
 
 
 def fetch_required_text(url: str) -> str:
@@ -103,6 +108,7 @@ def load_config(config_path: Path | None) -> ExportConfig:
         stylesheet_output=data.get("stylesheet_output", "style.css"),
         manifest_file=data.get("manifest_file", ".generated-pages.json"),
         ignore_patterns=tuple(data.get("ignore_patterns", (".git", ".git/**", "**/.git", "**/.git/**"))),
+        dev_only_dirs=tuple(data.get("dev_only_dirs", ())),
     )
 
 
@@ -114,12 +120,33 @@ def is_ignored(relative_path: str, config: ExportConfig) -> bool:
     clean_path = relative_path.strip("/")
     if not clean_path:
         return False
-    return any(fnmatch.fnmatch(clean_path, pattern) for pattern in config.ignore_patterns)
+    if any(fnmatch.fnmatch(clean_path, pattern) for pattern in config.ignore_patterns):
+        return True
+
+    root, separator, content_path = clean_path.partition("/")
+    if separator and root in {"docs", "src"}:
+        clean_path = content_path
+
+    for pattern in config.dev_only_dirs:
+        clean_pattern = pattern.strip("/")
+        if not clean_pattern:
+            continue
+        if clean_path == clean_pattern or clean_path.startswith(clean_pattern + "/"):
+            return True
+        if fnmatch.fnmatchcase(clean_path, clean_pattern):
+            return True
+    return False
 
 
-def ignored_route(raw_url: str, base_url: str, config: ExportConfig) -> bool:
+def ignored_route(
+    raw_url: str,
+    base_url: str,
+    config: ExportConfig,
+    current_path: str = "/",
+) -> bool:
     base = urlparse(base_url)
-    absolute = urlparse(urljoin(base_url, raw_url))
+    page_url = page_url_for(base_url, current_path)
+    absolute = urlparse(urljoin(page_url, raw_url))
     if absolute.scheme not in {"http", "https"} or absolute.netloc != base.netloc:
         return False
     clean_url, _fragment = urldefrag(absolute.geturl())
@@ -128,12 +155,18 @@ def ignored_route(raw_url: str, base_url: str, config: ExportConfig) -> bool:
     return is_ignored(output_file_for(path, config).relative_to(config.output_root).as_posix(), config)
 
 
-def normalize_route(raw_url: str, base_url: str, config: ExportConfig) -> Route | None:
+def normalize_route(
+    raw_url: str,
+    base_url: str,
+    config: ExportConfig,
+    current_path: str = "/",
+) -> Route | None:
     if not raw_url or raw_url.startswith(("#", "mailto:", "tel:", "javascript:")):
         return None
 
     base = urlparse(base_url)
-    absolute = urlparse(urljoin(base_url, raw_url))
+    page_url = page_url_for(base_url, current_path)
+    absolute = urlparse(urljoin(page_url, raw_url))
     if absolute.scheme not in {"http", "https"}:
         return None
     if absolute.netloc != base.netloc:
@@ -161,6 +194,17 @@ def output_file_for(path: str, config: ExportConfig) -> Path:
 def output_dir_for(path: str) -> str:
     clean_path = path.strip("/")
     return clean_path if clean_path else "."
+
+
+def url_for_route(base_url: str, path: str) -> str:
+    encoded_path = quote(path.lstrip("/"), safe="/%:@!$&'()*+,;=-._~")
+    return urljoin(base_url, encoded_path)
+
+
+def page_url_for(base_url: str, current_path: str) -> str:
+    if current_path == "/":
+        return base_url
+    return url_for_route(base_url, current_path)
 
 
 def relative_page_href(from_path: str, to_route: Route) -> str:
@@ -221,10 +265,15 @@ def rewrite_links(html: str, current_path: str, base_url: str, config: ExportCon
                 return f"{attr}={quote}{new_url}{quote}"
             return match.group(0)
 
-        if attr.lower() == "href" and ignored_route(raw_url, base_url, config):
+        if attr.lower() == "href" and ignored_route(
+            raw_url,
+            base_url,
+            config,
+            current_path,
+        ):
             return f"{attr}={quote}#{quote}"
 
-        route = normalize_route(raw_url, base_url, config)
+        route = normalize_route(raw_url, base_url, config, current_path)
         if route is None:
             return match.group(0)
 
@@ -245,12 +294,22 @@ def asset_paths_from(html: str, current_path: str, base_url: str, config: Export
     return sorted(assets)
 
 
-def page_routes_from(html: str, base_url: str, config: ExportConfig) -> list[Route]:
+def page_routes_from(
+    html: str,
+    current_path: str,
+    base_url: str,
+    config: ExportConfig,
+) -> list[Route]:
     routes: list[Route] = []
     for match in LINK_PATTERN.finditer(html):
         if match.group("attr").lower() != "href":
             continue
-        route = normalize_route(match.group("url"), base_url, config)
+        route = normalize_route(
+            match.group("url"),
+            base_url,
+            config,
+            current_path,
+        )
         if route is None:
             continue
         routes.append(Route(path=route.path))
@@ -338,16 +397,23 @@ def export_site(config: ExportConfig) -> list[Path]:
         if route.path in seen:
             continue
 
-        url = urljoin(base_url, route.path.lstrip("/"))
+        url = url_for_route(base_url, route.path)
         if route.path == "/":
             html = first_page
         else:
             try:
-                html = fetch_text(url)
+                body, content_type, charset = fetch_response(url)
             except (HTTPError, URLError) as error:
                 print(f"skip {route.path}: {error}")
                 seen.add(route.path)
                 continue
+
+            if content_type not in {"text/html", "application/xhtml+xml"}:
+                asset_path = route.path.strip("/") or "index.html"
+                written.append(write_asset(asset_path, body, config))
+                seen.add(route.path)
+                continue
+            html = body.decode(charset)
 
         seen.add(route.path)
         written.append(write_page(route, html, base_url, config))
@@ -357,13 +423,13 @@ def export_site(config: ExportConfig) -> list[Path]:
             if output_path in written:
                 continue
             try:
-                content = fetch_bytes(urljoin(base_url, asset_path))
+                content = fetch_bytes(url_for_route(base_url, asset_path))
             except (HTTPError, URLError) as error:
                 print(f"skip asset {asset_path}: {error}")
                 continue
             written.append(write_asset(asset_path, content, config))
 
-        for next_route in page_routes_from(html, base_url, config):
+        for next_route in page_routes_from(html, route.path, base_url, config):
             if next_route.path not in seen:
                 pending.append(next_route)
 
