@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>docs/Understanding-VOL | VOL Documentation</title>
+    <link rel="stylesheet" href="../../style.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=IBM+Plex+Serif:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body class="asset-markdown-doc file-detail file-lang-md">
+    <main class="page-shell">
+        
+
+        <header class="site-header column-container">
+            <div class="left">
+                <a class="site-title" href="../../">VOL kernel <span class="version">0.1.0</span></a>
+            </div>
+
+            <div class="center">
+                <nav class="site-navigation" aria-label="Main navigation">
+                    <a class="github-link" href="../../src/">Source</a>
+                    <a class="github-link" href="../">Docs</a>
+                </nav>
+            </div>
+
+            <div class="right">
+                <a class="github-link" target="_blank" href="https://github.com/Strangemother/vol-zero">GitHub</a>
+            </div>
+        </header>
+        
+<article class="document-page" data-toc-count="0">
+    <div class="content">
+
+        <!--<h1>docs/Understanding-VOL</h1>-->
+        <nav class="pre-header-navigation" aria-label="Page navigation">
+            <a href="../">Parent</a>
+        </nav>
+
+        
+        <section class="source-document">
+            <!--<h2>Header</h2>-->
+            
+            
+            <div class="documentation">
+                <h1>Understanding VOL</h1>
+<p>Why does my computer have a desktop?</p>
+<p>I’ve already got one. It’s underneath the keyboard.</p>
+<p>There’s a perfectly sensible answer to this question, and I think it’s worth spending a moment on it before I start removing the furniture.</p>
+<p>In 1968, <a href="https://dougengelbart.org/mousesite/1968Demo.html">Doug Engelbart and his colleagues demonstrated a system called NLS</a>. You could point at a piece of text with a mouse, follow a link to another part of the work and share a view of it with a colleague some distance away. I find it rather lovely that the mouse made its public debut in a demonstration of people working together on the same screen from two different places.</p>
+<p>During the seventies, researchers at Xerox PARC used the Alto to explore what a personal computer might be. Smalltalk gave them an environment in which they could build and change their own tools. By 1981, Xerox had a commercial system called the Star, designed for people who worked in offices. Those people already knew what to do with a document, a folder and a filing cabinet. Give them recognisable objects on the screen and they could bring some of that knowledge with them.</p>
+<p>One detail in <a href="https://staff.fnwi.uva.nl/b.bredeweg/papers/xeroxstar/">the designers’ account of the Star</a> has stuck with me. You could print a document by copying it to a picture of a printer.</p>
+<p>That’s a remarkably economical bit of thinking. If you already knew how to copy something, the only thing you had to learn about printing was where to put the copy.</p>
+<p>I suspect I could now explain a physical filing cabinet to somebody by describing the folders on their computer. Somewhere along the way, the analogy has acquired the ability to work backwards.</p>
+<h2>What would we invent twice?</h2>
+<p>I have a little thought experiment. An alien arrives with a perfectly good computer. We understand one another, we understand the same mathematics, and by some considerable stroke of luck we’ve both independently invented Bluetooth.</p>
+<p>Would I recognise anything on its screen?</p>
+<p>I’d expect us to have quite a lot in common once we got talking about the work. We might both want to compose a message, change our minds halfway through it and send it to somebody else. I’m less convinced we’d agree on where the message lived, what constituted a program, or why I’d need to open one thing to get at another.</p>
+<p>For years I’ve been asking that question of my own computer. Every time I took a familiar piece away, I found I’d made assumptions about the piece underneath it. I got as far as trying to write a graph execution engine, got thoroughly stuck and went to university to study mathematics. This was supposed to be a hobby.</p>
+<p>The <strong>Virtual Operating Layer</strong>, or <strong><a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a></strong>, is where that enquiry has taken me. After a fair amount of starting again, I’ve arrived at a question I can actually try to answer.</p>
+<p><strong>What if the operating system could use the same graph to describe a piece of work, run it and let you change it while it’s running?</strong></p>
+<h2>What gets to happen next?</h2>
+<p>Take the <a href="https://www.cs.princeton.edu/courses/archive/spr04/cos217/reading/ProgrammingGroundUp-1-0-booksize.pdf#page=15">textbook account of a von Neumann machine</a>. Instructions and data live in memory. A program counter identifies the next instruction to fetch. A branch can take execution somewhere else. It’s an extraordinarily useful model, and you can build very sophisticated parallel systems out of machines that work this way.</p>
+<p>The desktop came from a different set of decisions. There’s nothing in a processor that insists I have a filing cabinet. Equally, I could get rid of every window on this machine by lunchtime and have changed absolutely nothing about how it computes.</p>
+<p>Where I want to depart from that model is in the unit of work the operating layer sees. I want it to be able to ask, <em>given the work we’ve just done, what can happen next, and where could it happen?</em></p>
+<p>I call the structure that answers that question a <strong>procedure graph</strong>. A <strong>node</strong> represents a piece of work. A connection tells us where an event or a result can go. The graph makes dependencies explicit. Independent branches can run in parallel, even on different machines. A whole procedure can itself occupy one position in a larger graph, so I can discuss “print this paragraph” at one level and the individual exchanges with a radio at another.</p>
+<p>There’s good company in the history of this idea. In 1975, <a href="https://www.cs.cmu.edu/~15740-f20/papers/dennis-75.pdf">Jack Dennis and David Misunas described a dataflow processor</a> in which an instruction became eligible to run when its operands arrived. In <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>, a node can also direct execution to another part of the graph. What I want to explore is how far that graph can extend through the operating system, right up to the bit of it you can put your finger on.</p>
+<p>I originally called it a <em>layer</em> because I wanted to try these ideas on top of an existing operating system. I can investigate a different model of execution on a perfectly ordinary processor. <a href="https://github.com/Strangemother/vol-zero/blob/main/docs/README.md">VOL Zero</a> has a minimal x86-64 kernel written in Nim and a hosted build for exercising shared parts of the runtime. What follows is the design I’m working towards. There’s a considerable distance between getting a kernel to boot and demonstrating that this is a better way to build a computer.</p>
+<h2>The first thing you touch</h2>
+<p>Imagine switching it on.</p>
+<p>You have a pointer and a small <strong>iris</strong>, initially in the bottom right. You can dock it elsewhere. There’s a fairly good chance I can guess what you’re going to click.</p>
+<p>The iris opens. Around it, a few controls bubble out with pictures and names. You might see tools for writing, sound, lighting and the system itself. Choose one and you’ve started a graph. The choices that follow belong to the thing you’ve just started. Once you know the trick, you can double-click an empty patch of the workspace and start a task there.</p>
+<p>I can offer a little guided session to get you going. I’d be rather disappointed if you had to sit through a lecture on graph theory before you could type.</p>
+<p>The screen gives you a movable view into a potentially infinite workspace. The relationships you build there form the graph that <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> will execute. The mouse gets to point because it’s quite good at pointing. A thumbstick on a joypad should have exactly the same standing. Why should one have to pretend to be the other?</p>
+<p>Suppose I use the iris to start writing this article. As far as I’m concerned, I’ve pressed a key and a letter has appeared. Underneath, I can treat the edits as a stream of data that happens to be text. One part of the graph maintains the current wording. Another lays it out on screen. I could attach a word counter to the same stream and remove it again without disturbing the sentence.</p>
+<p>Now I’d like a paper copy of this paragraph.</p>
+<h2>Following the paragraph</h2>
+<p>Let’s give our alien a small Bluetooth printer and follow one possible route through <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>.</p>
+<p>I select the paragraph and ask for a copy. I’m quite happy for you to keep the Star’s printer icon. What interests me is what happens on the other side of it.</p>
+<p>The request enters the graph as an event. The node that raised it puts the event on the bus, the shared channel through which events travel. Its branch can carry on with other work. It doesn’t need to know the address of a Bluetooth driver or even which machine has the radio. The graph determines where the event can go.</p>
+<p>So far we’ve got a description of a perfectly good computer doing absolutely nothing. Something has to take a step.</p>
+<p>The <strong>stepper</strong> follows a pointer to a node, passes that node’s work to an executor and puts the result back where the graph can use it. A result might supply data for another node, redirect the stepper or leave a branch waiting for an event. That small act, repeated across the graph, is what I mean by computation in <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>.</p>
+<p>Here’s a possible print procedure, with the error paths left out for a moment.</p>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;Copy this paragraph&quot;] --&gt; B[&quot;Prepare the page&quot;]
+    A --&gt; C[&quot;Open the Bluetooth connection&quot;]
+    B --&gt; D[&quot;Send when both are ready&quot;]
+    C --&gt; D
+    D --&gt; E[&quot;Wait for a reply&quot;]
+    E --&gt; F[&quot;Close the connection&quot;]
+    F --&gt; G[&quot;Return the result&quot;]
+</code></pre>
+<p>I can prepare the page while the radio establishes a connection. I need both before I can send anything. While that branch waits for a reply, the writing graph can take another keystroke.</p>
+<p>In fact, while we’ve been waiting for the printer, I’ve changed the paragraph.</p>
+<p>Which version have I printed?</p>
+<p>I’d say the one I selected when I asked for a copy. That means the print branch needs a stable version of those words. A reference to whatever happens to be on screen when the printer wakes up could give me quite a different article. The little word <em>copy</em> has just told us something important about the memory model.</p>
+<h2>Where’s the computer?</h2>
+<p>The printer is beside me. The machine I’m typing on has no Bluetooth radio. Another machine in the room does.</p>
+<p>In the <a href="https://github.com/Strangemother/vol-zero/blob/main/docs/scratch/historical-core/desktop-docs/core/Procedure%20Graph.md">procedure graph design</a>, a branch can declare what it needs. If a suitable machine in the mesh can reach this printer and has the authority to use it, <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> could hand that machine the part of the graph that deals with the radio. It could carry out the exchange and send the result back into the waiting graph.</p>
+<p>A handoff like that gives me an interesting decision to make as a developer. I could pass a reference back to the selected version of the text. If the remote branch keeps following that reference across the network, I may have invented an exceptionally expensive way of reading a paragraph. Or I could send the prepared page along with the branch. In this case I already know which version I want and what it’s going to need.</p>
+<p>I’ve been rather casual about saying <em>could</em>. A machine advertising a Bluetooth radio tells me very little about whether I’m entitled to use it, and even less about whether I’m happy for that machine to read my letter.</p>
+<h2>Who owns the connection?</h2>
+<p>I can be the person using a graph without being its owner.</p>
+<p>In my model, <strong>graph zero</strong> is the root. Lower indices sit closer to the root and carry greater authority. User work lives several levels down. The system, an application or a subgraph can build connections within the authority its owner has given it. To reach a protected operation higher up, a request has to pass through the intervening gateways. Knowing the number of a more privileged graph doesn’t give me the right to execute anything there.</p>
+<p>I’d like to be able to give a printing procedure the selected paragraph and the use of one printer, for this job. What possible reason would it have to read the paragraph above it?</p>
+<p>There’s a useful comparison here with <a href="https://docs.sel4.systems/Tutorials/capabilities.html">capability-based systems</a>, where a reference can carry specific rights to an object. The test for <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> is whether the runtime can enforce those limits even as a running graph changes its own connections. If the printing procedure can simply give itself a route back to the rest of my writing, my rather beautiful diagram is of very little comfort.</p>
+<p>Now suppose a gateway refuses the request.</p>
+<p>In the event model I’m describing, the refusal can itself be an event. The developer can provide an error-handling node and a route back to the work that needs the answer. Without a matching route the event dies there. The stepper has no receiving node to execute. As far as the original sender is concerned, nothing came back.</p>
+<p>That’s quite reasonable for an announcement nobody happens to be listening for. It’s a dreadful answer to <em>Did you print my letter?</em></p>
+<p>For an operation like this I’d want an explicit way to report success, refusal or uncertainty. I want one place to look for that answer, without a pop-up stealing my keyboard focus. The iris knows which task I’m dealing with. It can change colour and give a small shiver, and I can open it to see what needs my attention. My sentence stays where it is. I’d like to keep the privilege of interrupting my writing for myself.</p>
+<h2>I’m going to bed</h2>
+<p>By now I’d quite like to pause the whole business and go to bed.</p>
+<p>Imagine I stop halfway through a sentence. In the morning the cursor resumes blinking between the same two characters. You’d be quite entitled to point out that your computer can hibernate. What interests me is what I’d have to preserve if pausing were an ordinary operation on a graph.</p>
+<p>I need the words and the position of the cursor. I also need to know where the stepper had got to, which results were already available and which branches were waiting for something to come back. If the machine with the Bluetooth radio has disappeared overnight, I should still be able to finish my sentence. If I wasn’t printing anything, why would I even need to be told it had gone?</p>
+<p>The printer, unfortunately, didn’t go to bed when I did.</p>
+<p>It may have printed the page just before the connection vanished. If I resume by repeating the last step, I might get two copies. If I assume it succeeded, I might get none. I can freeze my graph. I can’t freeze the room.</p>
+<p>That’s one of the problems I want <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> to answer. How much can the system quietly put back together, and at what point does it owe me an honest <em>I don’t know</em>?</p>
+<h2>Why go to all this trouble?</h2>
+<p>You could implement every visible part of my example on an existing operating system. In fact, I’d encourage you to try. It gives us something sensible to compare against.</p>
+<p>My hypothesis is that making the procedure graph a native part of the operating layer could make three things easier to achieve.</p>
+<p>I think <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> could be <strong>safer</strong>. I’d give the print branch one paragraph and test whether it could acquire the rest of the document, even after a handoff or a change to the graph.</p>
+<p>I think applications could be <strong>easier to build</strong>. I’d give a developer the working print procedure and ask them to add a local preview. How much of the existing procedure must they understand, change and test again?</p>
+<p>And I think <a class="glossary-ref" href="../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> could be <strong>faster</strong>. I’d compare the time from selecting the paragraph to sending the page against a well-written asynchronous implementation on the same hardware. Both versions get to prepare the page and open the connection concurrently. I have to count the cost of stepping, routing, moving data and joining the results. If the graph takes longer, I’d quite like to know where the time went.</p>
+<p>I might be right about one of those things and spectacularly wrong about the other two.</p>
+<p>What keeps me interested is that I started with a question about a desk and ended up needing to know whether a single paragraph could travel to another computer, carry just enough authority to do its job, and leave me free to change my mind halfway through a sentence.</p>
+<p>I think the people who built the Star got something rather wonderful right. They let me point at a document and say, in effect, <em>I’d like a copy over there</em>.</p>
+<p>I’d like to be able to point at the work of making that copy, too.</p>
+
+            </div>
+            
+        </section>
+        
+
+        
+
+        
+
+        
+    </div>
+    <div class="toc-list-container">
+        
+    </div>
+
+</article>
+
+
+
+        <footer>
+            <div class="real-path-container">
+                <!-- <div class="real-path-label path-label">Real:</div> -->
+                <div class="real-path filepath-container">
+                    <div class="directory">docs</div>
+                    <div class="divider">/</div>
+                    <div class="filename">Understanding-VOL.md</div>
+                </div>
+            </div>
+
+            <div class="column-wrapper">
+                <div class="footer-links-and-logo column-container">
+                    <div class="left">
+                    
+                        <ul class="little-nav">
+                            <li>
+                                <a href="#">Home</a>
+                            </li>
+                            <li>
+                                <a href="#">Source Docs</a>
+                            </li>
+                            <li>
+                                <a href="#">Written Docs</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="center">
+                        <div class="logo-container">
+                            <div class="footer-logo"></div>
+                        </div>
+                    </div>
+                    <div class="right"></div>
+                </div>
+            </div>
+        </footer>
+    </main>
+</body>
+</html>

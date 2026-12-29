@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>docs/kernel/memory/ternary-particles | VOL Documentation</title>
     <link rel="stylesheet" href="../../../../style.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,12 +61,37 @@
 <h2>Why ternary?</h2>
 <p><a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> Zero is intended to expose a <strong>ternary logical model</strong> above conventional <strong>binary hardware</strong>. Hardware bits still encode physical data; <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>'s logical values are trits. This separation makes the conceptual model independent of the underlying machine's byte width.</p>
 <h2>Units</h2>
-<p>| Unit | Definition | Possible values |
-| --- | --- | ---: |
-| Bit | Hardware binary digit: 0 or 1 | 2 |
-| Trit | Logical ternary digit: 0, 1, or 2 | 3 |
-| Triplet | Three trits | 3³ = 27 |
-| Particle (default) | Two triplets = six trits | 3⁶ = 729 |</p>
+<table>
+<thead>
+<tr>
+  <th>Unit</th>
+  <th>Definition</th>
+  <th style="text-align:right">Possible values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Bit</td>
+  <td>Hardware binary digit: 0 or 1</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>Trit</td>
+  <td>Logical ternary digit: 0, 1, or 2</td>
+  <td style="text-align:right">3</td>
+</tr>
+<tr>
+  <td>Triplet</td>
+  <td>Three trits</td>
+  <td style="text-align:right">3³ = 27</td>
+</tr>
+<tr>
+  <td>Particle (default)</td>
+  <td>Two triplets = six trits</td>
+  <td style="text-align:right">3⁶ = 729</td>
+</tr>
+</tbody>
+</table>
 <p>A <strong>trit</strong> is the smallest logical <em>value</em>. A <strong>particle</strong> is the intended smallest independently <em>addressable</em> <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a> unit. A <strong>triplet</strong> is a grouping, not a separate addressable unit.</p>
 <div class="highlight"><pre><span></span>One trit:                  [ t₀ ]            ∈ {0, 1, 2}
 
@@ -71,15 +105,18 @@ One particle:              [ t₀ ][ t₁ ][ t₂ ] [ t₃ ][ t₄ ][ t₅ ]
 </pre></div>
 <h2>Mathematical definition</h2>
 <p>For a sequence of $n$ trits with $t_i \in {0,1,2}$, its unsigned base-three interpretation is</p>
-<pre><code class="language-math">V(t_0,\ldots,t_{n-1})=\sum_{i=0}^{n-1}t_i3^{n-1-i},
+<div class="math-display">\[
+V(t_0,\ldots,t_{n-1})=\sum_{i=0}^{n-1}t_i3^{n-1-i},
 \qquad 0\le V&lt;3^n.
-</code></pre>
+\]</div>
 <p>A triplet has</p>
-<pre><code class="language-math">\underbrace{3\times3\times3}_{\text{three trits}}=3^3=27
-</code></pre>
+<div class="math-display">\[
+\underbrace{3\times3\times3}_{\text{three trits}}=3^3=27
+\]</div>
 <p>possible states. Two independent triplets make one default particle:</p>
-<pre><code class="language-math">\underbrace{27\times27}_{\text{two triplets}}=3^6=729.
-</code></pre>
+<div class="math-display">\[
+\underbrace{27\times27}_{\text{two triplets}}=3^6=729.
+\]</div>
 <p>Consequently, a default particle's unsigned value ranges from <strong>0 through 728</strong>, inclusive. The representation of signed values is not yet specified.</p>
 <h2>Why six trits?</h2>
 <p>Six trits form <strong>two symmetric three-trit triplets</strong>. This is an intentional grouping choice, not a requirement of ternary arithmetic; three triplets (nine trits) would also be mathematically valid, but are <strong>not</strong> the default selected here.</p>
