@@ -98,6 +98,61 @@ class SiteExportBinaryResponseTests(unittest.TestCase):
             )
             self.assertEqual(index_html.count('href="#"'), 2)
 
+    def test_unlisted_routes_are_exported_unless_dev_only(self):
+        responses = [
+            self.make_response(b"body {}", "text/css"),
+            self.make_response(b"<html></html>", "text/html"),
+            self.make_response(
+                b'<a href="/docs/hidden/nested">Nested</a>',
+                "text/html",
+            ),
+            self.make_response(b"<html></html>", "text/html"),
+            self.make_response(b"<html></html>", "text/html"),
+        ]
+
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            root = Path(temporary_dir)
+            docs_root = root / "docs"
+            (docs_root / "hidden").mkdir(parents=True)
+            (docs_root / "dev-only").mkdir()
+            (docs_root / "license.md").write_text("# License", encoding="utf-8")
+            config_path = root / "config.json"
+            config_path.write_text(
+                json.dumps({
+                    "base_url": "http://example.test/",
+                    "output_dir": "site",
+                    "unlisted_patterns": ["hidden/", "dev-only/", "license"],
+                    "dev_only_dirs": ["dev-only/"],
+                }),
+                encoding="utf-8",
+            )
+            config = load_config(config_path)
+
+            with patch("tools.site_export.PROJECT_ROOT", root):
+                with patch(
+                    "tools.site_export.urlopen",
+                    side_effect=responses,
+                ) as open_url:
+                    export_site(config)
+
+            self.assertEqual(open_url.call_count, len(responses))
+            self.assertEqual(
+                config.unlisted_patterns,
+                ("hidden/", "dev-only/", "license"),
+            )
+            self.assertTrue(
+                (config.output_root / "docs/hidden/index.html").is_file()
+            )
+            self.assertTrue(
+                (config.output_root / "docs/hidden/nested/index.html").is_file()
+            )
+            self.assertTrue(
+                (config.output_root / "docs/license/index.html").is_file()
+            )
+            self.assertFalse(
+                (config.output_root / "docs/dev-only/index.html").exists()
+            )
+
     @staticmethod
     def make_response(body, content_type):
         response = MagicMock()

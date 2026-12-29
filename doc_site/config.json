@@ -14,5 +14,11 @@
   "dev_only_dirs": [
     "scratch/",
     "scratch/**"
+  ],
+  "unlisted_patterns": [
+    "scratch/",
+    "logo/",
+    "indicies/",
+    "license"
   ]
 }

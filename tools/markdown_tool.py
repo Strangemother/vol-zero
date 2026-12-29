@@ -25,6 +25,8 @@ class _HighlightRenderer(mistune.HTMLRenderer):
 
     def block_code(self, code: str, info: str | None = None) -> str:
         language = (info or "").strip().split(None, 1)[0] if info else self.default_language
+        if language and language.lower() in {"math", "latex"}:
+            return f'<div class="math-display">\\[\n{escape_html(code)}\\]</div>\n'
         if language:
             try:
                 lexer = get_lexer_by_name(language)
@@ -216,9 +218,14 @@ class _GlossaryRenderer(_HighlightRenderer):
         return super().render_token(token, state)
 
 
-_MARKDOWN = mistune.create_markdown(renderer=_HighlightRenderer(escape=False), escape=False)
+_MARKDOWN = mistune.create_markdown(
+    renderer=_HighlightRenderer(escape=False),
+    plugins=["table"],
+    escape=False,
+)
 _NIM_MARKDOWN = mistune.create_markdown(
     renderer=_HighlightRenderer(default_language="nim", escape=False),
+    plugins=["table"],
     escape=False,
 )
 
@@ -262,7 +269,11 @@ def to_html(
             default_language="nim" if language in {"nim", "nimrod"} else None,
             escape=False,
         )
-        markdown = mistune.create_markdown(renderer=renderer, escape=False)
+        markdown = mistune.create_markdown(
+            renderer=renderer,
+            plugins=["table"],
+            escape=False,
+        )
     else:
         markdown = _NIM_MARKDOWN if language in {"nim", "nimrod"} else _MARKDOWN
     return Markup(markdown(text))

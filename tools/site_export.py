@@ -41,6 +41,7 @@ class ExportConfig:
     manifest_file: str = ".generated-pages.json"
     ignore_patterns: tuple[str, ...] = (".git", ".git/**", "**/.git", "**/.git/**")
     dev_only_dirs: tuple[str, ...] = ()
+    unlisted_patterns: tuple[str, ...] = ()
 
     @property
     def output_root(self) -> Path:
@@ -109,6 +110,7 @@ def load_config(config_path: Path | None) -> ExportConfig:
         manifest_file=data.get("manifest_file", ".generated-pages.json"),
         ignore_patterns=tuple(data.get("ignore_patterns", (".git", ".git/**", "**/.git", "**/.git/**"))),
         dev_only_dirs=tuple(data.get("dev_only_dirs", ())),
+        unlisted_patterns=tuple(data.get("unlisted_patterns", ())),
     )
 
 
@@ -316,6 +318,31 @@ def page_routes_from(
     return routes
 
 
+def _unlisted_routes(config: ExportConfig, base_url: str) -> list[Route]:
+    docs_root = PROJECT_ROOT / "docs"
+    routes = []
+    for path in sorted(docs_root.rglob("*"), key=lambda item: item.as_posix()):
+        if not path.is_dir() and not path.is_file():
+            continue
+        relative_path = path.relative_to(docs_root)
+        if path.is_dir():
+            pattern_path = relative_path.as_posix() + "/"
+        elif path.suffix.lower() == ".md":
+            pattern_path = relative_path.with_suffix("").as_posix()
+        else:
+            pattern_path = relative_path.as_posix()
+        if not any(
+            fnmatch.fnmatchcase(pattern_path, pattern)
+            for pattern in config.unlisted_patterns
+        ):
+            continue
+
+        route = normalize_route(f"/docs/{pattern_path}", base_url, config)
+        if route is not None:
+            routes.append(route)
+    return routes
+
+
 def write_page(route: Route, html: str, base_url: str, config: ExportConfig) -> Path:
     output_path = output_file_for(route.path, config)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -378,6 +405,7 @@ def export_site(config: ExportConfig) -> list[Path]:
     base_url = config.base_url.rstrip("/") + "/"
     seen: set[str] = set()
     pending: deque[Route] = deque([Route("/")])
+    pending.extend(_unlisted_routes(config, base_url))
     written: list[Path] = []
 
     css = fetch_required_text(urljoin(base_url, config.stylesheet_path))

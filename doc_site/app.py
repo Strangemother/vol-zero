@@ -1,3 +1,4 @@
+import fnmatch
 import sys
 import json
 from pathlib import Path
@@ -9,6 +10,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_ROOT = PROJECT_ROOT / "kernel" / "src"
 DOCS_ROOT = PROJECT_ROOT / "docs"
 CACHE_ROOT = PROJECT_ROOT / "doc_site" / "cache"
+SITE_CONFIG = json.loads(
+	(Path(__file__).with_name("config.json")).read_text(encoding="utf-8")
+)
+UNLISTED_PATTERNS = tuple(SITE_CONFIG.get("unlisted_patterns", ()))
 VERSION = (PROJECT_ROOT / "kernel" / "VERSION").read_text(encoding="utf-8").strip()
 GITHUB_URL = "https://github.com/Strangemother/vol-zero"
 sys.path.insert(0, str(PROJECT_ROOT))
@@ -237,6 +242,8 @@ def documentation_directory_view(directory: Path):
 def documentation_directory_entries(directory: Path) -> list[dict[str, str]]:
 	entries = []
 	for path in sorted(directory.iterdir(), key=lambda item: (not item.is_dir(), item.name.lower())):
+		if _is_unlisted_documentation_path(path):
+			continue
 		relative_path = path.relative_to(DOCS_ROOT)
 		if path.is_dir():
 			url = "/docs/" + relative_path.as_posix().strip("/") + "/"
@@ -253,6 +260,20 @@ def documentation_directory_entries(directory: Path) -> list[dict[str, str]]:
 			"url": url,
 		})
 	return entries
+
+
+def _is_unlisted_documentation_path(path: Path) -> bool:
+	relative_path = path.relative_to(DOCS_ROOT)
+	if path.is_dir():
+		pattern_path = relative_path.as_posix() + "/"
+	elif path.suffix.lower() == ".md":
+		pattern_path = relative_path.with_suffix("").as_posix()
+	else:
+		pattern_path = relative_path.as_posix()
+	return any(
+		fnmatch.fnmatchcase(pattern_path, pattern)
+		for pattern in UNLISTED_PATTERNS
+	)
 
 
 def source_path_for(requested_path: str) -> Path:

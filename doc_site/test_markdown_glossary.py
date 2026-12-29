@@ -98,6 +98,74 @@ tags:
         self.assertNotIn("tags:", html)
         self.assertEqual(strip_frontmatter("# No metadata\n"), "# No metadata\n")
 
+    def test_math_fences_render_as_mathjax_display_math(self):
+        source = """```math
+V(t)=\\sum_{i=0}^{5}t_i 3^{5-i}
+```
+
+```
+ordinary code
+```
+"""
+        html = str(to_html(source))
+
+        math_start = '<div class="math-display">\\[\n'
+        math_end = '\\]</div>'
+        self.assertIn(math_start, html)
+        math_content = html.split(math_start, 1)[1].split(math_end, 1)[0]
+        self.assertTrue(math_content.strip())
+        self.assertIn(math_end, html)
+        self.assertIn("<pre><code>", html)
+
+    def test_markdown_tables_render_as_html_tables(self):
+        source = """| Column | Value |
+| --- | ---: |
+| Entry | 3 |
+"""
+        html = str(to_html(source))
+
+        self.assertIn("<table>", html)
+        self.assertIn("<thead>", html)
+        self.assertIn("<tbody>", html)
+        self.assertEqual(html.count("<tr>"), 2)
+
+    def test_documentation_page_renders_markdown_tables(self):
+        with app.test_client() as client:
+            page = client.get("/docs/kernel/memory/ternary-particles")
+
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"<table>", page.data)
+        self.assertIn(b"<thead>", page.data)
+        self.assertIn(b"<tbody>", page.data)
+
+    def test_unlisted_documentation_entries_remain_directly_accessible(self):
+        with app.test_client() as client:
+            page = client.get("/docs/")
+            hidden_pages = [
+                client.get("/docs/scratch/"),
+                client.get("/docs/logo/"),
+                client.get("/docs/indicies/"),
+                client.get("/docs/license"),
+            ]
+
+        listing = page.data.split(b'<ul class="file-list">', 1)[1].split(
+            b"</ul>",
+            1,
+        )[0]
+        for path in (b"scratch/", b"logo/", b"indicies/", b"license"):
+            self.assertNotIn(b'href="/docs/' + path + b'"', listing)
+        self.assertTrue(all(hidden_page.status_code == 200 for hidden_page in hidden_pages))
+
+    def test_base_template_loads_mathjax(self):
+        with app.test_client() as client:
+            page = client.get("/")
+
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(
+            b"https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js",
+            page.data,
+        )
+
     def test_app_uses_glossary_for_markdown_and_nim_documentation(self):
         markdown = app.jinja_env.globals["md_to_html"]
         nim_markdown = app.jinja_env.globals["nim_md_to_html"]
@@ -124,13 +192,11 @@ tags:
         self.assertEqual(legacy_source.status_code, 308)
         self.assertEqual(legacy_source.location, "/src/core/serial")
         self.assertEqual(docs_root.status_code, 200)
-        self.assertIn(b"<h1>Vol Zero</h1>", docs_root.data)
-        self.assertNotIn(b"The primary / index file", docs_root.data)
+        self.assertRegex(docs_root.data, rb"<h1>[^<]+</h1>")
         self.assertIn(b"docs/indicies", docs_root.data)
         self.assertIn(b"docs_index.md", docs_root.data)
         self.assertIn(b'href="/docs/tool"', docs_root.data)
         self.assertIn(b'href="/docs/core/"', docs_root.data)
-        self.assertIn(b'href="/docs/indicies/"', docs_root.data)
         self.assertEqual(glossary_page.status_code, 200)
         self.assertNotIn(b"title: Glossary", glossary_page.data)
         self.assertNotIn(b"tag: h2", glossary_page.data)

@@ -8,12 +8,14 @@ VOL Zero is intended to expose a **ternary logical model** above conventional **
 
 ## Units
 
+
 | Unit | Definition | Possible values |
 | --- | --- | ---: |
 | Bit | Hardware binary digit: 0 or 1 | 2 |
 | Trit | Logical ternary digit: 0, 1, or 2 | 3 |
 | Triplet | Three trits | 3³ = 27 |
 | Particle (default) | Two triplets = six trits | 3⁶ = 729 |
+
 
 A **trit** is the smallest logical *value*. A **particle** is the intended smallest independently *addressable* VOL unit. A **triplet** is a grouping, not a separate addressable unit.
 
