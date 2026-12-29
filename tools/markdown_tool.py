@@ -25,6 +25,9 @@ class _HighlightRenderer(mistune.HTMLRenderer):
 
     def block_code(self, code: str, info: str | None = None) -> str:
         language = (info or "").strip().split(None, 1)[0] if info else self.default_language
+        if language and language.lower() == "mermaid":
+            # Keep the escaped source intact even if a Mermaid lexer is installed.
+            return super().block_code(code, "mermaid")
         if language and language.lower() in {"math", "latex"}:
             return f'<div class="math-display">\\[\n{escape_html(code)}\\]</div>\n'
         if language:
