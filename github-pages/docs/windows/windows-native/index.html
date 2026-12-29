@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>docs/windows/windows-native | VOL Documentation</title>
     <link rel="stylesheet" href="../../../style.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,13 +61,36 @@
 POSIX build environment. The repository's Makefiles use GNU make recipes such as <code>sed</code>, <code>rm</code>, <code>cp</code>, <code>dd</code>, and <code>tar</code>; running them from plain PowerShell or from <code>cmd.exe</code> will not provide those commands consistently.</p>
 <h2>Install list</h2>
 <p>Install these items on the Windows host:</p>
-<p>| Component | Why it is needed |
-| --- | --- |
-| Git for Windows | Fetches the repository and kernel dependencies. |
-| Python 3.10 or newer | Runs the project helper scripts and the <code>tool</code> command. |
-| MSYS2 | Provides Bash, GNU make, core POSIX utilities, and the Unix-style build environment. |
-| QEMU for Windows | Runs the generated x86-64 ISO. |
-| Nim 2.2.12 | Builds the freestanding Nim kernel sources. Install/configure it separately; this guide intentionally does not automate the Nim toolchain. |</p>
+<table>
+<thead>
+<tr>
+  <th>Component</th>
+  <th>Why it is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Git for Windows</td>
+  <td>Fetches the repository and kernel dependencies.</td>
+</tr>
+<tr>
+  <td>Python 3.10 or newer</td>
+  <td>Runs the project helper scripts and the <code>tool</code> command.</td>
+</tr>
+<tr>
+  <td>MSYS2</td>
+  <td>Provides Bash, GNU make, core POSIX utilities, and the Unix-style build environment.</td>
+</tr>
+<tr>
+  <td>QEMU for Windows</td>
+  <td>Runs the generated x86-64 ISO.</td>
+</tr>
+<tr>
+  <td>Nim 2.2.12</td>
+  <td>Builds the freestanding Nim kernel sources. Install/configure it separately; this guide intentionally does not automate the Nim toolchain.</td>
+</tr>
+</tbody>
+</table>
 <p>During MSYS2 installation, use the <strong>UCRT64</strong> environment. Open the
 <strong>MSYS2 UCRT64</strong> terminal and install the build-side packages:</p>
 <div class="highlight"><pre><span></span>pacman<span class="w"> </span>-Syu

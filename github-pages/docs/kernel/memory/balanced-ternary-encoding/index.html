@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>docs/kernel/memory/balanced-ternary-encoding | VOL Documentation</title>
     <link rel="stylesheet" href="../../../../style.css">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,12 +63,14 @@
 <p>The companion particle document illustrates conventional unbalanced ternary digits (0, 1, 2). <a class="glossary-ref" href="../../../glossary.md/#vol"><abbr title="Virtual Object Layer">VOL</abbr></a>'s <em>preferred computational interpretation</em> is <strong>balanced ternary</strong>: each trit is −1, 0, or +1. Both alphabets have three states per trit and can describe the same 729 physical code points. The encoding convention must be explicit at an interface boundary.</p>
 <h2>Balanced representation</h2>
 <p>A balanced six-trit particle is a vector $t=(t_0,\ldots,t_5)$ with $t_i\in{-1,0,+1}$. With the leftmost trit most significant, its signed value is:</p>
-<pre><code class="language-math">V(t)=\sum_{i=0}^{5}t_i 3^{5-i}
+<div class="math-display">\[
+V(t)=\sum_{i=0}^{5}t_i 3^{5-i}
 \qquad\text{where}\qquad -364\le V(t)\le364.
-</code></pre>
+\]</div>
 <p>The state count remains:</p>
-<pre><code class="language-math">3^6=729=2\times364+1.
-</code></pre>
+<div class="math-display">\[
+3^6=729=2\times364+1.
+\]</div>
 <p>This is a <strong>signed interpretation</strong>, not metadata embedded in a particle.</p>
 <h2>Worked example: six logical trits to binary</h2>
 <p>Consider the particle:</p>
@@ -69,12 +80,14 @@
           6 trits total
 </pre></div>
 <p>Its signed balanced-ternary value is:</p>
-<pre><code class="language-math">V=1\cdot3^5+0\cdot3^4-1\cdot3^3+0\cdot3^2+1\cdot3^1-1\cdot3^0
+<div class="math-display">\[
+V=1\cdot3^5+0\cdot3^4-1\cdot3^3+0\cdot3^2+1\cdot3^1-1\cdot3^0
 =243-27+3-1=218.
-</code></pre>
+\]</div>
 <p>To store <em>every</em> possible signed particle value in a nonnegative binary code, bias by <strong>364</strong>:</p>
-<pre><code class="language-math">C=V+364=582.
-</code></pre>
+<div class="math-display">\[
+C=V+364=582.
+\]</div>
 <p>Convert 582 into exactly <strong>10 binary bits</strong>:</p>
 <div class="highlight"><pre><span></span>Logical particle: [+1, 0, −1] [0, +1, −1]
 Signed integer:    +218
