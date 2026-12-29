@@ -273,6 +273,27 @@ pre {
     white-space: pre-wrap;
 }
 
+.documentation pre > code.language-mermaid {
+    color: var(--code-text);
+}
+
+.documentation figure.diagram {
+    margin: 1.5rem auto;
+    overflow-x: auto;
+}
+
+.documentation figure.diagram > svg {
+    display: block;
+    margin: 0 auto;
+}
+
+.documentation figure.diagram summary {
+    text-align: center;
+    margin-top: 1rem;
+    color: var(--accent);
+    cursor: pointer;
+}
+
 .highlight pre {
     white-space: pre;
 }

@@ -90,5 +90,6 @@
   "src/index.html",
   "src/main/index.html",
   "src/panicoverride/index.html",
+  "static/diagrams.js",
   "style.css"
 ]
